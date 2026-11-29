@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ключи — The Frozen Museum Night</title>
+  <style>
+    body{font-family:Georgia,serif;max-width:760px;margin:40px auto;padding:0 18px 80px;background:#16100b;color:#f3e9dc;line-height:1.55}
+    a{color:#e8c46e}
+    h1,h2,h3{font-weight:800}
+    h1{font-size:1.8rem}
+    h2{margin-top:2rem;border-top:1px solid rgba(232,196,110,.3);padding-top:1.2rem}
+    code{background:#2a2218;padding:.1em .4em;border-radius:6px}
+    ol,ul{padding-left:1.3em}
+    .note{background:#241c14;border:1px solid rgba(232,196,110,.3);border-radius:12px;padding:12px 14px}
+    .muted{color:#b9a993}
+  </style>
+</head>
+<body>
+  <p class="muted">Страница учителя · не связана со страницей ученика</p>
+  <h1>The Frozen Museum Night</h1>
+  <p>Academy Stars 3 · Unit 8 · Lesson 6 · <i>there was / there were</i>. Код в конце пяти классных миссий: <code>FMN-AS3-U8L6</code>.</p>
+  <div class="note">Ключи к аудированию сверены с записью ученицы (CD 2, Track 36 / Activity 2). Диалоги в задании 2 переписаны по аудио: в оригинале Arena пещеры были выдуманы и не совпадали с учебником. Картинки в миссиях 3–4 и в домашке 4 описывают иллюстрации урока, а не аудио.</div>
+
+  <h2>Как устроен урок</h2>
+  <ol>
+    <li>Стартовый экран с целью на русском и командой музея.</li>
+    <li>Карта миссий (все открыты сразу) и вкладка домашней работы.</li>
+    <li>Миссия 1 — 12 карточек по запискам Эллы, Фло и Люка (как в аудио).</li>
+    <li>Миссия 2 — плеер с записью учебника, три части (Ella, Flo, Luke), 8 вопросов Was/Were there…?</li>
+    <li>Миссия 3 — 8 деталей на фото пещеры, There is… → прошедшее время.</li>
+    <li>Миссия 4 — роль гида: 6–8 предложений и ответы посетителю.</li>
+    <li>Миссия 5 — 8 грамматических фрагментов и табличка из 5–6 предложений.</li>
+    <li>Сейф / результаты: код, рефлексия. Домашка из пяти заданий, формат другой, чем в классе.</li>
+  </ol>
+  <p>«↺ Начать заново» с подтверждением на русском сбрасывает один ключ localStorage, останавливает аудио и заново перемешивает карточки и варианты.</p>
+
+  <h2>Ключи</h2>
+  <h3>Миссия 1. Три чулка</h3>
+  <p><b>Ella:</b> a painting of a fire on the wall; prehistoric animals (in a painting); bowls; a sculpture too.</p>
+  <p><b>Flo:</b> amazing musical instruments; there wasn’t a fire; some knives; a sculpture made of stone.</p>
+  <p><b>Luke:</b> there wasn’t a sculpture; a necklace; musical instruments; a painting of a fire and animals.</p>
+
+  <h3>Миссия 2. Аудирование (аудио учебника)</h3>
+  <ol>
+    <li>Was there a fire in Ella’s favourite cave? — Yes, there was.</li>
+    <li>Were there any bowls in Ella’s favourite cave? — Yes, there were.</li>
+    <li>Were there any musical instruments in Flo’s favourite cave? — Yes, there were.</li>
+    <li>Was there a fire in Flo’s favourite cave? — No, there wasn’t.</li>
+    <li>Were there any tools in Flo’s favourite cave? — Yes, there were.</li>
+    <li>Was there a sculpture in Luke’s favourite cave? — No, there wasn’t.</li>
+    <li>Was there a necklace in Luke’s favourite cave? — Yes, there was.</li>
+    <li>Were there any musical instruments in Luke’s favourite cave? — Yes, there were.</li>
+  </ol>
+  <p class="muted">Ella говорит «Yes, there was. There was a painting of a fire on the wall…» — засчитываем Yes, there was. У Flo «There weren’t a fire» нет: она говорит «There wasn’t a fire». Про tools она отвечает: «Yes, there were some knives.»</p>
+
+  <h3>Миссия 3. Фото пещеры (по картинке)</h3>
+  <ol>
+    <li>fire → There was a fire in the middle of the cave.</li>
+    <li>paintings → There were paintings of deer and a mammoth on the wall.</li>
+    <li>bowls → There were two clay bowls on the floor.</li>
+    <li>sculpture → There was a stone bear sculpture on the rock.</li>
+    <li>necklace → There was a bead necklace on the wall.</li>
+    <li>bone flute → There was a bone flute on a flat stone.</li>
+    <li>tools → There were stone axes and tools on the floor.</li>
+    <li>animal bones → There were animal bones on the floor.</li>
+  </ol>
+
+  <h3>Миссия 4. Говорение</h3>
+  <p>Нужно отметить не меньше 6 пунктов плана и можно ответить на вопросы посетителя. Образцы ответов по фото (пещера с девочкой и флейтой):</p>
+  <ol>
+    <li>Was there a fire in the cave? — Yes, there was. (On the left.)</li>
+    <li>Were there any bowls? How many? — Yes, there were. Three bowls.</li>
+    <li>Was there an animal in the cave? — Yes, there was. A small wolf puppy was sleeping.</li>
+    <li>Were there any windows? — No, there weren’t.</li>
+    <li>What colour were the handprints? — They were red.</li>
+    <li>Was there a necklace? Where was it? — Yes, there was. It was on a rock on the right.</li>
+  </ol>
+
+  <h3>Миссия 5. Фрагменты таблички</h3>
+  <ol>
+    <li>There <b>was</b> a big fire in the middle of the cave.</li>
+    <li>There <b>were</b> colourful paintings on the wall.</li>
+    <li>There <b>weren’t</b> any bowls on the floor.</li>
+    <li><b>Was</b> there a bone flute next to the fire?</li>
+    <li>Were there any stone tools? — Yes, there <b>were</b>.</li>
+    <li>There <b>wasn’t</b> a necklace in this cave. It was in the next one.</li>
+    <li>There <b>was</b> a small stone sculpture of a bear.</li>
+    <li>There <b>were</b> lots of animal bones in the cave.</li>
+  </ol>
+  <p>Табличка: 5–6 предложений, есть there was, there were и хотя бы одно отрицание. Банк начал: In the middle of the cave, there was / On the wall, there were / Next to the fire, there was / On the floor, there were / There wasn’t / There weren’t any.</p>
+
+  <h3>Домашка 1. My Favourite Cave</h3>
+  <p>5–7 предложений, минимум три с there was / there were, одно отрицание. Готового текста нет.</p>
+
+  <h3>Домашка 2. Исправь ошибки</h3>
+  <ol>
+    <li>There was a fire in the cave.</li>
+    <li>There were two bowls on the floor.</li>
+    <li>There weren’t any paintings on the wall.</li>
+    <li>Were there any tools in the cave?</li>
+    <li>Was there a bone flute?</li>
+    <li>(Were there any necklaces?) Yes, there were.</li>
+    <li>There wasn’t a sculpture in the cave.</li>
+    <li>There were many animals on the wall.</li>
+  </ol>
+
+  <h3>Домашка 3. Field notes — Cave of the Blue Mushrooms</h3>
+  <ol>
+    <li>Was there a fire in the cave? — Yes, there was.</li>
+    <li>Was there a sculpture in the cave? — No, there wasn’t.</li>
+    <li>Were there any bowls? — Yes, there were.</li>
+    <li>Were there any tools? — No, there weren’t.</li>
+    <li>Was there a bone flute? — Yes, there was.</li>
+    <li>Were there any people in the cave? — No, there weren’t.</li>
+    <li>Were there any paintings on the wall? — Yes, there were.</li>
+    <li>Was there a necklace? — Yes, there was.</li>
+  </ol>
+
+  <h3>Домашка 4. Пропуски в описании (по картинке с мамонтом)</h3>
+  <p>was · was · was · were · was · were · weren’t · wasn’t</p>
+  <p class="muted">This picture shows a cave from long ago. In the middle, there was a big stone sculpture of a mammoth. On the back wall, there was a painting of a bison and a deer. On the right, there was a small fire, and next to it there were four clay bowls. On the left, there was a necklace made of animal teeth. There were stone tools on a flat rock, and a bone flute lay on a fur rug. There weren’t any people in the cave, so it was very quiet. There wasn’t a window, but soft blue light came from the entrance.</p>
+
+  <h3>Домашка 5. Записки Эллы, Фло и Люка</h3>
+  <p>По фактам из аудио (каждый пишет 2 предложения из банка):</p>
+  <ul>
+    <li>Ella: painting of a fire — да; bowls — да; a sculpture — да.</li>
+    <li>Flo: musical instruments — да; a fire — нет; knives — да.</li>
+    <li>Luke: a necklace — да; a sculpture — нет; musical instruments — да.</li>
+  </ul>
+
+  <h2>Что исправлено относительно Arena</h2>
+  <ul>
+    <li>В оригинале не было звука («учитель включает диск»). Вставлено аудио ученицы, плеер с play/pause и перемоткой, без автозапуска.</li>
+    <li>Скрипты и вопросы миссии 2 переписаны по записи. Карточки миссии 1 и записки домашки 5 тоже приведены к аудио.</li>
+    <li>Один ключ localStorage <code>tutorcall-frozen-museum-night-v1</code>. Сброс на русском, останавливает аудио, перемешивает карточки и варианты.</li>
+    <li>Сейф открывается сразу, без ожидания миссии 5.</li>
+    <li>Добавлены цель на русском, кнопки «Дальше», код, рефлексия.</li>
+  </ul>
+</body>
+</html>

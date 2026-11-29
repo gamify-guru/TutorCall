@@ -1,0 +1,56 @@
+[tabindex="-1"]:focus { outline: none; }
+.fm-player{
+  margin: 1rem 0 0;
+  padding: 0.85rem 0.95rem 0.7rem;
+  border: 1px solid rgba(196,232,248,.35);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(18,53,38,.55), rgba(10,8,6,.85));
+  background-color: #12100c;
+}
+.fm-player-row{ display:flex; align-items:center; gap:0.75rem; }
+.fm-play{
+  flex: 0 0 auto;
+  width: 48px; height: 48px;
+  border-radius: 999px;
+  border: 1px solid #e8c46e;
+  background: #3a2e1c;
+  color: #f6e6b8;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 16px -8px rgba(0,0,0,.8);
+}
+.fm-play:hover{ background:#4a3b24; }
+.fm-play:focus-visible{ outline: 2px solid #c4e8f8; outline-offset: 2px; }
+.fm-player-meta{ flex:1; min-width:0; }
+.fm-player-title{
+  margin:0;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: #f3e9dc;
+}
+.fm-player-times{
+  display:flex; justify-content:space-between;
+  margin: 0.15rem 0 0.2rem;
+  font-family: var(--font-stamp), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: #c4e8f8;
+}
+.fm-seek{
+  width:100%;
+  accent-color:#e8c46e;
+  cursor:pointer;
+  height: 6px;
+}
+.fm-player-note{
+  margin: 0.55rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: rgba(243,233,220,.72);
+}
+#ttc-wm-bar{ pointer-events: auto; }
+.btn-gold{background-color:#e3be5a}
+.btn-ice{background-color:#9fd8ef}
+body{padding-bottom:72px}
