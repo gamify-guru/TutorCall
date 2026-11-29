@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Учителю — Библиотека потерянных душ</title>
+<style>
+body{font-family:Manrope,Segoe UI,sans-serif;max-width:820px;margin:40px auto;padding:0 20px 80px;background:#0a141d;color:#ecf5f4;line-height:1.55}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;color:#ffc46b;font-weight:600}
+a{color:#8fd8d2}
+code{color:#ffc46b}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:8px 0 16px}
+th,td{border:1px solid #2a4a5b;padding:8px 10px;vertical-align:top}
+th{background:#13242f;text-align:left}
+.sub{margin:.15rem 0 .6rem 1rem;color:#aec3c9}
+li{margin:.2rem 0}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<h1>Библиотека потерянных душ — страница учителя</h1>
+<p>Эта страница не связана с уроком ученика. Урок: <a href="./">shadow-school-lost-souls</a>. Код: <code>SS-LS-FREESOULS</code>. Ключ хранения: <code>tutorcall-shadow-school-lost-souls-v1</code>.</p>
+
+<h2>Как устроен урок</h2>
+<ol>
+<li>Герой и глава «Полночь» — история полуночной библиотеки Shadow School.</li>
+<li>Свиток правила who / which / where / that, ловушки ночи, разбор фонаря.</li>
+<li>Сундук: 10 flip-cards с транскрипцией, переводом, примером и озвучкой en-GB по кнопке.</li>
+<li>Пять локаций ночи (все открыты): читальный зал, кабинет хранителя, стеллажи, комната рукописей, запретное крыло.</li>
+<li>Рабочая тетрадь: окна, сборка из банка, половинки, говорение соло (таймер 60 с только по кнопке).</li>
+<li>Фолиант свободы открывается при 9/9 свечей, код и рефлексия.</li>
+</ol>
+<p>Гейта нет. «↺ Начать заново» с подтверждением на русском сбрасывает прогресс, останавливает озвучку и заново перемешивает банки и порядок плиток. Озвучка en-GB только по кнопке.</p>
+<p>Кнопка «Распечатать тетрадь» убрана со страницы ученика. Ниже — лист, который можно напечатать из этой страницы (Ctrl+P).</p>
+
+<h2>Что исправлено относительно Arena</h2>
+<ul>
+<li>В оригинале не было сохранения. Теперь один ключ localStorage, прогресс не теряется.</li>
+<li>Не было кнопки сброса. Теперь «↺ Начать заново» с русским подтверждением, сброс перемешивает банки и останавливает озвучку и таймер.</li>
+<li>Тетрадь 2 была пустым полем («пиши целиком»). Теперь банк кусочков с ловушками: ученик сам собирает предложение, готового ответа целиком в банке нет.</li>
+<li>Кнопка печати тетради стояла на странице ученика. Перенесена сюда.</li>
+<li>Добавлены русская цель, кнопки «Дальше», короткие «почему» после ошибок, финал с кодом и рефлексия. Все задания и тетрадь открыты сразу.</li>
+<li>Порядок слов в портрете хранителя и половинок теперь запоминается; после сброса перемешивается заново.</li>
+</ul>
+
+<h2>Что было в задании и что стало</h2>
+<table>
+<thead><tr><th>Задание</th><th>В оригинале</th><th>Сейчас</th></tr></thead>
+<tbody>
+<tr><td>Сундук со словами (10)</td><td>Flip-cards + озвучка по кнопке</td><td>То же; карточки остаются перевёртышами</td></tr>
+<tr><td>I Читальный зал (6)</td><td>Выбор who / which / where / that</td><td>То же, плюс короткое «почему»</td></tr>
+<tr><td>II Кабинет хранителя (6)</td><td>Банк перемешанных слов</td><td>То же; порядок сохраняется, сброс перемешивает</td></tr>
+<tr><td>III Стеллажи (6)</td><td>Выбор римского номера полки</td><td>То же; карта полок видна над уликами</td></tr>
+<tr><td>IV Рукописи (7)</td><td>Клик по ошибочному слову</td><td>То же; проверка по слову, не по позиции после перемешки (предложение не перемешивается)</td></tr>
+<tr><td>V Запретное крыло (6)</td><td>Выбор местоимения</td><td>То же, плюс «почему»</td></tr>
+<tr><td>Тетрадь 1 (8)</td><td>Выбор who / which / where / that</td><td>То же, другой набор предложений, чем в V</td></tr>
+<tr><td>Тетрадь 2 (7)</td><td>Пустое поле, писать предложение целиком</td><td>Банк кусочков с ловушками, ученик собирает сам</td></tr>
+<tr><td>Тетрадь 3 (8)</td><td>Соедини половинки, оба ряда перемешаны</td><td>То же; порядок сохраняется</td></tr>
+<tr><td>Тетрадь 4</td><td>Таймер 60 с по кнопке + 4 галочки</td><td>То же, для одного ученика; таймер сам не стартует</td></tr>
+</tbody>
+</table>
+
+<h2>Флажки</h2>
+<ul>
+<li>В оригинале 10 слов, в ночных заданиях 6–7 пунктов, в тетради 7–8. Это больше обычных 6–8, я оставила все, как в arena.</li>
+<li>В задании I для пункта «the only book» единственный верный ответ — <i>that</i> (как в оригинале), хотя в правиле that может заменять which.</li>
+<li>В заданиях V и тетради 1 where не заменяется на that, а who/which часто принимаются вместе с that — как в оригинале.</li>
+<li>Разгадка фолианта сюжетная, отдельного «обвинения» нет: код открывается, когда зажжены все девять свечей.</li>
+<li>Это новая страница Shadow School, slug <code>shadow-school-lost-souls</code>. Другие уроки серии не затронуты.</li>
+</ul>
+
+<h2 id="keys">Ключи</h2>
+<p>Code: `SS-LS-FREESOULS`</p>
+<p>Storage: `tutorcall-shadow-school-lost-souls-v1`</p>
+<p>Slug: `shadow-school-lost-souls`</p>
+<p>Sanity-checked against public/lessons/shadow-school-lost-souls/app.js (data taken from the Arena source).</p>
+<h3>Сундук со словами</h3>
+<p>10 flip-cards (не проверяются для кода): Library, Librarian, Floating, Shelf, Manuscript, Spell, Invisible, Knowledge, Dust, Quiet.</p>
+<h3>Задание I · Читальный зал (выбор who / which / where / that)</h3>
+<p>1. The librarian is an invisible spirit **who** guards the manuscript.</p>
+<p class='sub'>Подсказка: Дух — это существо. О существах мы говорим…</p>
+<p>2. We found a cold shelf **where** the director&#x27;s diary hides.</p>
+<p class='sub'>Подсказка: Полка — это место. Где? → …</p>
+<p>3. The manuscript holds an old spell **which** gives freedom.</p>
+<p class='sub'>Подсказка: Заклинание — предмет (не человек и не место).</p>
+<p>4. The folio is the only book **that** keeps the spell of freedom.</p>
+<p class='sub'>Подсказка: После the only / the best любимое слово хранителя — …</p>
+<p>5. We met a quiet student **who** reads at midnight.</p>
+<p class='sub'>Подсказка: Ученик — человек. О людях мы говорим…</p>
+<p>6. There is a warm room **where** the manuscripts wait.</p>
+<p class='sub'>Подсказка: Комната — место. В ней? → …</p>
+<h3>Задание II · Кабинет хранителя (сборка из слов)</h3>
+<p>1. The librarian who guards the books is invisible.</p>
+<p class='sub'>Библиотекарь, который охраняет книги, невидим.</p>
+<p>2. He is a quiet spirit who loves dust and manuscripts.</p>
+<p class='sub'>Он — тихий дух, который любит пыль и рукописи.</p>
+<p>3. She is the ghost who knows where the diary sleeps.</p>
+<p class='sub'>Она — призрак, который знает, где спит дневник.</p>
+<p>4. He lives in a library where books fly at night.</p>
+<p class='sub'>Он живёт в библиотеке, где книги летают ночью.</p>
+<p>5. He guards a folio which keeps the spell of freedom.</p>
+<p class='sub'>Он охраняет фолиант, который хранит заклинание свободы.</p>
+<p>6. He is the keeper that protects our quiet knowledge.</p>
+<p class='sub'>Он — хранитель, который защищает нашу тихую мудрость.</p>
+<h3>Задание III · Стеллажи (номер полки)</h3>
+<p>Полки:</p>
+<li>Полка I: spell-books which glow violet</li>
+<li>Полка II: atlases where the BLUE map sleeps</li>
+<li>Полка III: atlases where the RED map sleeps</li>
+<li>Полка IV: novels which whisper jokes</li>
+<li>Полка V: dictionaries which wear grey coats</li>
+<li>Полка VI: a corner where the candles dream</li>
+<p>1. The director&#x27;s diary rests where the atlases stand next to the BLUE map.</p>
+<p class='sub'>Дневник директора отдыхает там, где атласы стоят рядом с СИНЕЙ картой.</p>
+<p class='sub'>Ответ: Полка II (atlases where the BLUE map sleeps)</p>
+<p>2. The screaming spell-book glows on the shelf which holds the violet spines.</p>
+<p class='sub'>Кричащая книга заклинаний светится на полке, где стоят лиловые корешки.</p>
+<p class='sub'>Ответ: Полка I (spell-books which glow violet)</p>
+<p>3. The joking novels live on the shelf which whispers back.</p>
+<p class='sub'>Романы-шутники живут на полке, которая шепчет в ответ.</p>
+<p class='sub'>Ответ: Полка IV (novels which whisper jokes)</p>
+<p>4. The old dictionary, which knows every word, wears a grey coat.</p>
+<p class='sub'>Старый словарь, который знает каждое слово, носит серое пальто.</p>
+<p class='sub'>Ответ: Полка V (dictionaries which wear grey coats)</p>
+<p>5. The RED map sleeps where the atlases burn in autumn colours.</p>
+<p class='sub'>КРАСНАЯ карта спит там, где атласы горят осенними красками.</p>
+<p class='sub'>Ответ: Полка III (atlases where the RED map sleeps)</p>
+<p>6. The lantern oil waits in the corner where the candles dream.</p>
+<p class='sub'>Масло для фонаря ждёт в углу, где свечи видят сны.</p>
+<p class='sub'>Ответ: Полка VI (a corner where the candles dream)</p>
+<h3>Задание IV · Комната рукописей (нажми неверное местоимение; дух подставит исправление)</h3>
+<p>1. Было: The librarian which guards the keys is a ghost.</p>
+<p class='sub'>Нажать: «which» → who. Станет: The librarian who guards the keys is a ghost.</p>
+<p class='sub'>Библиотекарь — существо → who.</p>
+<p>2. Было: This is the shelf who hides the diary.</p>
+<p class='sub'>Нажать: «who» → where. Станет: This is the shelf where hides the diary.</p>
+<p class='sub'>Полка — место → where.</p>
+<p>3. Было: The library where floats above the fog is old.</p>
+<p class='sub'>Нажать: «where» → which. Станет: The library which floats above the fog is old.</p>
+<p class='sub'>Библиотека — предмет и подлежащее → which / that.</p>
+<p>4. Было: The spell who frees the souls sleeps in the folio.</p>
+<p class='sub'>Нажать: «who» → that. Станет: The spell that frees the souls sleeps in the folio.</p>
+<p class='sub'>Заклинание — предмет → which / that (who только для людей!).</p>
+<p>5. Было: We found the room which the manuscripts wait.</p>
+<p class='sub'>Нажать: «which» → where. Станет: We found the room where the manuscripts wait.</p>
+<p class='sub'>Комната — место, а не предмет → where.</p>
+<p>6. Было: The students which read at midnight are brave.</p>
+<p class='sub'>Нажать: «which» → who. Станет: The students who read at midnight are brave.</p>
+<p class='sub'>Ученики — люди → who.</p>
+<p>7. Было: The folio where keeps the spell glows violet.</p>
+<p class='sub'>Нажать: «where» → which. Станет: The folio which keeps the spell glows violet.</p>
+<p class='sub'>Фолиант — предмет-подлежащее → which / that.</p>
+<h3>Задание V · Запретное крыло (указатели)</h3>
+<p>1. Shelf 1 — for readers **who / that** know the password.</p>
+<p class='sub'>для читателей, которые знают пароль</p>
+<p>2. Shelf 2 — for books **which / that** scream at midnight.</p>
+<p class='sub'>для книг, которые кричат в полночь</p>
+<p>3. Shelf 3 — the place **where** the banned maps sleep.</p>
+<p class='sub'>место, где спят запрещённые карты</p>
+<p>4. Shelf 4 — for the spell **that / which** opens the cage.</p>
+<p class='sub'>для заклинания, которое открывает клетку</p>
+<p>5. Shelf 5 — the desk **where** the ghost writes letters.</p>
+<p class='sub'>стол, где призрак пишет письма</p>
+<p>6. Shelf 6 — for students **who / that** are not afraid of the dark.</p>
+<p class='sub'>для учеников, которые не боятся темноты</p>
+<h3>Тетрадь 1 · Окна в предложениях</h3>
+<p>1. The ghost **who / that** guards the library is invisible.</p>
+<p class='sub'>Призрак, который охраняет библиотеку, невидим.</p>
+<p>2. This is the desk **where** the librarian writes letters.</p>
+<p class='sub'>Это стол, где библиотекарь пишет письма.</p>
+<p>3. The manuscript **which / that** holds the spell is very old.</p>
+<p class='sub'>Рукопись, в которой живёт заклинание, очень старая.</p>
+<p>4. Students **who / that** love reading come here at midnight.</p>
+<p class='sub'>Ученики, которые любят читать, приходят сюда в полночь.</p>
+<p>5. The shelf **where** we keep the atlases is cold.</p>
+<p class='sub'>Полка, где мы храним атласы, холодная.</p>
+<p>6. The candle **which / that** burns near the door never sleeps.</p>
+<p class='sub'>Свеча, которая горит у двери, никогда не спит.</p>
+<p>7. The room **where** the manuscripts wait is warm.</p>
+<p class='sub'>Комната, где ждут рукописи, тёплая.</p>
+<p>8. A reader **who / that** knows the password can open the cage.</p>
+<p class='sub'>Читатель, который знает пароль, может открыть клетку.</p>
+<h3>Тетрадь 2 · Собери предложение</h3>
+<p>Засчитывается любая форма из списка (регистр, точка и лишние пробелы не важны).</p>
+<p>1. The librarian is a ghost. + The ghost knows every shelf.</p>
+<p class='sub'>— The librarian is a ghost who knows every shelf.</p>
+<p class='sub'>— The librarian is a ghost that knows every shelf.</p>
+<p class='sub'>Библиотекарь — призрак, который знает каждую полку.</p>
+<p>2. We opened a folio. + The folio keeps the spell.</p>
+<p class='sub'>— We opened a folio which keeps the spell.</p>
+<p class='sub'>— We opened a folio that keeps the spell.</p>
+<p class='sub'>Мы открыли фолиант, который хранит заклинание.</p>
+<p>3. This is the hall. + The books float in the hall.</p>
+<p class='sub'>— This is the hall where the books float.</p>
+<p class='sub'>Это зал, где книги парят в воздухе.</p>
+<p>4. The dust is everywhere. + The dust remembers old readers.</p>
+<p class='sub'>— The dust which remembers old readers is everywhere.</p>
+<p class='sub'>— The dust that remembers old readers is everywhere.</p>
+<p class='sub'>Пыль, которая помнит старых читателей, везде.</p>
+<p>5. She found a quiet room. + The students read in the room.</p>
+<p class='sub'>— She found a quiet room where the students read.</p>
+<p class='sub'>Она нашла тихую комнату, где ученики читают.</p>
+<p>6. The crow is the only bird. + The bird visits the library.</p>
+<p class='sub'>— The crow is the only bird that visits the library.</p>
+<p class='sub'>— The crow is the only bird which visits the library.</p>
+<p class='sub'>Ворона — единственная птица, которая навещает библиотеку.</p>
+<p>7. The lantern is the light. + The light never sleeps.</p>
+<p class='sub'>— The lantern is the light which never sleeps.</p>
+<p class='sub'>— The lantern is the light that never sleeps.</p>
+<p class='sub'>Фонарь — свет, который никогда не спит.</p>
+<h3>Тетрадь 3 · Половинки</h3>
+<p>1. The librarian is a spirit who guards the books.  — Библиотекарь — дух, который охраняет книги.</p>
+<p>2. This is the shelf where the diary sleeps.  — Это полка, где спит дневник.</p>
+<p>3. The folio keeps a spell which gives freedom.  — Фолиант хранит заклинание, которое даёт свободу.</p>
+<p>4. We found a room where the manuscripts wait.  — Мы нашли комнату, где ждут рукописи.</p>
+<p>5. She is the student who reads at midnight.  — Она — ученица, которая читает в полночь.</p>
+<p>6. The crow is the bird that visits the library.  — Ворона — птица, которая навещает библиотеку.</p>
+<p>7. There is a desk where the ghost writes letters.  — Есть стол, где призрак пишет письма.</p>
+<p>8. Dust covers the tables which remember old readers.  — Пыль покрывает столы, которые помнят старых читателей.</p>
+<h3>Тетрадь 4 · Говорение</h3>
+<p>Таймер 60 секунд только по кнопке. Свеча зажигается, когда отмечены все 4 галочки самопроверки:</p>
+<li>Я говорил(а) около 60 секунд</li>
+<li>Я использовал(а) who</li>
+<li>Я использовал(а) which или that</li>
+<li>Я использовал(а) where</li>
+<p>План:</p>
+<li>Представь хранителя: He is a spirit who…</li>
+<li>Опиши его дом: He lives in a library where…</li>
+<li>Скажи, что он охраняет: He guards a folio which…</li>
+<li>Объясни, почему его не видно: He is invisible because…</li>
+<li>Финал: I want to free the souls that…</li>
+<p>Образцы:</p>
+<li>Who is the librarian? He is a spirit who guards the books.</li>
+<li>Where does he live? He lives in a library where books fly.</li>
+<li>What does he guard? He guards a folio which keeps the spell.</li>
+<li>Which books does he love? He loves books that smell of dust.</li>
+<li>Why is he quiet? He is a keeper who protects the quiet.</li>
+<p>Код в конце: `SS-LS-FREESOULS` (открывается при 9/9 свечей).</p>
+
+<h2>Лист тетради для печати</h2>
+<p>Распечатайте эту страницу или только блок ниже. На странице ученика кнопки печати нет.</p>
+<div style="background:#e8eeea;color:#17262d;padding:24px 28px;margin:16px 0">
+<p style="text-transform:uppercase;letter-spacing:.2em;font-size:11px;font-weight:800">Shadow School · Midnight Library</p>
+<p style="font-family:Georgia,serif;font-size:28px;margin:4px 0 8px">Worksheet: Relative Clauses</p>
+<p>Name: _________________ &nbsp; Date: ________ &nbsp; class 7___</p>
+<ol>
+<li>Fill who / which / where / that. (8 sentences — see keys, Workbook 1.)</li>
+<li>Join two sentences with a relative clause. Write your own sentence.</li>
+<li>Match the two halves of 8 sentences.</li>
+<li>Speak for 60 seconds about the librarian using who, which, where and that.</li>
+</ol>
+</div>
+</body>
+</html>
