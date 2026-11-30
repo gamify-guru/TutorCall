@@ -36,6 +36,7 @@
 
   function defaultState(){
     return {
+      schema: FT.SCHEMA || 3,
       c1:{}, c2:{}, c2t:null, c3:{}, c3d:null,
       c4:{}, note:[], hw1:{}, hw2:{}, hw3:{},
       hw4:{ s1:[], s2:[] },
@@ -50,6 +51,7 @@
       const raw = localStorage.getItem(FT.STORAGE_KEY);
       if (!raw) return defaultState();
       const p = JSON.parse(raw);
+      if ((p.schema || 0) !== (FT.SCHEMA || 3)) return defaultState();
       const d = defaultState();
       const st = {
         ...d, ...p,
@@ -153,7 +155,7 @@
       return got.every((x,i) => x === s.correctOrder[i]);
     }).length;
   }
-  function classMax(){ return 9+9+9+9; }
+  function classMax(){ return 9+10+9+9; }
   function classScore(){ return c1Score()+c2Score()+c3Score()+c4Score(); }
   function hwMax(){ return 8+8+10+2; }
   function hwScore(){ return hw1Score()+hw2Score()+hw3Score()+hw4Score(); }
@@ -166,7 +168,7 @@
     if (lab) lab.textContent = pct + '%';
     const set = (id, n, m) => { const el=$(id); if(el) el.textContent = n+' / '+m; };
     set('#c1Badge', c1Score(), 9);
-    set('#c2Badge', c2Score(), 9);
+    set('#c2Badge', c2Score(), 10);
     set('#c3Badge', c3Score(), 9);
     set('#c4Badge', c4Score(), 9);
     set('#hw1Badge', hw1Score(), 8);
@@ -190,11 +192,11 @@
       state.c3.c3_1===true, state.c3.c3_4===false
     ];
     const q2bits = [
-      state.c1.c1_6==='8.45', state.c2.c2_4==='v2', state.c2.c2_5==='v1',
+      state.c1.c1_6==='8.45', state.c2.c2_5==='v2', state.c2.c2_6==='v3',
       state.c3.c3_6===false, state.c4.c4_2==='clue'
     ];
     const q3bits = [
-      state.c1.c1_7==='carefully', state.c2.c2_7==='v2', state.c3.c3_7===true,
+      state.c1.c1_7==='carefully', state.c2.c2_8==='v3', state.c3.c3_7===true,
       state.c3.c3_8===false, state.c3d===FT.C3_DED.answer, state.c4.c4_3==='clue'
     ];
     const pct = bits => Math.round(bits.filter(Boolean).length / bits.length * 100);
@@ -453,7 +455,7 @@
     sum.innerHTML = `<p>Класс: <b>${classScore()} / ${classMax()}</b> · Тетрадь: <b>${hwScore()} / ${hwMax()}</b></p>
       <ul style="margin:8px 0 0 18px;color:var(--muted)">
         <li>Этап 1 — факты и наречия: ${c1Score()}/9</li>
-        <li>Этап 2 — голоса и поворот: ${c2Score()}/9</li>
+        <li>Этап 2 — голоса и поворот: ${c2Score()}/10</li>
         <li>Этап 3 — правда / вывод: ${c3Score()}/9</li>
         <li>Этап 4 — улики: ${c4Score()}/9</li>
       </ul>`;

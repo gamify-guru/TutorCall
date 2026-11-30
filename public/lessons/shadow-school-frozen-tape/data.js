@@ -2,13 +2,17 @@
 window.FT = {
   STORAGE_KEY: 'tutorcall-shadow-school-frozen-tape-v1',
   CODE: 'SS-FT-EYE-NOTE',
+  SCHEMA: 3,
   AUDIO: 'audio/frozen-tape.mp3',
   DURATION: 67.13,
   SEGMENTS: {
     all:    { start: 0,     end: 67.13, label: 'Play all' },
     cold:   { start: 0,     end: 21.44, label: '1 · The cold east wing' },
     sounds: { start: 22.24, end: 51.28, label: '2 · Footsteps and the bell' },
-    note:   { start: 51.92, end: 67.13, label: '3 · The note and tonight' }
+    note:   { start: 51.92, end: 67.13, label: '3 · The note and tonight' },
+    voice1: { start: 0.00,  end:  7.36, label: 'Voice 1 · lower male' },
+    voice2: { start: 7.36,  end: 12.08, label: 'Voice 2 · mid-pitch' },
+    voice3: { start: 12.88, end: 21.44, label: 'Voice 3 · higher voice' }
   },
 
   C1: [
@@ -37,16 +41,16 @@ window.FT = {
       options: ['three days ago', 'three weeks ago', 'this morning'],
       answer: 'three days ago',
       whyOk: 'Да: «stopped working three days ago».',
-      whyBad: 'Voice 2 говорит: отопление не работает already three days ago, не три недели и не с утра.'
+      whyBad: 'Voice 3 говорит: отопление не работает already three days ago, не три недели и не с утра.'
     },
     {
       id: 'c1_4', seg: 'cold',
-      before: 'Voice 2 checked the heating. The pipes were cold, but the doors were ',
+      before: 'Voice 3 checked the heating. The pipes were cold, but the doors were ',
       after: '.',
       options: ['locked', 'open', 'broken'],
       answer: 'locked',
-      whyOk: 'Да: «But the doors were locked. Nobody should be in there».',
-      whyBad: 'В записи: двери были locked — поэтому «никто не должен быть внутри».'
+      whyOk: 'Да: Voice 3 говорит «But the doors were locked. Nobody should be in there».',
+      whyBad: 'В записи Voice 3: двери были locked — поэтому «никто не должен быть внутри».'
     },
     {
       id: 'c1_5', seg: 'sounds',
@@ -68,7 +72,7 @@ window.FT = {
     },
     {
       id: 'c1_7', seg: 'note',
-      before: 'Voice 2 says: “We should look at it ',
+      before: 'Voice 3 says: “We should look at it ',
       after: ' tomorrow.”',
       options: ['carefully', 'careless', 'angrily'],
       answer: 'carefully',
@@ -95,19 +99,22 @@ window.FT = {
     }
   ],
 
+
   C2: [
-    { id: 'c2_1', quote: '“We can’t stay here another night. The east wing is freezing.”', answer: 'v1', whyOk: 'Это Voice 1: сразу хочет уйти и закрыть крыло.', whyBad: 'Это начало записи — встревоженный Voice 1, не тот, кто потом проверял отопление.' },
-    { id: 'c2_2', quote: '“The heating in the east wing stopped working three days ago. I checked it myself.”', answer: 'v2', whyOk: 'Это Voice 2: сам проверил отопление.', whyBad: 'Про отопление «I checked it myself» говорит Voice 2, не встревоженный первый голос.' },
-    { id: 'c2_3', quote: '“Then why do I hear footsteps? Someone is walking up there at night.”', answer: 'v1', whyOk: 'Voice 1 слышал шаги прошлой ночью.', whyBad: 'Вопрос про шаги задаёт Voice 1 — это поворот от холода к странным звукам.' },
-    { id: 'c2_4', quote: '“I heard something too. It sounded like… like a bell. But the old bell hasn’t worked for years.”', answer: 'v2', whyOk: 'Voice 2 тоже что-то слышал и вспоминает, что старый колокол давно не работает.', whyBad: '«I heard something too» и факт, что колокол не работал years, — реплика Voice 2.' },
-    { id: 'c2_5', quote: '“I also heard the bell. Just once. At 8.45.”', answer: 'v1', whyOk: 'Voice 1 тоже слышал колокол, один раз, в 8.45.', whyBad: 'Про 8.45 говорит Voice 1: «I also heard the bell. Just once. At 8.45».' },
-    { id: 'c2_6', quote: '“Maybe it’s just the wind. The storm is strong tonight.”', answer: 'v2', whyOk: 'Voice 2 предлагает обычное объяснение — ветер и буря.', whyBad: 'Идею про ветер предлагает Voice 2, более спокойный голос.' },
-    { id: 'c2_7', quote: '“Perhaps. But I found a note near the door this morning. It had a strange eye symbol on it.”', answer: 'v2', whyOk: 'Мы относим записку к Voice 2: ответ на «это просто ветер» и предложение посмотреть её tomorrow.', whyBad: 'Записку с глазом нашёл тот, кто отвечает на идею про ветер и предлагает посмотреть её завтра — в этом уроке это Voice 2. (Имена на ленте не названы.)' },
-    { id: 'c2_8', quote: '“Tomorrow? I want that wing closed tonight.”', answer: 'v1', whyOk: 'Voice 1 не хочет ждать до завтра — крыло нужно закрыть tonight.', whyBad: '«Tomorrow? I want that wing closed tonight» — это Voice 1, тот же встревоженный голос, что не хочет оставаться на ночь.' }
+    { id: 'c2_1', quote: '“We can’t stay here another night. The east wing is freezing.”', answer: 'v1', whyOk: 'Это Voice 1, низкий мужской голос — он начинает запись.', whyBad: 'Это начало записи. Так говорит Voice 1, низкий мужской голос, не средний и не более высокий.' },
+    { id: 'c2_2', quote: '“I used to like staying late. Now I just want to go home. My head hurts all the time.”', answer: 'v2', whyOk: 'Это Voice 2, средний голос: голова болит, хочется домой.', whyBad: 'Про головную боль и «I used to like staying late» говорит Voice 2, средний голос — не низкий Voice 1.' },
+    { id: 'c2_3', quote: '“The heating in the east wing stopped working three days ago. I checked it myself.”', answer: 'v3', whyOk: 'Это Voice 3, более высокий голос: сам проверил отопление.', whyBad: '«I checked it myself» говорит Voice 3, более высокий голос, не Voice 1 и не Voice 2.' },
+    { id: 'c2_4', quote: '“Then why do I hear footsteps? Someone is walking up there at night.”', answer: 'v1', whyOk: 'Шаги слышал Voice 1, низкий мужской голос.', whyBad: 'Вопрос про шаги задаёт Voice 1 — это поворот от холода к странным звукам.' },
+    { id: 'c2_5', quote: '“I heard something too. It sounded like… like a bell. But the old bell hasn’t worked for years.”', answer: 'v2', whyOk: 'Это Voice 2: он тоже слышал колокол и помнит, что тот давно не работает.', whyBad: '«I heard something too» и «hasn’t worked for years» — реплика Voice 2, среднего голоса.' },
+    { id: 'c2_6', quote: '“I also heard the bell. Just once. At 8.45.”', answer: 'v3', whyOk: 'Про 8.45 говорит Voice 3, более высокий голос.', whyBad: '«I also heard the bell. Just once. At 8.45» — это Voice 3, не Voice 1. Раньше эта реплика была ошибочно отдана первому голосу.' },
+    { id: 'c2_7', quote: '“Maybe it’s just the wind. The storm is strong tonight.”', answer: 'v2', whyOk: 'Идею про ветер предлагает Voice 2, средний голос.', whyBad: '«Maybe it’s just the wind» говорит Voice 2, не тот голос, что нашёл записку (это Voice 3).' },
+    { id: 'c2_8', quote: '“Perhaps. But I found a note near the door this morning. It had a strange eye symbol on it.”', answer: 'v3', whyOk: 'Записку с глазом нашёл Voice 3, более высокий голос, и положил её в стол.', whyBad: 'Записку нашёл Voice 3 (более высокий голос), а не Voice 2, который только что говорил про ветер.' },
+    { id: 'c2_9', quote: '“Tomorrow? I want that wing closed tonight.”', answer: 'v1', whyOk: 'Voice 1, низкий мужской голос, не хочет ждать до завтра.', whyBad: '«Tomorrow? I want that wing closed tonight» — это снова Voice 1, тот же низкий мужской голос, что хотел закрыть крыло с самого начала.' }
   ],
   C2_VOICES: [
-    { id: 'v1', label: 'Voice 1' },
-    { id: 'v2', label: 'Voice 2' }
+    { id: 'v1', label: 'Voice 1 — lower male' },
+    { id: 'v2', label: 'Voice 2 — mid-pitch' },
+    { id: 'v3', label: 'Voice 3 — higher voice' }
   ],
   C2_TURN: {
     id: 'c2t',
@@ -115,7 +122,7 @@ window.FT = {
     options: [
       { id: 'pipes', text: 'When they talk about the pipes being cold.' },
       { id: 'footsteps', text: 'When Voice 1 asks why they hear footsteps at night.' },
-      { id: 'home', text: 'When Voice 1 says their head hurts and they want to go home.' },
+      { id: 'home', text: 'When Voice 2 says their head hurts and they want to go home.' },
       { id: 'spring', text: 'When they first say the wing should close until spring.' }
     ],
     answer: 'footsteps',
@@ -126,7 +133,7 @@ window.FT = {
   C3: [
     { id: 'c3_1', text: 'The east wing is freezing.', answer: true, whyOk: 'Да: так и сказано в первой реплике.', whyBad: 'В записи прямо: «The east wing is freezing».' },
     { id: 'c3_2', text: 'The heating stopped working three weeks ago.', answer: false, whyOk: 'Верно, это неправда: отопление сломалось three days ago.', whyBad: 'Нет: «stopped working three days ago», не three weeks ago.' },
-    { id: 'c3_3', text: 'Voice 2 checked the heating, and the pipes were cold.', answer: true, whyOk: 'Да: «I checked it myself. The pipes are cold».', whyBad: 'Voice 2 сам проверил отопление и говорит, что трубы холодные.' },
+    { id: 'c3_3', text: 'Voice 3 checked the heating, and the pipes were cold.', answer: true, whyOk: 'Да: «I checked it myself. The pipes are cold».', whyBad: 'Voice 3 сам проверил отопление и говорит, что трубы холодные.' },
     { id: 'c3_4', text: 'The doors of the east wing were open all night.', answer: false, whyOk: 'Верно, это неправда: «the doors were locked».', whyBad: 'Наоборот: двери были locked, поэтому «nobody should be in there».' },
     { id: 'c3_5', text: 'Voice 1 heard footsteps in the east wing yesterday.', answer: true, whyOk: 'Да: «I heard it yesterday, clearly».', whyBad: 'Voice 1 слышал шаги yesterday, clearly.' },
     { id: 'c3_6', text: 'The old bell usually rings at 8.45.', answer: false, whyOk: 'Верно, это неправда: раньше он звонил в 9, а вчера — раньше, в 8.45.', whyBad: '«It used to ring at 9. But last night it rang earlier» — в 8.45. Обычное время было 9.' },
@@ -174,7 +181,7 @@ window.FT = {
     { id: 'hw1_3', before: '“We should look at it ', after: ' tomorrow.”', answer: 'carefully', whyOk: 'На ленте: «look at it carefully tomorrow».', whyBad: 'Нужно наречие carefully, не прилагательное careful.' },
     { id: 'hw1_4', before: 'Voice 1 asks about the footsteps ', after: '.', answer: 'anxiously', whyOk: 'Так мы описываем, как звучит вопрос про шаги — встревоженно. Этого слова на ленте нет.', whyBad: 'Anxiously описывает КАК задан вопрос про шаги. Это не слово с ленты.' },
     { id: 'hw1_5', before: '“Maybe it’s just the wind,” Voice 2 says ', after: '.', answer: 'calmly', whyOk: 'Голос предлагает спокойное объяснение. Слова calmly на ленте нет.', whyBad: 'Calmly — как звучит фраза про ветер, не слово с записи.' },
-    { id: 'hw1_6', before: '“Nobody should be in there,” Voice 2 says ', after: '.', answer: 'firmly', whyOk: 'Утверждение звучит твёрдо. Слова firmly на ленте нет.', whyBad: 'Firmly описывает тон фразы про запертые двери.' },
+    { id: 'hw1_6', before: '“Nobody should be in there,” Voice 3 says ', after: '.', answer: 'firmly', whyOk: 'Утверждение звучит твёрдо. Слова firmly на ленте нет.', whyBad: 'Firmly описывает тон фразы про запертые двери.' },
     { id: 'hw1_7', before: '“Tomorrow?” Voice 1 answers ', after: '.', answer: 'firmly', whyOk: 'Короткое «Tomorrow?» и «I want that wing closed tonight» звучат твёрдо и резко.', whyBad: 'Здесь снова firmly: Voice 1 не хочет ждать до завтра.' },
     { id: 'hw1_8', before: 'Voice 1 told them to close the east wing until spring, and to close it ', after: '.', answer: 'completely', whyOk: 'Снова слово с ленты: «Close it completely».', whyBad: 'Нужно completely — так Voice 1 говорит о закрытии крыла.' }
   ],
@@ -184,8 +191,8 @@ window.FT = {
       { id: 'a', text: 'The heating stopped working three days ago.' },
       { id: 'b', text: 'Someone opened all the windows for a test.' },
       { id: 'c', text: 'The school closed the wing in October.' }
-    ], answer: 'a', whyOk: 'Voice 2: отопление не работает three days ago, трубы холодные.', whyBad: 'Холод из-за отопления, которое сломалось three days ago. Про окна и «sealed since October» на ленте ничего нет.' },
-    { id: 'hw2_2', prompt: 'Why does Voice 2 think nobody should be in the east wing?', options: [
+    ], answer: 'a', whyOk: 'Voice 3: отопление не работает three days ago, трубы холодные.', whyBad: 'Холод из-за отопления, которое сломалось three days ago. Про окна и «sealed since October» на ленте ничего нет.' },
+    { id: 'hw2_2', prompt: 'Why does Voice 3 think nobody should be in the east wing?', options: [
       { id: 'a', text: 'The doors were locked.' },
       { id: 'b', text: 'A guard stands at the stairs every night.' },
       { id: 'c', text: 'The wing is full of students.' }
@@ -203,7 +210,7 @@ window.FT = {
     { id: 'hw2_5', prompt: 'Why might it not be only the wind?', options: [
       { id: 'a', text: 'Someone found a note with a strange eye symbol near the door.' },
       { id: 'b', text: 'The storm is strong tonight, so the wind is enough.' },
-      { id: 'c', text: 'Voice 1’s head hurts all the time.' }
+      { id: 'c', text: 'Voice 2’s head hurts all the time.' }
     ], answer: 'a', whyOk: 'После идеи про ветер появляется записка с символом глаза — это уже не просто буря.', whyBad: 'Буря и головная боль не объясняют записку с глазом у двери.' },
     { id: 'hw2_6', prompt: 'Why does Voice 1 not want to wait until tomorrow?', options: [
       { id: 'a', text: 'They want the east wing closed tonight.' },
