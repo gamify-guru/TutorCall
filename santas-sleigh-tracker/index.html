@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c1f16" />
+  <meta name="description" content="The Case of the Missing Paths — Santa's Sleigh Tracker. Academy Stars 3, Unit 3, Lesson 6: was / were and sequenced information." />
+  <title>Дело о пропавших маршрутах — Santa's Sleigh Tracker</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./fonts.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="snow" aria-hidden="true"></div>
+
+  <header class="hud">
+    <div class="hud-in">
+      <a class="brand" href="#intro">
+        <img src="images/hero.jpg" alt="" />
+        <h1>SANTA'S SLEIGH TRACKER<small>AS3 · Unit 3 · L6</small></h1>
+      </a>
+      <div class="hud-bells" title="Route bells">
+        <span class="bell" id="bell0" aria-hidden="true">🔔</span>
+        <span class="bell" id="bell1" aria-hidden="true">🔔</span>
+        <span class="bell" id="bell2" aria-hidden="true">🔔</span>
+      </div>
+      <div class="clarity" aria-label="Radar clarity">
+        <div class="clarity-top"><span>Radar</span><b id="hudClarityPct">0%</b></div>
+        <div class="bar"><i id="hudClarityBar"></i></div>
+      </div>
+      <button class="menu-btn" type="button" data-action="menu" aria-label="Открыть меню">☰</button>
+      <nav id="hudNav">
+        <a href="#intro" data-action="nav">История</a>
+        <a href="#board" data-action="nav">Радар</a>
+        <a href="#m1sec" data-action="nav">1 Дейзи</a>
+        <a href="#m2sec" data-action="nav">2 Элла</a>
+        <a href="#m3sec" data-action="nav">3 Рассказчик</a>
+        <a href="#finsec" data-action="nav">Доклад</a>
+        <a href="#homework" data-action="nav">Тетрадь</a>
+        <button class="nav-btn" type="button" data-action="cards">Карточки</button>
+        <button class="nav-btn nav-reset" type="button" data-action="restart">↺ Начать заново</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="intro">
+      <div class="wrap hero-grid">
+        <figure class="poster-frame reveal">
+          <img src="images/hero.jpg" alt="The Case of the Missing Paths: two elves at a glowing map table, Santa's sleigh in the window, portraits of Daisy, Ella, Flo and the narrator" />
+          <figcaption class="poster-cap">The Case of the Missing Paths · North Pole Control Centre</figcaption>
+        </figure>
+        <div class="story reveal">
+          <span class="kicker">Срочное сообщение с Северного полюса</span>
+          <h2>Добро пожаловать, следопыт путей!</h2>
+          <div class="goal">
+            <b>Цель урока.</b> Научиться слушать и рассказывать маршрут по порядку (first, then, after that, next) и правильно выбирать <b>was / were</b>.
+          </div>
+          <p>Прошлой ночью Санта сделал пробный полёт. В городе остались три помощника: <b>тётя Дейзи (Aunt Daisy)</b>, сёстры-эльфы <b>Элла и Фло</b> и маленький <b>рассказчик</b> — мальчик с телефоном. Но радар сломался, и три светящихся пути на столе перемешались.</p>
+          <p>Ты — новый Path Tracker в мастерской эльфов. Послушай запись из учебника (CD1 Track 30), восстанови три маршрута и скажи Санте, <b>в каком парке</b> закончил путь каждый помощник.</p>
+          <div class="chars">
+            <figure class="char"><img src="images/daisy.jpg" alt="Aunt Daisy" /><figcaption>Daisy<small>the red route</small></figcaption></figure>
+            <figure class="char"><img src="images/ella.jpg" alt="Ella" /><figcaption>Ella<small>green route</small></figcaption></figure>
+            <figure class="char"><img src="images/flo.jpg" alt="Flo" /><figcaption>Flo<small>with Ella</small></figcaption></figure>
+            <figure class="char"><img src="images/narrator.jpg" alt="The narrator" /><figcaption>Narrator<small>the gold route</small></figcaption></figure>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-gold" href="#player">Дальше: включить аудио</a>
+            <button class="btn btn-ghost" type="button" data-action="cards">Карточки порядка</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="player">
+      <div class="wrap">
+        <div class="player reveal">
+          <div class="player-h">
+            <div>
+              <b>🎧 Course-book audio</b>
+              <span>Academy Stars 3 · Unit 3 · Lesson 6 · Activity 2 · CD1 Track 30</span>
+            </div>
+            <span>Play only when you tap a button. Reset stops the sound.</span>
+          </div>
+          <audio id="track" src="audio/as3-u03-cd1-track30.mp3" preload="none" controls></audio>
+          <div class="seg-btns">
+            <button class="btn btn-ghost" type="button" data-action="seg" data-seg="all">Play all</button>
+            <button class="btn btn-ghost" type="button" data-action="seg" data-seg="daisy">1 · Aunt Daisy</button>
+            <button class="btn btn-ghost" type="button" data-action="seg" data-seg="ella">2 · Ella &amp; Flo</button>
+            <button class="btn btn-ghost" type="button" data-action="seg" data-seg="narrator">3 · The narrator</button>
+          </div>
+        </div>
+        <div class="next-wrap"><a class="btn btn-gold" href="#board">Дальше: радар</a></div>
+      </div>
+    </section>
+
+    <section id="board">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="kicker">Mission board</span>
+          <h2 class="banner-title">Three routes. One broken radar.</h2>
+          <p class="sec-sub">Каждый восстановленный маршрут даёт золотой колокольчик. Все три миссии открыты — можно идти в любом порядке. Формат у каждой свой.</p>
+          <div class="flake">❄</div>
+        </div>
+        <div class="board-grid">
+          <article class="bcard reveal" style="--rc:var(--path-red)">
+            <div style="display:flex;gap:12px;align-items:center"><img class="avimg" src="images/daisy.jpg" alt="Aunt Daisy" /><div><div class="kicker">The red route</div><h3>Aunt Daisy</h3></div></div>
+            <p>6 places · put them on the line in the order from the audio.</p>
+            <div class="st wip" id="bc-daisy"></div>
+            <button class="btn btn-gold" data-action="goroute" data-route="daisy">Go to mission 1 →</button>
+          </article>
+          <article class="bcard reveal" style="--rc:var(--path-green)">
+            <div style="display:flex;gap:12px;align-items:center"><img class="avimg" src="images/ella.jpg" alt="Ella" /><div><div class="kicker">The green route</div><h3>Ella &amp; Flo</h3></div></div>
+            <p>6 sentences · choose the sequence word from the audio.</p>
+            <div class="st wip" id="bc-ella"></div>
+            <button class="btn btn-gold" data-action="goroute" data-route="ella">Go to mission 2 →</button>
+          </article>
+          <article class="bcard reveal" style="--rc:var(--path-gold)">
+            <div style="display:flex;gap:12px;align-items:center"><img class="avimg" src="images/narrator.jpg" alt="The narrator" /><div><div class="kicker">The gold route</div><h3>The narrator</h3></div></div>
+            <p>Listen · tap the places in order, then fix was / were.</p>
+            <div class="st wip" id="bc-narrator"></div>
+            <button class="btn btn-gold" data-action="goroute" data-route="narrator">Go to mission 3 →</button>
+          </article>
+        </div>
+        <div class="next-wrap"><a class="btn btn-gold" href="#m1sec">Дальше: миссия 1</a></div>
+      </div>
+    </section>
+
+    <section class="mission" id="m1sec">
+      <div class="wrap">
+        <div class="mission-card reveal" style="--rc:var(--path-red)">
+          <div class="m-head">
+            <img class="avimg" src="images/daisy.jpg" alt="Aunt Daisy" />
+            <div><span class="m-kick">Mission 1 · The red route</span><h3>Restore Aunt Daisy's path</h3>
+              <p class="m-sub">Listen to part 1, then drag or tap the six places onto the line in the order Daisy visited them. Extra cards are distractors.</p></div>
+            <span class="m-badge" id="mb-daisy">Open</span>
+          </div>
+          <div class="m-body">
+            <div class="seg-btns"><button class="btn btn-ghost" type="button" data-action="seg" data-seg="daisy">▶ Play Aunt Daisy</button></div>
+            <div class="bank" id="m1-bank"></div>
+            <div class="path-line" id="m1-slots" aria-label="Route line with six slots"></div>
+            <div id="m1-park"></div>
+            <div class="done-banner" id="m1-done"><h4>Bell for Aunt Daisy! 🔔</h4><p>The red route is restored and glowing on the radar.</p></div>
+          </div>
+        </div>
+        <div class="next-wrap"><a class="btn btn-gold" href="#m2sec">Дальше: миссия 2</a></div>
+      </div>
+    </section>
+
+    <section class="mission" id="m2sec">
+      <div class="wrap">
+        <div class="mission-card reveal" style="--rc:var(--path-green)">
+          <div class="m-head">
+            <img class="avimg" src="images/ella.jpg" alt="Ella" />
+            <div><span class="m-kick">Mission 2 · The green route</span><h3>Restore Ella &amp; Flo's path</h3>
+              <p class="m-sub">Yesterday Ella and Flo were with their grandparents. Choose the <b>sequence word</b> you hear in part 2 of the audio.</p></div>
+            <span class="m-badge" id="mb-ella">Open</span>
+          </div>
+          <div class="m-body">
+            <div class="seg-btns"><button class="btn btn-ghost" type="button" data-action="seg" data-seg="ella">▶ Play Ella &amp; Flo</button></div>
+            <div id="m2-rows"></div>
+            <div id="m2-park"></div>
+            <div class="done-banner" id="m2-done"><h4>Bell for Ella &amp; Flo! 🔔</h4><p>The green route is restored and glowing on the radar.</p></div>
+          </div>
+        </div>
+        <div class="next-wrap"><a class="btn btn-gold" href="#m3sec">Дальше: миссия 3</a></div>
+      </div>
+    </section>
+
+    <section class="mission" id="m3sec">
+      <div class="wrap">
+        <div class="mission-card reveal" style="--rc:var(--path-gold)">
+          <div class="m-head">
+            <img class="avimg" src="images/narrator.jpg" alt="The narrator" />
+            <div><span class="m-kick">Mission 3 · The gold route</span><h3>Restore the narrator's path</h3>
+              <p class="m-sub">Listen to part 3. Tap the six places in order, then complete two sentences from the recording with <b>was</b> or <b>were</b>.</p></div>
+            <span class="m-badge" id="mb-narrator">Open</span>
+          </div>
+          <div class="m-body">
+            <div class="seg-btns"><button class="btn btn-ghost" type="button" data-action="seg" data-seg="narrator">▶ Play the narrator</button></div>
+            <div class="tiles" id="m3-tiles"></div>
+            <div id="m3-ww" hidden>
+              <div class="srow" id="m3-ww0"></div>
+              <div class="srow" id="m3-ww1"></div>
+            </div>
+            <div id="m3-park"></div>
+            <div class="done-banner" id="m3-done"><h4>Bell for the narrator! 🔔</h4><p>The gold route is restored and glowing on the radar.</p></div>
+          </div>
+        </div>
+        <div class="next-wrap"><a class="btn btn-gold" href="#finsec">Дальше: доклад Санте</a></div>
+      </div>
+    </section>
+
+    <section id="finsec">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="kicker">Report to Santa</span>
+          <h2 class="banner-title">Tell the path out loud</h2>
+          <p class="sec-sub">Выбери один маршрут и <b>сам(а) собери</b> 6 предложений из банка фраз. Потом назови парк каждого помощника. Когда всё верно, появится код.</p>
+        </div>
+        <div class="mission-card reveal">
+          <div class="m-head">
+            <div><span class="m-kick">Final · the report channel</span><h3>Your path report</h3></div>
+            <span class="m-badge" id="mb-final">Open</span>
+          </div>
+          <div class="m-body">
+            <div class="picks" id="fin-pick"></div>
+            <div id="fin-report"></div>
+            <h4 class="kicker" style="margin-top:18px">Which park did each helper finish in?</h4>
+            <div id="fin-parks"></div>
+            <div class="btn-row"><button class="btn btn-gold" type="button" data-action="checkfinal">Check the report</button></div>
+            <div id="fin-done"></div>
+          </div>
+        </div>
+        <div class="next-wrap"><a class="btn btn-gold" href="#homework">Дальше: домашние подарки</a></div>
+      </div>
+    </section>
+
+    <section id="homework">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="kicker">Homework · at home</span>
+          <h2 class="banner-title">Three gifts for your path</h2>
+          <p class="sec-sub">Homework: three short gifts. These tasks are new — they are not the same format as the three classroom missions. Fix was / were, build your own route, and choose the next place. Your work is saved in this browser.</p>
+          <div class="flake">❄</div>
+        </div>
+        <article class="hw-card reveal">
+          <div class="hw-head"><span style="font-size:28px">🛠️</span><h3>Gift 1 · Repair the grammar</h3><span class="gift" id="hw1-gift" aria-hidden="true">🎁</span>
+            <p class="hw-sub">Six new sentences. Tap the <b>correct word</b> (was or were) to repair each one.</p></div>
+          <div id="hw1-list"></div>
+        </article>
+        <article class="hw-card reveal">
+          <div class="hw-head"><span style="font-size:28px">🖍️</span><h3>Gift 2 · Draw your own path</h3><span class="gift" id="hw2-gift" aria-hidden="true">🎁</span>
+            <p class="hw-sub">Choose <b>who</b> is walking, then build <b>six new sentences</b> from the banks. Be careful with <b>was / were</b>!</p></div>
+          <div class="phrase-bank" id="hw2-subj"></div>
+          <div id="hw2-rows"></div>
+        </article>
+        <article class="hw-card reveal">
+          <div class="hw-head"><span style="font-size:28px">🧭</span><h3>Gift 3 · Which comes next?</h3><span class="gift" id="hw3-gift" aria-hidden="true">🎁</span>
+            <p class="hw-sub">Follow short sequences from today's three routes and tap the <b>next place</b>.</p></div>
+          <div id="hw3-list"></div>
+        </article>
+        <div class="hw-count reveal">Homework gifts collected: <b id="hw-count">0 / 3</b></div>
+        <div id="hw-finale"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="f-brand">The Case of the Missing Paths · Santa's Sleigh Tracker</div>
+      <p>Academy Stars 3 · Unit 3 · Lesson 6 — follow and give sequenced information with was / were.</p>
+      <div class="f-btns btn-row" style="justify-content:center">
+        <button class="btn btn-ghost" type="button" data-action="cards">Sequence Cards</button>
+        <button class="btn btn-ghost" type="button" data-action="restart">↺ Начать заново</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="scrim" id="scrim" data-action="closecards"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Sequence cards">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <div><h3>Sequence Cards</h3><small>Your grammar toolkit — open any time</small></div>
+      <button class="btn btn-ghost" type="button" data-action="closecards" aria-label="Закрыть">✕ Закрыть</button>
+    </div>
+    <div class="gcard">
+      <h4>Sequence words</h4>
+      <p>These words put places in order:</p>
+      <p><span class="wchip">First</span><span class="wchip">Then</span><span class="wchip">After that</span><span class="wchip">Next</span><span class="wchip">Finally</span></p>
+      <p style="margin-top:8px">In today's audio Aunt Daisy often says <b>then</b> and <b>and then</b>. The narrator also says <b>In the morning</b> and <b>In the afternoon</b>.</p>
+    </div>
+    <div class="gcard">
+      <h4>was / were</h4>
+      <p>One person or thing → <b>was</b>. Two or more → <b>were</b>. And <b>you</b> is always <b>were</b>.</p>
+      <p>I was · she was · he was · Aunt Daisy was</p>
+      <p>we were · they were · you were · Ella and Flo were</p>
+    </div>
+    <div class="gcard">
+      <h4>Tracker's rule</h4>
+      <p>Listen first, then choose. Every restored route gives one golden bell. Use these cards any time — even in the middle of a mission.</p>
+    </div>
+  </aside>
+
+  <div class="modal-wrap" id="confirmModal">
+    <div class="modal" role="alertdialog" aria-label="Начать заново">
+      <div style="font-size:40px">🎄</div>
+      <h3>Начать урок заново?</h3>
+      <p>Весь прогресс по делу «Пропавшие маршруты» будет удалён, варианты перемешаются, аудио и озвучка остановятся.</p>
+      <div class="m-btns">
+        <button class="btn btn-ghost" type="button" data-action="closeconfirm">Отмена</button>
+        <button class="btn btn-gold" type="button" data-action="confirmrestart">Да, начать заново</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-wrap" id="celeModal">
+    <div class="modal" role="dialog" aria-label="Миссия выполнена" id="celeBox">
+      <div style="font-size:40px">🎅</div>
+      <h3>ALL CLEAR, SANTA!</h3>
+      <p>Все три маршрута восстановлены, доклад на Северном полюсе. Ты официальный Path Tracker!</p>
+      <div id="celeBody"></div>
+      <div class="m-btns">
+        <button class="btn btn-gold" type="button" data-action="closecele">Закрыть</button>
+        <button class="btn btn-ghost" type="button" data-action="restart">↺ Начать заново</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"><span id="toastIc">🔔</span> <span id="toastTx"></span></div>
+
+  <script src="./app.js"></script>
+  <script src="../_shared/watermark.js" data-mode="bar" data-position="bottom" defer></script>
+</body>
+</html>
