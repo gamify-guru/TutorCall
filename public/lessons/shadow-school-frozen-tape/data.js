@@ -246,8 +246,8 @@ window.FT = {
     {
       id: 's1',
       title: 'Sentence 1 — the cold wing',
-      correctOrder: ['Two people talked about', 'the freezing east wing,', 'where the heating had stopped', 'three days ago.'],
-      distractors: ['a brass key at 03:07', 'Professor Voss’s office']
+      correctOrder: ['Three people talked about', 'the freezing east wing,', 'where the heating had stopped', 'three days ago.'],
+      distractors: ['Two people talked about', 'a brass key at 03:07', 'Professor Voss’s office']
     },
     {
       id: 's2',
