@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070c16" />
+  <meta name="description" content="Listening: The Frozen Tape — Shadow School East Wing. Grade 7, A2–B1. Adverbs of manner and a frozen cassette recording." />
+  <title>Ледяная кассета — The Frozen Tape</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./fonts.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <header class="hud">
+    <div class="hud-in">
+      <a class="brand" href="#intro">
+        <img src="images/hero.jpg" alt="" />
+        <h1>THE FROZEN TAPE<small>East Wing · Shadow School</small></h1>
+      </a>
+      <div class="clarity" aria-label="Thaw progress">
+        <div class="clarity-top"><span>Thaw</span><b id="hudPct">0%</b></div>
+        <div class="bar"><i id="hudBar"></i></div>
+      </div>
+      <button class="menu-btn" type="button" data-action="menu" aria-label="Открыть меню">☰</button>
+      <nav id="hudNav">
+        <a href="#intro" data-action="nav">История</a>
+        <a href="#player" data-action="nav">Лента</a>
+        <a href="#c1" data-action="nav">1 Наречия</a>
+        <a href="#c2" data-action="nav">2 Голоса</a>
+        <a href="#c3" data-action="nav">3 Факты</a>
+        <a href="#c4" data-action="nav">4 Улики</a>
+        <a href="#homework" data-action="nav">Тетрадь</a>
+        <a href="#ending" data-action="nav">Код</a>
+        <button class="nav-btn" type="button" data-action="grammar">Правило</button>
+        <button class="nav-btn nav-reset" type="button" data-action="restart">↺ Начать заново</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="intro">
+      <div class="wrap hero-grid">
+        <figure class="poster-frame">
+          <picture>
+            <source srcset="images/hero.webp" type="image/webp" />
+            <img src="images/hero.jpg" alt="Listening: The Frozen Tape — a cassette frozen in ice on a dark wooden desk in the Shadow School East Wing, with a girl in glasses and a worried man in a tweed jacket" />
+          </picture>
+          <figcaption class="poster-cap">Listening: The Frozen Tape · East Wing · Shadow School</figcaption>
+        </figure>
+        <div class="story">
+          <span class="kicker">East Wing · Shadow School</span>
+          <h2 class="ice-title ru" style="font-size:clamp(28px,4vw,42px);margin:.2em 0 .4em">Ледяная кассета</h2>
+          <div class="goal">
+            <b>Цель урока.</b> Научиться слышать <b>наречия образа действия</b> (adverbs of manner: <i>how?</i> — clearly, carefully, firmly) и понять, что произошло в восточном крыле по настоящей записи на кассете.
+          </div>
+          <p>В восточном крыле Shadow School нашли кассету, вмёрзшую в лёд. На записи — разговор двух человек. Их имён на ленте нет: мы называем их <b>Voice 1</b> (встревоженный голос) и <b>Voice 2</b> (тот, кто проверял отопление).</p>
+          <p>Девочка в очках и мужчина в твидовом пиджаке с плаката — те, кто нашёл кассету. Послушай запись, растопи «иней» на заданиях и собери улики.</p>
+          <div class="chars">
+            <figure class="char">
+              <picture>
+                <source srcset="images/girl.webp" type="image/webp" />
+                <img src="images/girl.jpg" alt="A girl with round glasses in a navy coat" />
+              </picture>
+              <figcaption>The girl<small>found the tape</small></figcaption>
+            </figure>
+            <figure class="char">
+              <picture>
+                <source srcset="images/man.webp" type="image/webp" />
+                <img src="images/man.jpg" alt="A worried man in a brown tweed jacket" />
+              </picture>
+              <figcaption>The man<small>found the tape</small></figcaption>
+            </figure>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-gold" href="#player">Дальше: включить аудио</a>
+            <button class="btn btn-ghost" type="button" data-action="grammar">Правило: наречия</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="player">
+      <div class="wrap">
+        <div class="player wood">
+          <div class="player-h">
+            <div>
+              <b>🎧 The frozen tape</b>
+              <span>The real recording · 1 minute 7 seconds · plays only when you press a button</span>
+            </div>
+            <span>Reset stops the sound.</span>
+          </div>
+          <audio id="track" src="audio/frozen-tape.mp3" preload="none" controls></audio>
+          <div class="seg-btns">
+            <button class="btn btn-ghost" type="button" data-action="seg" data-seg="all">Play all</button>
+            <button class="btn btn-ghost" type="button" data-action="seg" data-seg="cold">1 · The cold east wing</button>
+            <button class="btn btn-ghost" type="button" data-action="seg" data-seg="sounds">2 · Footsteps and the bell</button>
+            <button class="btn btn-ghost" type="button" data-action="seg" data-seg="note">3 · The note and tonight</button>
+          </div>
+        </div>
+        <div class="next-wrap"><a class="btn btn-gold" href="#casefile">Дальше: вопросы дела</a></div>
+      </div>
+    </section>
+
+    <section id="casefile">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker">Continuing investigation</span>
+          <h2 class="banner-title">Three questions on the tape</h2>
+          <p class="sec-sub">Ответы проясняются, когда ты выполняешь задания. Вопросы сверены с записью, а не с выдуманным сюжетом.</p>
+        </div>
+        <div class="qgrid" id="openQuestions"></div>
+        <div class="next-wrap"><a class="btn btn-gold" href="#c1">Дальше: этап 1</a></div>
+      </div>
+    </section>
+
+    <section id="c1">
+      <div class="wrap">
+        <div class="task frost">
+          <div class="t-head">
+            <div>
+              <span class="stage-pill">Stage 1 of 4 · Class</span>
+              <h3 class="ice-title">Melt the tape: facts and adverbs of manner</h3>
+              <p class="sec-sub">Послушай запись и выбери ответ. В записи есть наречия <b>completely</b>, <b>clearly</b> и <b>carefully</b>. В двух последних пунктах нужно сказать, <i>как звучит</i> голос — это не слово с ленты, а образ действия.</p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <span class="badge" id="c1Badge">0 / 9</span>
+              <button class="btn btn-ghost" type="button" data-action="grammar">Need help?</button>
+            </div>
+          </div>
+          <div class="seg-btns"><button class="btn btn-ghost" type="button" data-action="seg" data-seg="all">▶ Play the tape</button></div>
+          <div id="c1List"></div>
+        </div>
+        <div class="next-wrap"><a class="btn btn-gold" href="#c2">Дальше: этап 2</a></div>
+      </div>
+    </section>
+
+    <section id="c2">
+      <div class="wrap">
+        <div class="task frost">
+          <div class="t-head">
+            <div>
+              <span class="stage-pill">Stage 2 of 4 · Class</span>
+              <h3 class="ice-title">Two voices: who is speaking?</h3>
+              <p class="sec-sub"><b>Voice 1</b> — встревоженный голос: хочет закрыть крыло сегодня, слышал шаги и звонок в 8.45. <b>Voice 2</b> — проверял отопление, говорит о запертых дверях и колоколе, который «не работал годами». Затем найди момент, когда разговор сменяется с холода на странные звуки.</p>
+            </div>
+            <span class="badge" id="c2Badge">0 / 9</span>
+          </div>
+          <div class="seg-btns"><button class="btn btn-ghost" type="button" data-action="seg" data-seg="all">▶ Play the tape</button></div>
+          <div id="c2List"></div>
+          <div id="c2Turn" style="margin-top:14px"></div>
+        </div>
+        <div class="next-wrap"><a class="btn btn-gold" href="#c3">Дальше: этап 3</a></div>
+      </div>
+    </section>
+
+    <section id="c3">
+      <div class="wrap">
+        <div class="task frost">
+          <div class="t-head">
+            <div>
+              <span class="stage-pill">Stage 3 of 4 · Class</span>
+              <h3 class="ice-title">True or false — and why?</h3>
+              <p class="sec-sub">Отметь, что именно сказано на записи. Затем выбери лучший вывод.</p>
+            </div>
+            <span class="badge" id="c3Badge">0 / 9</span>
+          </div>
+          <div class="seg-btns">
+            <button class="btn btn-ghost" type="button" data-action="seg" data-seg="cold">▶ Part 1</button>
+            <button class="btn btn-ghost" type="button" data-action="seg" data-seg="sounds">▶ Part 2</button>
+            <button class="btn btn-ghost" type="button" data-action="seg" data-seg="note">▶ Part 3</button>
+          </div>
+          <div id="c3List"></div>
+          <div id="c3Ded" style="margin-top:14px"></div>
+        </div>
+        <div class="next-wrap"><a class="btn btn-gold" href="#c4">Дальше: этап 4</a></div>
+      </div>
+    </section>
+
+    <section id="c4">
+      <div class="wrap">
+        <div class="task frost">
+          <div class="t-head">
+            <div>
+              <span class="stage-pill">Stage 4 of 4 · Class</span>
+              <h3 class="ice-title">Snowflakes: clue or everyday?</h3>
+              <p class="sec-sub">Разложи девять карточек. <b>Clue</b> — то, что указывает на странное в восточном крыле. <b>Everyday</b> — обычные жалобы на холод, усталость или бурю. Нажми на карточку, чтобы переложить её.</p>
+            </div>
+            <span class="badge" id="c4Badge">0 / 9</span>
+          </div>
+          <div class="sort-grid" id="c4Board"></div>
+          <div class="done-banner" id="c4Done"><h4>The snowflakes are sorted.</h4><p>The important clues are on the desk, not in the storm.</p></div>
+        </div>
+        <div class="task frost" style="margin-top:18px">
+          <div class="t-head">
+            <div>
+              <span class="stage-pill">Optional note</span>
+              <h3 class="ice-title" style="font-size:22px">Investigator’s note</h3>
+              <p class="sec-sub">Собери короткую заметку из банка фраз. Готовых ответов в банке нет — составь 1–2 предложения сама / сам. Это не на оценку.</p>
+            </div>
+          </div>
+          <div class="bank" id="noteBank"></div>
+          <div class="slots" id="noteSlots" aria-label="Your note"></div>
+          <p class="note-out" id="notePreview" style="min-height:48px"></p>
+        </div>
+        <div class="next-wrap"><a class="btn btn-gold" href="#homework">Дальше: тетрадь</a></div>
+      </div>
+    </section>
+
+    <section id="homework">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker">Homework · Side B</span>
+          <h2 class="banner-title ru">Домашняя тетрадь</h2>
+          <p class="sec-sub hw-intro">Four short tasks about the same tape. The instructions are in simple English. The format of each task is different from the classwork, and the sentences are new.</p>
+        </div>
+
+        <div class="task frost" id="hw1" style="margin-bottom:18px">
+          <div class="t-head">
+            <div>
+              <span class="stage-pill">Homework 1</span>
+              <h3 class="ice-title">Tap an adverb into each gap</h3>
+              <p class="sec-sub">There is a bank of adverbs, including extra wrong words. Tap a word, then tap a gap. Some words are on the tape (<b>completely, clearly, carefully</b>). The others describe <i>how</i> a voice sounds.</p>
+            </div>
+            <span class="badge" id="hw1Badge">0 / 8</span>
+          </div>
+          <div class="bank" id="hw1Bank"></div>
+          <div id="hw1List"></div>
+        </div>
+
+        <div class="task frost" id="hw2" style="margin-bottom:18px">
+          <div class="t-head">
+            <div>
+              <span class="stage-pill">Homework 2</span>
+              <h3 class="ice-title">Why? Choose the best reason</h3>
+              <p class="sec-sub">Read each question and choose the reason that matches the recording. The options will be in a new order each time you reset.</p>
+            </div>
+            <span class="badge" id="hw2Badge">0 / 8</span>
+          </div>
+          <div id="hw2List"></div>
+        </div>
+
+        <div class="task frost" id="hw3" style="margin-bottom:18px">
+          <div class="t-head">
+            <div>
+              <span class="stage-pill">Homework 3</span>
+              <h3 class="ice-title">Sort the complaints</h3>
+              <p class="sec-sub">These sentences are new. Put each one in <b>Important</b> (a real clue from the tape) or <b>Not important</b> (an everyday detail). Tap a card, then tap a column — or tap the card again to move it.</p>
+            </div>
+            <span class="badge" id="hw3Badge">0 / 10</span>
+          </div>
+          <div class="sort-grid" id="hw3Board"></div>
+        </div>
+
+        <div class="task frost" id="hw4">
+          <div class="t-head">
+            <div>
+              <span class="stage-pill">Homework 4</span>
+              <h3 class="ice-title">Build the conclusion</h3>
+              <p class="sec-sub">Make two sentences from the phrase bank. Tap the chunks in order. There are extra wrong chunks (they are not on the tape). Tap a chunk in your sentence to send it back.</p>
+            </div>
+            <span class="badge" id="hw4Badge">0 / 2</span>
+          </div>
+          <div id="hw4List"></div>
+        </div>
+        <div class="next-wrap"><a class="btn btn-gold" href="#ending">Дальше: финал и код</a></div>
+      </div>
+    </section>
+
+    <section id="ending">
+      <div class="wrap">
+        <div class="task frost">
+          <div class="t-head">
+            <div>
+              <span class="kicker">Case file</span>
+              <h2 class="ice-title" style="font-size:clamp(26px,4vw,36px)">The tape is clear</h2>
+              <p class="sec-sub">Когда все четыре классных этапа собраны, на столе появляется код. Домашнюю тетрадь можно открыть в любом порядке — она тоже в карте урока.</p>
+            </div>
+            <span class="badge" id="endBadge">Class 0%</span>
+          </div>
+          <div id="classSummary"></div>
+          <div id="codeBox"></div>
+          <div class="reflect" id="reflectBox">
+            <label for="ref1">Что было самым странным на записи?</label>
+            <textarea id="ref1" rows="2" placeholder="Напиши своими словами…"></textarea>
+            <label for="ref2">Какое наречие образа действия ты запомнишь?</label>
+            <textarea id="ref2" rows="2" placeholder="например: clearly, carefully, firmly…"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <div class="modal" id="grammarModal" aria-hidden="true">
+    <div class="modal-bg" data-action="close-grammar"></div>
+    <div class="modal-card frost wide" role="dialog" aria-labelledby="gramTitle" tabindex="-1">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
+        <div>
+          <span class="kicker">Quick reference</span>
+          <h2 class="ice-title" id="gramTitle">Adverbs of Manner</h2>
+        </div>
+        <button class="btn btn-ghost" type="button" data-action="close-grammar" id="grammarClose">Close</button>
+      </div>
+      <div class="gcard">
+        <h3>1. Meaning: HOW?</h3>
+        <p>An <strong>adverb of manner</strong> tells us <strong>how</strong> something happens, or how someone speaks or moves. It usually comes after the verb (or after the object).</p>
+        <p class="gex">• “I heard it yesterday, <strong>clearly</strong>.” (How did they hear it?)</p>
+        <p class="gex">• “We should look at it <strong>carefully</strong>.” (How should they look?)</p>
+      </div>
+      <div class="gcard">
+        <h3>2. Form: adjective + -ly</h3>
+        <p class="gex"><strong>Regular (+ -ly):</strong> clear → clearly · calm → calmly · firm → firmly · complete → completely</p>
+        <p class="gex"><strong>Ends in -y (−y → -ily):</strong> angry → angrily · heavy → heavily · happy → happily</p>
+        <p class="gex"><strong>Ends in -le (−le → -ly):</strong> gentle → gently · simple → simply</p>
+        <p class="gex"><strong>Irregular:</strong> good → well · fast → fast · hard → hard</p>
+      </div>
+      <div class="gcard">
+        <h3>3. From this frozen tape</h3>
+        <p class="gex">These three adverbs are really on the recording:</p>
+        <p class="gex">• <strong>completely</strong> — “Close it <strong>completely</strong>.”</p>
+        <p class="gex">• <strong>clearly</strong> — “I heard it yesterday, <strong>clearly</strong>.”</p>
+        <p class="gex">• <strong>carefully</strong> — “We should look at it <strong>carefully</strong> tomorrow.”</p>
+        <p class="gex">Other adverbs in the lesson (firmly, calmly, anxiously) describe <em>how a voice sounds</em>. They are not spoken as words on the tape.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="resetModal" aria-hidden="true">
+    <div class="modal-bg" data-action="close-reset"></div>
+    <div class="modal-card frost" role="dialog" aria-labelledby="resetTitle" tabindex="-1">
+      <h2 class="ice-title ru" id="resetTitle">Начать заново?</h2>
+      <p style="color:var(--muted);margin:8px 0 16px">Прогресс урока сотрётся, варианты снова перемешаются, а запись остановится. Это нельзя отменить.</p>
+      <div class="btn-row">
+        <button class="btn btn-gold" type="button" data-action="confirm-reset">Да, начать заново</button>
+        <button class="btn btn-ghost" type="button" data-action="close-reset" id="resetClose">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../_shared/watermark.js" data-mode="bar" data-position="bottom" defer></script>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
