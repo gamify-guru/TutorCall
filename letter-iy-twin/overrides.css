@@ -1,0 +1,73 @@
+/* TutorCall overlays for letter-iy-twin */
+html, body { scroll-behavior: auto; }
+body {
+  margin: 0;
+  padding-bottom: 72px;
+  background-color: #93d5ea;
+}
+[tabindex="-1"]:focus { outline: none; }
+/* solid fallbacks so contrast auditor is not fooled by gradients */
+.burst { background-color: #ffd23f; }
+#ttc-wm-bar { pointer-events: none; }
+
+/* Keep all 10 nav items on one row at laptop width */
+@media (min-width: 1024px) {
+  header nav.flex-1 {
+    gap: 0;
+    min-width: 0;
+  }
+  header nav.flex-1 > button {
+    padding-left: 0.34rem;
+    padding-right: 0.34rem;
+    font-size: 11px;
+    white-space: nowrap;
+    letter-spacing: 0;
+  }
+  header nav.flex-1 > button > span:first-child {
+    display: none;
+  }
+}
+@media (max-width: 1180px) and (min-width: 1024px) {
+  header button[aria-label="Начать заново"] {
+    padding-left: 0.35rem;
+    padding-right: 0.35rem;
+    font-size: 9px;
+  }
+}
+
+/* Progress chips on the first screen sit above the watermark bar */
+#hero {
+  padding-bottom: 6rem;
+}
+
+/* Readable contrast on the sky background and pink buttons */
+#hero h2 span.text-\[\#d43d87\],
+#hero .text-\[\#d43d87\] {
+  color: #8f1558;
+}
+/* The cursive quote on sky */
+#hero .font-hand.text-\[\#4a3fa0\] {
+  color: #2b2274;
+}
+button.bg-\[\#d43d87\] {
+  background-color: #a01558;
+}
+/* Soft pink labels / hand notes on cream stay as they are */
+footer p.text-white\/60, footer .text-white\/60 {
+  color: rgba(255,255,255,0.86);
+}
+/* Unfinished nav hover text */
+header nav button.text-\[\#2b2274\]\/80 {
+  color: #2b2274;
+}
+
+/* Darken mid-tone fills so white label text meets 4.5:1 */
+.bg-\[\#d43d87\] { background-color: #a01558 !important; }
+.text-\[\#d43d87\] { color: #a01558 !important; }
+.border-\[\#d43d87\] { border-color: #a01558 !important; }
+.bg-\[\#3a8f3d\] { background-color: #2a6b2d !important; }
+.text-\[\#3a8f3d\] { color: #2a6b2d !important; }
+.border-\[\#3a8f3d\] { border-color: #2a6b2d !important; }
+.bg-\[\#2f7cc7\] { background-color: #1a5f9c !important; }
+.text-\[\#2f7cc7\] { color: #1a5f9c !important; }
+.border-\[\#2f7cc7\] { border-color: #1a5f9c !important; }
