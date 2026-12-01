@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071821">
+  <title>The Snow Globe Evidence — Секретный отчёт детектива</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#lesson">Перейти к заданиям</a>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#case" data-action="top">
+        <span class="brand-seal" aria-hidden="true">★</span>
+        <span class="brand-text"><strong>Snow Globe Evidence</strong><span>Junior detective bureau</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Навигация урока">
+        <a class="nav-link" href="#case">Дело</a>
+        <button type="button" class="nav-link" data-go="warmup">Этапы</button>
+        <button type="button" class="nav-link" data-open="rulesDialog">Правила</button>
+        <button type="button" class="nav-link" data-go="homework">Домашка</button>
+        <button type="button" class="nav-link" data-go="ending">Код</button>
+        <button type="button" class="icon-button nav-reset" data-open="resetDialog" aria-label="Начать заново">↺ Начать заново</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="case">
+      <div class="hero-frame">
+        <div class="hero-garland" aria-hidden="true"></div>
+        <div class="hero-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="snow-field" id="snowField" aria-hidden="true"></div>
+        <picture>
+          <source type="image/webp" srcset="images/hero.webp">
+          <img src="images/hero.jpg" width="1152" height="864" alt="The Detective’s Secret Report: Water Facts — The Snow Globe Evidence. Мальчик-детектив у окна со снежными шарами: река, ванная и стиральная машина, снежное облако, и бланк отчёта на шесть звёзд.">
+        </picture>
+      </div>
+      <div class="hero-copy">
+        <div>
+          <div class="eyebrow">Case file № 24–12 · A2 · около 45 минут</div>
+          <h1 id="mainTitle">The Detective’s Secret Report: Water Facts</h1>
+          <p class="sub">The Snow Globe Evidence</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#lesson" id="startLesson">Принять дело</a>
+            <button type="button" class="btn btn-outline" data-open="rulesDialog">Сначала правила</button>
+          </div>
+          <p>В рождественской витрине музея нашли снежные шары. Когда снег внутри оседает, на стекле проступают диаграммы: расход воды дома и карта реки Янцзы. Встряхнёшь шар — и всё снова скрывается. Тебе нужно поймать факты, пока снег лежит, и написать точный фактологический отчёт.</p>
+          <div class="goal-box">
+            <strong>Цель урока.</strong> Научиться писать короткий factual report только по данным диаграммы (Present Simple, точные числа, без «I think») и строить Zero Conditional: <span class="english">If + present simple, present simple + because</span>.
+          </div>
+          <div class="hero-meta">
+            <span>★ 6 золотых звёзд — по одной за этап</span>
+            <span>5 класс / A2 · English</span>
+            <span>Прогресс сохраняется в этом браузере</span>
+          </div>
+        </div>
+        <div>
+          <div class="hero-note">Museum of winter evidence<br>24 December · 18:45</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap" id="lesson">
+      <div class="section-heading">
+        <div class="eyebrow">The investigation room</div>
+        <h2>Кабинет младшего детектива</h2>
+        <p>Шесть этапов классной работы, затем код. Домашнее досье — отдельный этап. Все разделы открыты, можно идти в любом порядке.</p>
+      </div>
+
+      <div class="report-progress" id="progress">
+        <div class="report-card" aria-label="Отчёт на шесть звёзд">
+          <div class="eyebrow" style="color:#6f5320">Detective’s secret report</div>
+          <h3>Шесть золотых звёзд</h3>
+          <p class="star-label">Зажги кружок, когда этап решён. Как на бланке с постера.</p>
+          <div class="star-row" id="starRow"></div>
+          <p class="star-label" id="starCaption">0 из 6 звёзд</p>
+        </div>
+        <div class="timer-box">
+          <div class="eyebrow">Время расследования</div>
+          <div class="timer-value" id="timerValue">00:00</div>
+          <p style="margin:6px 0;color:var(--muted-on-night)">Ориентир: 45 минут. Таймер запускается только по кнопке.</p>
+          <button type="button" class="btn btn-outline btn-small" id="timerToggle">Запустить таймер</button>
+          <div class="stat-row">
+            <span>Факты на стекле<strong id="factStat">0 / 8</strong></span>
+            <span>Улики True/False<strong id="accuracyStat">0 / 8</strong></span>
+            <span>Этапы<strong id="missionStat">0 / 6</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="mission-nav" id="missionNav" aria-label="Этапы урока">
+        <button type="button" class="mission-tab" data-mission="warmup"><span class="num">1</span>Лаборатория</button>
+        <button type="button" class="mission-tab" data-mission="settle"><span class="num">2</span>Снег оседает</button>
+        <button type="button" class="mission-tab" data-mission="evidence"><span class="num">3</span>Улики</button>
+        <button type="button" class="mission-tab" data-mission="report"><span class="num">4</span>Отчёт</button>
+        <button type="button" class="mission-tab" data-mission="verify"><span class="num">5</span>Встряхиваем шар</button>
+        <button type="button" class="mission-tab" data-mission="speaking"><span class="num">6</span>Голос</button>
+        <button type="button" class="mission-tab" data-mission="homework"><span class="num">ДЗ</span>Домашка</button>
+        <button type="button" class="mission-tab" data-mission="ending"><span class="num">★</span>Код</button>
+      </nav>
+
+      <div class="case-paper" id="casePaper">
+
+        <!-- 1 Warmup -->
+        <section class="mission-view" id="warmup" data-view="warmup">
+          <div class="paper-content">
+            <header class="mission-header">
+              <div>
+                <span class="mission-index">01</span>
+                <div class="eyebrow">Zero Conditional</div>
+                <h2>Рождественский секрет: почему утонула ёлочная игрушка?</h2>
+                <p>8 экспериментов + 2 своих предложения · Present Simple, без will</p>
+              </div>
+              <span class="mission-time">12–18 мин</span>
+            </header>
+            <div class="lab-banner">
+              <div>
+                <h3>Santa’s Christmas Laboratory</h3>
+                <p>Собери полное предложение: результат + <span class="english">because</span>. Это всегда правда, поэтому <span class="english">will</span> не нужен.</p>
+              </div>
+              <span class="lab-time">Zero Conditional</span>
+            </div>
+            <div class="teacher-intro"><strong>В лабораторию Санты попали странные улики:</strong> одни ёлочные шары плавают, другие сразу тонут, а маршмеллоу в какао ведёт себя по-особенному. На каждый эксперимент ответь так: <span class="english">What happens if…? If you put …, it … because …</span></div>
+            <div class="switch-row">
+              <span><strong>Нужна поддержка?</strong> Включи готовое начало предложения — останется выбрать результат и причину.</span>
+              <label class="switch"><input type="checkbox" id="easyMode" aria-label="Показать начало предложения"><span class="switch-track"></span></label>
+            </div>
+            <div class="warmup-steps" id="warmupSteps" aria-label="Эксперименты"></div>
+            <div id="warmupCard"></div>
+            <section class="custom-lab">
+              <h3>Твоя лаборатория: 2 своих эксперимента</h3>
+              <p>Собери два предложения из банка фраз. В каждом нужны <span class="english">if</span> и <span class="english">because</span>, без <span class="english">will</span>.</p>
+              <div id="customBuilders"></div>
+              <div class="experiment-actions">
+                <button type="button" class="btn btn-dark btn-small" id="checkCustom">Проверить структуру</button>
+                <button type="button" class="btn btn-outline btn-small" id="speakCustom">Озвучить</button>
+                <span class="feedback" id="customFeedback">Собери оба предложения из банка. Ловушки вроде <span class="english">will melt</span> лучше не брать.</span>
+              </div>
+            </section>
+            <section class="reflection-lab">
+              <h3>Последние вопросы Санты</h3>
+              <p>Собери ответы из банка фраз. Это не единственно верные формулировки, но предложение должно быть логичным.</p>
+              <div id="reflectionBuilders"></div>
+            </section>
+            <footer class="mission-footer">
+              <span class="mission-status" id="warmupStatus">Решено 0 из 8</span>
+              <button type="button" class="btn btn-gold" data-next="settle">Дальше: снег оседает</button>
+            </footer>
+          </div>
+        </section>
+
+        <!-- 2 Settle -->
+        <section class="mission-view hidden" id="settle" data-view="settle">
+          <div class="paper-content">
+            <header class="mission-header">
+              <div>
+                <span class="mission-index">02</span>
+                <div class="eyebrow">Catch the facts</div>
+                <h2>Снег оседает</h2>
+                <p>Диаграммы на стекле · 8 фактов. Выбери данные из банка, не угадывай.</p>
+              </div>
+              <span class="mission-time">6–8 мин</span>
+            </header>
+            <div class="instruction"><strong>Задание:</strong> нажми на столбик или золотую точку карты, затем выбери пропущенные данные. Точный факт попадает в записную книжку.</div>
+            <div class="diagram-tabs" id="settleTabs">
+              <button type="button" class="diagram-tab active" data-chart="water">Water at home</button>
+              <button type="button" class="diagram-tab" data-chart="river">The Yangtze</button>
+            </div>
+            <div class="settle-stage">
+              <div>
+                <div class="snow-globe-diagram" id="settleGlobe">
+                  <div class="settling-snow" id="settlingSnow" aria-hidden="true"></div>
+                  <div id="settleDiagram"></div>
+                </div>
+                <p class="notice small">Нажимай на столбики или золотые точки. Между диаграммами можно переключаться в любой момент.</p>
+              </div>
+              <div>
+                <div class="fact-scanner" id="factScanner"></div>
+                <div class="collected-facts">
+                  <h4>Записная книжка · <span id="settleCount">0</span>/8</h4>
+                  <ul class="fact-log" id="factLog"></ul>
+                </div>
+              </div>
+            </div>
+            <footer class="mission-footer">
+              <span class="mission-status" id="settleStatus">Найдено 0 из 8 фактов</span>
+              <button type="button" class="btn btn-gold" data-next="evidence">Дальше: проверить улики</button>
+            </footer>
+          </div>
+        </section>
+
+        <!-- 3 Evidence -->
+        <section class="mission-view hidden" id="evidence" data-view="evidence">
+          <div class="paper-content">
+            <header class="mission-header">
+              <div>
+                <span class="mission-index">03</span>
+                <div class="eyebrow">True or false</div>
+                <h2>Ловим улики</h2>
+                <p>Отделяем факты от ошибок · 8 карточек</p>
+              </div>
+              <span class="mission-time">5–7 мин</span>
+            </header>
+            <div class="instruction"><strong>Задание:</strong> отметь <span class="english">True</span> или <span class="english">False</span> по диаграммам. После ответа появится короткое объяснение. Ошибку можно исправить.</div>
+            <div class="evidence-grid" id="evidenceGrid"></div>
+            <div class="experiment-actions">
+              <button type="button" class="btn btn-outline btn-small" id="reviewMistakes">Повторить ошибки</button>
+              <span class="feedback" id="reviewFeedback">Здесь появится список карточек для повторения.</span>
+            </div>
+            <footer class="mission-footer">
+              <span class="mission-status" id="evidenceStatus">Подтверждено 0 из 8 улик</span>
+              <button type="button" class="btn btn-gold" data-next="report">Дальше: собрать отчёт</button>
+            </footer>
+          </div>
+        </section>
+
+        <!-- 4 Report -->
+        <section class="mission-view hidden" id="report" data-view="report">
+          <div class="paper-content">
+            <header class="mission-header">
+              <div>
+                <span class="mission-index">04</span>
+                <div class="eyebrow">Factual report</div>
+                <h2>Сборка отчёта</h2>
+                <p>Собери 8 предложений в логичном порядке или напиши свой отчёт из банка фраз</p>
+              </div>
+              <span class="mission-time">7–9 мин</span>
+            </header>
+            <div class="instruction"><strong>Задание:</strong> начни с темы, используй точные цифры, сравни данные и закончи выводом без личного мнения. В банке есть ловушки — мнения и неверные факты в отчёт не клади.</div>
+            <div class="mode-tabs" role="tablist">
+              <button type="button" class="mode-tab active" data-report-mode="build" role="tab">Собрать из предложений</button>
+              <button type="button" class="mode-tab" data-report-mode="write" role="tab">Собрать своими словами</button>
+            </div>
+            <div class="report-topic">
+              <label for="reportTopic"><strong>Тема отчёта:</strong></label>
+              <select class="select-input" id="reportTopic" style="max-width:320px">
+                <option value="water">Water at home — расход воды</option>
+                <option value="river">The Yangtze — река Янцзы</option>
+              </select>
+              <button type="button" class="text-button" data-open="rulesDialog" data-rule="examples">Посмотреть пример</button>
+            </div>
+            <div id="buildReport">
+              <div class="report-workspace">
+                <div class="sentence-bank"><h3>Улики · нажми, чтобы добавить</h3><div id="sentenceBank"></div></div>
+                <div class="report-sequence"><h3>Твой отчёт · стрелки меняют порядок</h3><div id="reportSequence"></div></div>
+              </div>
+              <div class="experiment-actions">
+                <button type="button" class="btn btn-dark" id="checkOrder">Проверить порядок</button>
+                <button type="button" class="btn btn-ghost btn-small" id="shuffleSentences">Перемешать заново</button>
+                <span class="feedback" id="orderFeedback">Добавь все верные предложения. Ловушки оставь в банке.</span>
+              </div>
+            </div>
+            <div id="writeReport" class="hidden">
+              <p>Нажимай на фразы, чтобы собрать 6–8 предложений. Мнения и неверные факты в отчёт не подходят.</p>
+              <div class="bank" id="writeBank"></div>
+              <div class="built-line built-report" id="writtenBuilt" aria-label="Собранный отчёт"></div>
+              <div class="experiment-actions">
+                <button type="button" class="btn btn-ghost btn-small" id="undoWritten">Убрать последнее</button>
+                <button type="button" class="btn btn-ghost btn-small" id="clearWritten">Очистить</button>
+              </div>
+              <div class="report-stats"><span>Предложения: <strong id="writtenSentences">0</strong></span><span>Слова: <strong id="writtenWords">0</strong></span></div>
+              <div class="writing-rules" id="writingRules"></div>
+              <button type="button" class="btn btn-dark" id="checkWritten">Проверить отчёт</button>
+              <button type="button" class="btn btn-outline btn-small" id="speakWritten">Озвучить</button>
+              <span class="feedback" id="writtenFeedback"></span>
+            </div>
+            <footer class="mission-footer">
+              <span class="mission-status" id="reportStatus">Отчёт пока не принят</span>
+              <button type="button" class="btn btn-gold" data-next="verify">Дальше: встряхнуть шар</button>
+            </footer>
+          </div>
+        </section>
+
+        <!-- 5 Verify -->
+        <section class="mission-view hidden" id="verify" data-view="verify">
+          <div class="paper-content">
+            <header class="mission-header">
+              <div>
+                <span class="mission-index">05</span>
+                <div class="eyebrow">The six golden stars</div>
+                <h2>Встряхиваем шар</h2>
+                <p>Where is it on the diagram? · 6 подтверждений + бонус</p>
+              </div>
+              <span class="mission-time">5–7 мин</span>
+            </header>
+            <div class="instruction"><strong>Главная проверка:</strong> прочитай факт и укажи его источник на диаграмме. Ошибка не отнимает звёзды — можно попробовать ещё раз. Кнопка «Встряхнуть шар» прячет подписи с цифрами: тогда выбирай колонку или точку по памяти.</div>
+            <div class="experiment-actions">
+              <button type="button" class="btn btn-outline" id="shakeGlobe">Встряхнуть шар</button>
+              <span class="feedback" id="shakeHint">Снег может скрыть цифры. Источник всё равно нужно найти.</span>
+            </div>
+            <div class="shake-scene" id="shakeScene">
+              <div class="verify-question" id="verifyQuestion"></div>
+              <div class="source-diagram" id="sourceDiagram"></div>
+            </div>
+            <div class="verify-facts-nav" id="verifyFactsNav"></div>
+            <div class="notice" id="bonusVerifyNotice">Дополнительный уровень: после шести фактов откроются ещё две улики о течении Янцзы.</div>
+            <footer class="mission-footer">
+              <span class="mission-status" id="verifyStatus">0 из 6 фактов подтверждено</span>
+              <button type="button" class="btn btn-gold" data-next="speaking">Дальше: голос детектива</button>
+            </footer>
+          </div>
+        </section>
+
+        <!-- 6 Speaking -->
+        <section class="mission-view hidden" id="speaking" data-view="speaking">
+          <div class="paper-content">
+            <header class="mission-header">
+              <div>
+                <span class="mission-index">06</span>
+                <div class="eyebrow">Detective briefing</div>
+                <h2>Speaking / Writing</h2>
+                <p>Собери или доработай отчёт и прочитай его вслух</p>
+              </div>
+              <span class="mission-time">6–8 мин</span>
+            </header>
+            <div class="instruction"><strong>Финальная редактура:</strong> перенеси отчёт из этапа 4 или собери 6–8 предложений из банка. Затем прочитай его вслух по одной фразе. Озвучка — только по кнопке, британским голосом браузера.</div>
+            <div class="editor-toolbar experiment-actions">
+              <button type="button" class="btn btn-outline btn-small" id="loadReport">Перенести отчёт из этапа 4</button>
+              <button type="button" class="btn btn-outline btn-small" id="listenReport">Прослушать</button>
+              <button type="button" class="btn btn-outline btn-small" data-open="bonusDialog">Быстрый вызов · 60 сек</button>
+            </div>
+            <p class="field-label">Detective’s secret report — банк фраз</p>
+            <div class="bank" id="finalBank"></div>
+            <div class="built-line built-report" id="finalBuilt" aria-label="Финальный отчёт"></div>
+            <div class="experiment-actions">
+              <button type="button" class="btn btn-ghost btn-small" id="undoFinal">Убрать последнее</button>
+              <button type="button" class="btn btn-ghost btn-small" id="clearFinal">Очистить</button>
+            </div>
+            <div class="report-stats">
+              <span>Предложения: <strong id="finalSentences">0</strong></span>
+              <span>Слова: <strong id="finalWords">0</strong></span>
+              <span id="finalValidity">Нужно 6–8 предложений</span>
+            </div>
+            <button type="button" class="btn btn-dark" id="saveFinalReport">Проверить и сдать отчёт</button>
+            <span class="feedback" id="finalFeedback"></span>
+            <section class="speaking-box">
+              <h3>Чтение вслух</h3>
+              <p>Нажимай «Следующая фраза» после чтения. Прослушай образец кнопкой выше, если хочешь услышать британское произношение.</p>
+              <div class="teleprompter" id="teleprompter">Сначала собери 6–8 предложений в отчёте выше.</div>
+              <div class="record-row">
+                <button type="button" class="btn btn-dark btn-small" id="nextSentence">Следующая фраза</button>
+                <button type="button" class="btn btn-outline btn-small" id="speakPrompt">Озвучить эту фразу</button>
+              </div>
+            </section>
+            <footer class="mission-footer">
+              <span class="mission-status" id="speakingStatus">Отчёт ещё не сдан</span>
+              <button type="button" class="btn btn-gold" data-next="ending">Дальше: финал и код</button>
+            </footer>
+          </div>
+        </section>
+
+        <!-- Homework -->
+        <section class="mission-view hidden" id="homework" data-view="homework">
+          <div class="paper-content">
+            <header class="mission-header">
+              <div>
+                <span class="mission-index">HW</span>
+                <div class="eyebrow">After the lesson</div>
+                <h2>Домашнее досье детектива</h2>
+                <p>Три новых задания на те же правила, в другом формате, чем в классе</p>
+              </div>
+            </header>
+            <p class="instruction">Инструкции на простом английском. Все ответы сохраняются в этом браузере.</p>
+            <div class="homework-progress-line notice" id="homeworkProgressText">Done: 0 / 3 parts</div>
+
+            <section class="homework-section">
+              <h3>1. Fact or opinion?</h3>
+              <p>Read each sentence. Choose <span class="english">Fact</span> if you can check it on the diagram or map. Choose <span class="english">Opinion</span> if it is a feeling or a personal idea.</p>
+              <div id="hw1Grid"></div>
+            </section>
+
+            <section class="homework-section">
+              <h3>2. Fix the Zero Conditional</h3>
+              <p>Choose the correct verb form. Remember: no <span class="english">will</span> in the Zero Conditional. Use Present Simple.</p>
+              <div id="hw2Grid"></div>
+            </section>
+
+            <section class="homework-section">
+              <h3>3. Build a short detective note</h3>
+              <p>Put four sentences in a clear order. Leave the opinion and the sentence with <span class="english">will</span> in the bank.</p>
+              <div class="report-workspace">
+                <div class="sentence-bank"><h3>Phrase bank</h3><div id="hw3Bank"></div></div>
+                <div class="report-sequence"><h3>Your note</h3><div id="hw3Seq"></div></div>
+              </div>
+              <div class="experiment-actions">
+                <button type="button" class="btn btn-dark" id="checkHw3">Check the order</button>
+                <button type="button" class="btn btn-ghost btn-small" id="shuffleHw3">Shuffle again</button>
+                <span class="feedback" id="hw3Feedback">Add the four factual sentences.</span>
+              </div>
+            </section>
+
+            <footer class="mission-footer">
+              <span class="mission-status" id="homeworkStatus">Готово 0 из 3 частей</span>
+              <button type="button" class="btn btn-gold" data-next="ending">Дальше: финал и код</button>
+            </footer>
+          </div>
+        </section>
+
+        <!-- Ending -->
+        <section class="mission-view hidden" id="ending" data-view="ending">
+          <div class="paper-content" id="finalContent"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <div class="footer-brand">The Snow Globe Evidence</div>
+      <div>Junior Detective Bureau · English case file A2</div>
+    </div>
+    <div>
+      <button type="button" class="text-button" data-open="rulesDialog">Правила</button>
+      ·
+      <button type="button" class="text-button" data-go="homework">Домашнее задание</button>
+      ·
+      <button type="button" class="text-button" data-open="resetDialog">Начать заново</button>
+    </div>
+    <div>Прогресс хранится только в этом браузере</div>
+  </footer>
+
+  <dialog id="rulesDialog" aria-labelledby="rulesTitle">
+    <div class="modal">
+      <header class="modal-header">
+        <div><div class="eyebrow">Detective’s handbook</div><h2 id="rulesTitle">Правила и объяснения</h2></div>
+        <button type="button" class="icon-close" data-close aria-label="Закрыть">×</button>
+      </header>
+      <div class="modal-body">
+        <div class="rules-tabs" role="tablist">
+          <button type="button" class="rules-tab active" data-rule-tab="facts">Фактологический отчёт</button>
+          <button type="button" class="rules-tab" data-rule-tab="zero">Zero Conditional</button>
+          <button type="button" class="rules-tab" data-rule-tab="phrases">Полезные фразы</button>
+          <button type="button" class="rules-tab" data-rule-tab="examples">Примеры</button>
+        </div>
+        <section class="rule-card active" data-rule-card="facts">
+          <h3>Что такое фактологический отчёт?</h3>
+          <p>Это короткий текст только о том, что видно на диаграмме или карте. Детектив не добавляет чувства и догадки.</p>
+          <div class="example-pair">
+            <div class="example-box good"><strong>Fact · можно проверить</strong><br><span class="english">A bath uses 80 litres of water.</span><br>Есть объект, действие и точная цифра.</div>
+            <div class="example-box bad"><strong>Opinion · не улика</strong><br><span class="english">I think baths are terrible.</span><br>Это мнение, его нет на диаграмме.</div>
+          </div>
+          <ul>
+            <li>Начни с темы: <span class="english">This report shows…</span></li>
+            <li>Используй Present Simple: <span class="english">uses, flows, is, there are</span>.</li>
+            <li>Сохраняй единицы: <span class="english">litres, kilometres</span>.</li>
+            <li>Заверши нейтральным выводом: <span class="english">In conclusion, the diagram shows…</span></li>
+          </ul>
+        </section>
+        <section class="rule-card" data-rule-card="zero">
+          <h3>Zero Conditional: всегда правда</h3>
+          <p>Так говорим о законах природы и результатах, которые происходят всегда. Слово <span class="english">will</span> здесь не нужно.</p>
+          <div class="formula">What happens if + subject + present simple?<br>If + present simple, + present simple + because + reason.<br><span style="color:#c3d8ca">If you put ice on a warm table, it melts because the table gives it heat.</span></div>
+          <p><strong>Обрати внимание:</strong> после <span class="english">he / she / it</span> глагол получает окончание <span class="english">-s</span>: <span class="english">it floats, it sinks, it melts</span>.</p>
+          <div class="example-pair">
+            <div class="example-box good"><strong>Верно</strong><br>If you heat a snowflake, it melts because the temperature rises.</div>
+            <div class="example-box bad"><strong>Нужно исправить</strong><br>If you heat a snowflake, it <u>will melt</u>.<br>Для Zero Conditional: <b>it melts</b>.</div>
+          </div>
+        </section>
+        <section class="rule-card" data-rule-card="phrases">
+          <h3>Полезные фразы для улик</h3>
+          <div class="phrase-list">
+            <div class="phrase-item">The Yangtze is in China.</div>
+            <div class="phrase-item">The Yangtze is about 6,300 kilometres long.</div>
+            <div class="phrase-item">There are many cities along the river.</div>
+            <div class="phrase-item">It flows into the East China Sea.</div>
+            <div class="phrase-item">A bath uses 80 litres of water.</div>
+            <div class="phrase-item">A dishwasher uses about 12 litres.</div>
+            <div class="phrase-item">A bath uses more water than a shower.</div>
+            <div class="phrase-item">A dishwasher uses less water than a washing machine.</div>
+            <div class="phrase-item">The diagram shows four activities.</div>
+            <div class="phrase-item">According to the diagram, …</div>
+          </div>
+        </section>
+        <section class="rule-card" data-rule-card="examples">
+          <h3>Образец точного отчёта</h3>
+          <div class="example-box good english">This factual report shows how much water four household activities use. A bath uses 80 litres of water. A shower uses 30–34 litres of water. A dishwasher uses about 12 litres of water. A washing machine uses 60–80 litres of water. A bath uses more water than a shower. A dishwasher uses less water than a washing machine. In conclusion, the diagram shows large differences in household water use.</div>
+          <p><strong>Почему это хороший отчёт?</strong> 8 предложений, все числа совпадают с диаграммой, есть сравнения и нейтральный вывод. Нет мнений и неподтверждённых сведений.</p>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="resetDialog" aria-labelledby="resetTitle">
+    <div class="modal small-modal">
+      <div class="confirm-body">
+        <h2 id="resetTitle">Начать расследование заново?</h2>
+        <p>Все звёзды, ответы, отчёты и домашнее задание в этом браузере будут удалены. Варианты перемешаются заново, озвучка остановится. Это нельзя отменить.</p>
+        <div class="confirm-actions">
+          <button type="button" class="btn btn-ghost" data-close>Оставить прогресс</button>
+          <button type="button" class="btn btn-gold" id="confirmReset">Да, начать заново</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="bonusDialog" aria-labelledby="bonusTitle">
+    <div class="modal small-modal">
+      <header class="modal-header">
+        <div><div class="eyebrow">Extra level</div><h2 id="bonusTitle">Быстрый детектив · 60 секунд</h2></div>
+        <button type="button" class="icon-close" data-close aria-label="Закрыть">×</button>
+      </header>
+      <div class="modal-body">
+        <p class="modal-intro">Проверь как можно больше утверждений за минуту. Таймер начнётся только когда ты нажмёшь «Начать». Шесть верных ответов дают дополнительную отметку. Лучший результат сохраняется.</p>
+        <div class="rapid-timer" id="rapidTimer">01:00</div>
+        <div id="rapidGame">
+          <button type="button" class="btn btn-gold" id="startRapid">Начать вызов</button>
+          <p id="rapidBest">Лучший результат: 0</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <noscript><div style="padding:80px 20px;background:#f3e6c8;color:#1c2623;text-align:center">Для этого урока нужен JavaScript.</div></noscript>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="../_shared/watermark.js" data-mode="bar" data-position="bottom" defer></script>
+</body>
+</html>
