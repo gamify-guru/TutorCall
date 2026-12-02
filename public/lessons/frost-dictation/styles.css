@@ -155,7 +155,9 @@ button{font-family:inherit}
 
 /* Wooden keyboard */
 .keyboard{display:grid;gap:clamp(6px,1vw,9px)}
-.krow{display:grid;grid-template-columns:repeat(9,1fr);gap:clamp(6px,1vw,9px)}
+.krow{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(6px,1vw,9px)}
+.krow.mid{grid-template-columns:repeat(9,1fr);margin-inline:5%}
+.krow.extras{grid-template-columns:1fr 1fr 3fr 2fr}
 .krow.duo{grid-template-columns:1fr 2fr}
 .key{position:relative;height:clamp(40px,6.5vw,56px);border:0;border-radius:9px;cursor:pointer;font-family:var(--font-keys);font-weight:900;font-size:clamp(1.1rem,2.6vw,1.5rem);color:#3b2314;
   background:linear-gradient(180deg,#e2b87e 0%,#c9995b 55%,#a97a42 100%);
@@ -768,4 +770,20 @@ body.is-student.show-teacher .teacher-only{display:block}
   .mem-bar > span{animation:none!important}
   #frost{transition:none}
   .wipe-prompt{animation:none}
+}
+
+.share-url-big{
+  font-size:20px;font-weight:800;letter-spacing:.01em;padding:12px 14px;
+  width:100%;border:2px solid #b07a45;border-radius:8px;
+  background:#fff;background-color:#fff;color:#2a1608;
+}
+.share-privacy{font-size:13px;line-height:1.45;margin:8px 0 0;color:#4a2c15;font-weight:600}
+#longLinkDetails, #assistantDetails{margin-top:14px;padding-top:10px;border-top:1px dashed #e0a21c}
+#longLinkDetails summary, #assistantDetails summary{
+  cursor:pointer;font-weight:800;color:#2a1608;margin-bottom:8px;
+}
+#longLinkDetails input[type="text"],
+#assistantDetails input[type="text"]{
+  width:100%;padding:8px 10px;border:2px solid #b07a45;border-radius:8px;
+  background:#fff;background-color:#fff;color:#2a1608;font:inherit;font-size:13px;
 }

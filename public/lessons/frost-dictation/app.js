@@ -495,58 +495,51 @@
     return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
+  function addKey(row, k, label, extraClass, aria) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "key" + (extraClass ? " " + extraClass : "");
+    b.dataset.k = k;
+    b.textContent = label;
+    if (aria) b.setAttribute("aria-label", aria);
+    row.appendChild(b);
+    return b;
+  }
   function renderKeyboard() {
     const kb = $("#keyboard");
-    const rows = ["QWERTYUIO", "ASDFGHJKL", "ZXCVBNM"];
+    /* QWERTY first row must be QWERTYUIOP (10 letters). An earlier typo used
+       QWERTYUIO to fit a 9-column grid and dropped P. */
+    const rows = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
     kb.innerHTML = "";
     rows.forEach((row, i) => {
       const r = document.createElement("div");
-      r.className = "krow" + (i === 2 ? " last" : "");
+      r.className = "krow" + (i === 0 ? " top" : i === 1 ? " mid" : " last");
       if (i === 2) r.style.gridTemplateColumns = "repeat(" + row.length + ",1fr) 1.4fr";
-      row.split("").forEach((ch) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "key";
-        b.dataset.k = ch;
-        b.textContent = ch;
-        r.appendChild(b);
-      });
-      if (i === 2) {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "key fn";
-        b.dataset.k = "Backspace";
-        b.setAttribute("aria-label", "Backspace");
-        b.textContent = "⌫";
-        r.appendChild(b);
-      }
+      else r.style.gridTemplateColumns = "repeat(" + row.length + ",1fr)";
+      row.split("").forEach((ch) => addKey(r, ch, ch));
+      if (i === 2) addKey(r, "Backspace", "⌫", "fn", "Backspace");
       kb.appendChild(r);
     });
     const r = document.createElement("div");
-    r.className = "krow duo";
-    const space = document.createElement("button");
-    space.type = "button";
-    space.className = "key fn";
-    space.dataset.k = " ";
-    space.textContent = "space";
-    space.setAttribute("aria-label", "Space");
-    const hint = document.createElement("button");
-    hint.type = "button";
-    hint.className = "key fn hint";
-    hint.dataset.k = "Hint";
-    hint.textContent = "Hint";
-    r.appendChild(space);
-    r.appendChild(hint);
+    r.className = "krow extras";
+    addKey(r, "'", "’", "fn punct", "Apostrophe");
+    addKey(r, "-", "-", "fn punct", "Hyphen");
+    addKey(r, " ", "space", "fn", "Space");
+    addKey(r, "Hint", "Hint", "fn hint");
     kb.appendChild(r);
   }
 
+  function isTypeChar(k) {
+    return k === " " || k === "'" || k === "-" || k === "’" || /^[a-zA-Z]$/.test(k);
+  }
   function typeKey(k) {
     if ($("#keyboard").classList.contains("locked")) return;
     const input = $("#answer");
     if (k === "Hint") { if (phase !== "type") return; hintLadder(); return; }
     if (k === "Backspace") input.value = input.value.slice(0, -1);
-    else if (k === " " || /^[a-zA-Z]$/.test(k)) {
-      if (input.value.length < 48) input.value += k === " " ? " " : k.toLowerCase();
+    else if (isTypeChar(k)) {
+      const ch = (k === "’") ? "'" : (/^[a-zA-Z]$/.test(k) ? k.toLowerCase() : k);
+      if (input.value.length < 48) input.value += ch;
     }
   }
 
@@ -1169,56 +1162,239 @@
       return cols.join(" ; ");
     }).join("\n");
   }
+  const CANONICAL_BASE = "https://gamify-guru.github.io/TutorCall/frost-dictation/";
+  const SHORT_CACHE_KEY = "tutorcall-frost-dictation-shorts-v1";
+  const ISGD_MAX = 5000;
+
   function shareUrlFor(token) {
     const base = location.origin + location.pathname + location.search;
     return base + "#" + token;
   }
-  function showShare(token, warnings, meta) {
-    const url = shareUrlFor(token);
-    const box = $("#shareBox");
-    const msg = $("#builderMsg");
-    box.hidden = false;
-    $("#shareUrl").value = url;
-    let html = "";
-    if (warnings && warnings.length) html += '<div class="warn">' + warnings.map(escapeHtml).join("<br>") + "</div>";
-    const kind = (meta && meta.kind) || (String(token).startsWith("fd2") ? "fd2" : (String(token).startsWith("fd1") ? "fd1t" : "named"));
-    if (kind === "named") {
-      html += '<div class="note-ok">Короткая ссылка готова (' + url.length + " знаков). Её можно отправить ученикам.</div>";
-    } else if (url.length > FD.MAX_LINK) {
-      html += '<div class="warn">Ссылка длинная (' + url.length + " знаков, лимит " + FD.MAX_LINK +
-        "). Сократи набор или подсказки, иначе она может не открыться в некоторых мессенджерах.</div>";
-    } else {
-      const extra = (meta && meta.oldLength && meta.oldLength > url.length) ? " Без сжатия было бы " + meta.oldLength + " знаков." : "";
-      html += '<div class="note-ok">Сжатая ссылка готова (' + url.length + " знаков)." + extra +
-        " Она работает сразу — скопируй и отправь ученикам.</div>";
+  function canonicalShareUrl(token) {
+    return CANONICAL_BASE + "#" + token;
+  }
+  function loadShortCache() {
+    try { return JSON.parse(localStorage.getItem(SHORT_CACHE_KEY) || "{}") || {}; }
+    catch (e) { return {}; }
+  }
+  function saveShortCache(cache) {
+    try { localStorage.setItem(SHORT_CACHE_KEY, JSON.stringify(cache)); }
+    catch (e) { /* quota */ }
+  }
+  function cachedShort(setId, longUrl) {
+    const rec = loadShortCache()[setId];
+    if (rec && rec.short && rec.long === longUrl) return rec;
+    return null;
+  }
+  function storeShort(setId, rec) {
+    const cache = loadShortCache();
+    cache[setId] = rec;
+    saveShortCache(cache);
+  }
+  function aliasFromTitle(title) {
+    let s = slugify(title).replace(/-/g, "_").replace(/[^a-z0-9_]/g, "");
+    if (!s.startsWith("frost_")) s = "frost_" + s;
+    s = s.replace(/__+/g, "_").replace(/^_|_$/g, "");
+    if (s.length > 30) s = s.slice(0, 30).replace(/_+$/g, "");
+    if (s.length < 5) s = (s + "_set").slice(0, 30);
+    if (!/^[a-z][a-z0-9_]{4,29}$/.test(s)) s = "frost_set";
+    return s;
+  }
+  function aliasWithSuffix(base) {
+    const suffix = "_" + Math.random().toString(36).slice(2, 6).replace(/[^a-z0-9]/g, "x");
+    let s = String(base || "frost_set").slice(0, 30 - suffix.length) + suffix;
+    s = s.replace(/[^a-z0-9_]/g, "_");
+    if (!/^[a-z]/.test(s)) s = "f" + s.slice(1);
+    return s.slice(0, 30);
+  }
+  async function shortenApi(host, longUrl, alias) {
+    let api = "https://" + host + "/create.php?format=json&url=" + encodeURIComponent(longUrl);
+    if (alias) api += "&shorturl=" + encodeURIComponent(alias);
+    const resp = await fetch(api);
+    const data = JSON.parse(await resp.text());
+    return data && typeof data === "object" ? data : {};
+  }
+  async function lookupShort(host, alias) {
+    try {
+      const api = "https://" + host + "/forward.php?format=json&shorturl=" + encodeURIComponent(alias);
+      const resp = await fetch(api);
+      const data = JSON.parse(await resp.text());
+      return (data && data.url) || "";
+    } catch (e) { return ""; }
+  }
+  async function tryHost(host, longUrl, alias) {
+    if (alias) {
+      const first = await shortenApi(host, longUrl, alias);
+      if (first.shorturl) return { short: first.shorturl, service: host, alias: alias };
+      if (first.errorcode === 2) {
+        const dest = await lookupShort(host, alias);
+        if (dest && dest === longUrl) {
+          return { short: "https://" + host.replace(/\/$/, "") + "/" + alias, service: host, alias: alias, reused: true };
+        }
+        for (let i = 0; i < 2; i++) {
+          const alt = aliasWithSuffix(alias);
+          const again = await shortenApi(host, longUrl, alt);
+          if (again.shorturl) return { short: again.shorturl, service: host, alias: alt };
+          if (again.errorcode === 2) {
+            const dest2 = await lookupShort(host, alt);
+            if (dest2 && dest2 === longUrl) {
+              return { short: "https://" + host + "/" + alt, service: host, alias: alt, reused: true };
+            }
+            continue;
+          }
+          if (again.errorcode === 3) return { error: "rate", message: again.errormessage, service: host };
+          if (again.errorcode === 1) return { error: "rejected", message: again.errormessage, service: host };
+          break;
+        }
+      } else if (first.errorcode === 3) {
+        return { error: "rate", message: first.errormessage, service: host };
+      } else if (first.errorcode === 1) {
+        return { error: "rejected", message: first.errormessage, service: host };
+      }
     }
-    msg.innerHTML = html;
+    const plain = await shortenApi(host, longUrl, null);
+    if (plain.shorturl) return { short: plain.shorturl, service: host, alias: null };
+    if (plain.errorcode === 3) return { error: "rate", message: plain.errormessage, service: host };
+    if (plain.errorcode === 1) return { error: "rejected", message: plain.errormessage, service: host };
+    return { error: "fail", message: plain.errormessage || "нет ответа", service: host };
+  }
+  async function shortenStudentUrl(longUrl, title) {
+    if (longUrl.length > ISGD_MAX) {
+      return { error: "toolong", message: "Длинная ссылка больше 5000 знаков — is.gd такие не принимает." };
+    }
+    const alias = aliasFromTitle(title);
+    let last = null;
+    try { last = await tryHost("is.gd", longUrl, alias); }
+    catch (e) { last = { error: "offline", message: String(e && e.message || e) }; }
+    if (last && last.short) return last;
+    if (last && last.error === "rejected") return last;
+    try {
+      const vg = await tryHost("v.gd", longUrl, alias);
+      if (vg && vg.short) return vg;
+      if (!last || last.error === "offline" || last.error === "fail") last = vg;
+    } catch (e) {
+      if (!last) last = { error: "offline", message: String(e && e.message || e) };
+    }
+    return last || { error: "offline", message: "сервис не ответил" };
+  }
+
+  function warningHtml(warnings) {
+    if (!warnings || !warnings.length) return "";
+    return '<div class="warn">' + warnings.map(escapeHtml).join("<br>") + "</div>";
+  }
+  function showShareBox() {
+    const box = $("#shareBox");
+    if (box) box.hidden = false;
+  }
+  function setShareFields(shortUrl, longUrl) {
+    if ($("#shareUrl")) $("#shareUrl").value = shortUrl || longUrl || "";
+    if ($("#longUrl")) $("#longUrl").value = longUrl || "";
+  }
+  function showNamedShare(id, warnings) {
+    const url = canonicalShareUrl(id);
+    showShareBox();
+    setShareFields(url, url);
+    const msg = $("#builderMsg");
+    let html = warningHtml(warnings);
+    html += '<div class="note-ok">Короткая ссылка готова (' + url.length +
+      " знаков, на нашем сайте). Её можно отправить ученикам.</div>";
+    if (msg) msg.innerHTML = html;
     const isgdMsg = $("#isgdMsg");
     if (isgdMsg) { isgdMsg.textContent = ""; isgdMsg.className = ""; }
-    if ($("#isgdBox")) $("#isgdBox").hidden = true;
+    if ($("#longLinkDetails")) $("#longLinkDetails").hidden = true;
     return url;
   }
+  function showPendingShare(longUrl, warnings) {
+    showShareBox();
+    setShareFields("", longUrl);
+    const msg = $("#builderMsg");
+    let html = warningHtml(warnings);
+    html += '<div class="note-ok">Готовлю короткую ссылку для учеников…</div>';
+    if (msg) msg.innerHTML = html;
+    const isgdMsg = $("#isgdMsg");
+    if (isgdMsg) { isgdMsg.textContent = "Отправляю на is.gd…"; isgdMsg.className = "note-ok"; }
+    if ($("#longLinkDetails")) $("#longLinkDetails").hidden = false;
+  }
+  function showShortShare(shortUrl, longUrl, warnings, meta) {
+    showShareBox();
+    setShareFields(shortUrl, longUrl);
+    const msg = $("#builderMsg");
+    let html = warningHtml(warnings);
+    const svc = (meta && meta.service) ? meta.service : "is.gd";
+    html += '<div class="note-ok">Короткая ссылка готова (' + shortUrl.length +
+      " знаков, через " + escapeHtml(svc) + "). Скопируй и отправь ученикам. Запасная длинная ссылка спрятана ниже.</div>";
+    if (msg) msg.innerHTML = html;
+    const isgdMsg = $("#isgdMsg");
+    if (isgdMsg) { isgdMsg.textContent = ""; isgdMsg.className = ""; }
+    if ($("#longLinkDetails")) $("#longLinkDetails").hidden = false;
+  }
+  function showFallbackShare(longUrl, warnings, reason) {
+    showShareBox();
+    setShareFields(longUrl, longUrl);
+    const msg = $("#builderMsg");
+    let html = warningHtml(warnings);
+    html += '<div class="warn">' + escapeHtml(reason || "Короткую ссылку сейчас сделать не получилось.") +
+      " Ниже и в поле — наша запасная длинная ссылка, она уже работает без is.gd.</div>";
+    if (msg) msg.innerHTML = html;
+    const isgdMsg = $("#isgdMsg");
+    if (isgdMsg) { isgdMsg.textContent = ""; isgdMsg.className = ""; }
+    if ($("#longLinkDetails")) { $("#longLinkDetails").hidden = false; $("#longLinkDetails").open = true; }
+  }
+
+  function fallbackReason(result, longUrl) {
+    if (!result) return "Короткую ссылку сейчас сделать не получилось.";
+    if (result.error === "toolong" || (longUrl && longUrl.length > ISGD_MAX)) {
+      return "Длинная ссылка больше 5000 знаков, is.gd такие не принимает. Сократи набор или подсказки.";
+    }
+    if (result.error === "rate") return "is.gd сейчас ограничивает число запросов. Попробуй чуть позже, а пока отправь запасную ссылку.";
+    if (result.error === "rejected") return "is.gd не принял длинную ссылку" + (result.message ? " (" + result.message + ")" : "") + ".";
+    return "is.gd сейчас не ответил. Запасная длинная ссылка уже работает, её можно отправить ученикам.";
+  }
+
+  FD.canonicalShareUrl = canonicalShareUrl;
+  FD.aliasFromTitle = aliasFromTitle;
+  FD.shortenStudentUrl = shortenStudentUrl;
+  FD.CANONICAL_BASE = CANONICAL_BASE;
+
   async function makeLink(andOpen) {
     const built = setFromForm();
     const msg = $("#builderMsg");
     if (!built.words.length) {
-      msg.innerHTML = '<div class="warn">Добавь хотя бы одно слово.</div>';
-      $("#shareBox").hidden = true;
+      if (msg) msg.innerHTML = '<div class="warn">Добавь хотя бы одно слово.</div>';
+      if ($("#shareBox")) $("#shareBox").hidden = true;
       return null;
     }
     const set = { title: built.title, shuffle: built.shuffle, n: built.n, sec: built.sec, words: built.words };
-    const oldToken = encodeSet(set);
     const token = await encodeSetFd2(set);
     applySet(set, { student: false });
-    const url = showShare(token, built.warnings, { kind: "fd2", oldLength: shareUrlFor(oldToken).length });
-    if ($("#shortPanel") && !andOpen) { /* leave short panel as-is if already open from the other button */ }
+    const longUrl = canonicalShareUrl(token);
+    const setId = setIdOf(set);
+    const cached = cachedShort(setId, longUrl);
+    if (cached && cached.short) {
+      showShortShare(cached.short, longUrl, built.warnings, { service: cached.service || "is.gd" });
+    } else {
+      showPendingShare(longUrl, built.warnings);
+      const btn = $("#btn-make");
+      if (btn) btn.disabled = true;
+      try {
+        const result = await shortenStudentUrl(longUrl, set.title);
+        if (result && result.short) {
+          storeShort(setId, { short: result.short, long: longUrl, service: result.service, alias: result.alias || "", ts: Date.now() });
+          showShortShare(result.short, longUrl, built.warnings, result);
+        } else {
+          showFallbackShare(longUrl, built.warnings, fallbackReason(result, longUrl));
+        }
+      } catch (e) {
+        showFallbackShare(longUrl, built.warnings, fallbackReason({ error: "offline" }, longUrl));
+      }
+      if (btn) btn.disabled = false;
+    }
     if (andOpen) {
-      if ($("#shortPanel")) $("#shortPanel").hidden = true;
       history.replaceState(null, "", "#" + token);
       enterStudent();
       $("#play").scrollIntoView({ behavior: "auto", block: "start" });
     }
-    return url;
+    return $("#shareUrl") ? $("#shareUrl").value : longUrl;
   }
   function snippetFor(id, set) {
     const rec = {
@@ -1262,7 +1438,7 @@
     } else if (!catalogOk) {
       status = "Не получилось проверить имя в каталоге. Сниппет всё равно можно скопировать, но имя нужно будет проверить при добавлении на сайт.";
     }
-    $("#shortUrl").value = shareUrlFor(s);
+    $("#shortUrl").value = canonicalShareUrl(s);
     $("#shortSnippet").value = snippetFor(s, set);
     if (note) {
       note.className = ok ? "note-ok" : "warn";
@@ -1278,10 +1454,12 @@
       $("#shareBox").hidden = true;
       return;
     }
-    const oldToken = encodeSet(set);
     const token = await encodeSetFd2(set);
     applySet(set, { student: false });
-    showShare(token, set.warnings, { kind: "fd2", oldLength: shareUrlFor(oldToken).length });
+    if (!$("#shareUrl").value) {
+      const longUrl = canonicalShareUrl(token);
+      showFallbackShare(longUrl, set.warnings, "Сначала можно отправить запасную ссылку, а короткая на нашем сайте заработает после публикации.");
+    }
     let taken = new Set();
     let catalogOk = true;
     try {
@@ -1308,27 +1486,6 @@
     }
     updateShortPreview($("#shortId").value, set, catalogOk, taken);
   }
-  async function shortenIsGd() {
-    const url = $("#shareUrl").value;
-    const out = $("#isgdMsg");
-    if (!url || !out) return;
-    if (!confirm("Отправить ссылку на сервис is.gd? Если в адресе есть слова набора, они уйдут на чужой сайт, не связанный с TutorCall.")) return;
-    out.className = "note-ok";
-    out.textContent = "Отправляю на is.gd…";
-    try {
-      const api = "https://is.gd/create.php?format=json&url=" + encodeURIComponent(url);
-      const resp = await fetch(api);
-      const data = JSON.parse(await resp.text());
-      if (!data.shorturl) throw new Error(data.errormessage || "нет ответа");
-      $("#isgdBox").hidden = false;
-      $("#isgdUrl").value = data.shorturl;
-      out.className = "note-ok";
-      out.textContent = "Короткая ссылка is.gd готова. Наш адрес тоже сохрани: он не зависит от чужого сервиса.";
-    } catch (e) {
-      out.className = "warn";
-      out.textContent = "is.gd сейчас не ответил. Используй нашу ссылку — она уже работает.";
-    }
-  }
 
   function renderPresets() {
     const box = $("#presetGrid");
@@ -1350,9 +1507,8 @@
     const set = { title: p.title, shuffle: p.shuffle, n: p.n, sec: p.sec, words: p.words, id: p.id };
     fillForm(set);
     applySet(set, { student: !!asStudent });
-    showShare(id, [], { kind: "named" });
+    showNamedShare(id, []);
     history.replaceState(null, "", "#" + id);
-    if ($("#shortPanel")) $("#shortPanel").hidden = true;
     if (asStudent) {
       enterStudent();
       $("#play").scrollIntoView({ behavior: "auto", block: "start" });
@@ -1424,32 +1580,38 @@
       });
     });
     document.addEventListener("keydown", (e) => {
-      if (e.target && (e.target.tagName === "TEXTAREA" || e.target.id === "answer" || e.target.id === "setText" || e.target.id === "setTitle" || e.target.id === "shortId" || e.target.id === "shareUrl" || e.target.id === "shortSnippet")) return;
+      if (e.target && (e.target.tagName === "TEXTAREA" || e.target.id === "answer" || e.target.id === "setText" || e.target.id === "setTitle" || e.target.id === "setSec" || e.target.id === "shortId" || e.target.id === "shareUrl" || e.target.id === "longUrl" || e.target.id === "shortSnippet")) return;
       if ($("#window").classList.contains("wiping") && (e.key === " " || e.key === "Enter")) {
         e.preventDefault();
         revealHint(true);
+        return;
+      }
+      if (phase === "type" && !$("#keyboard").classList.contains("locked") && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (e.key === "Backspace") { e.preventDefault(); typeKey("Backspace"); }
+        else if (isTypeChar(e.key)) { e.preventDefault(); typeKey(e.key); }
       }
     });
     $("#builderForm").addEventListener("submit", (e) => { e.preventDefault(); makeLink(false); });
     $("#btn-open-student").addEventListener("click", () => makeLink(true));
-    $("#btn-short").addEventListener("click", () => proposeShortLink());
-    $("#btn-isgd").addEventListener("click", () => shortenIsGd());
+    $("#btn-short").addEventListener("click", () => {
+      const box = $("#assistantDetails");
+      if (box) box.open = true;
+      proposeShortLink();
+    });
     $("#shortId").addEventListener("input", () => refreshShortPreview());
     $("#shortId").addEventListener("keydown", (e) => {
       if (e.key === "Enter") { e.preventDefault(); refreshShortPreview(); }
     });
-    $("#btn-copy-link").addEventListener("click", async () => {
-      const url = $("#shareUrl").value;
-      try { await navigator.clipboard.writeText(url); $("#btn-copy-link").textContent = "Скопировано"; }
-      catch (err) { $("#shareUrl").select(); document.execCommand("copy"); }
-      setTimeout(() => { $("#btn-copy-link").textContent = "Скопировать ссылку"; }, 1600);
-    });
-    $("#btn-copy-isgd").addEventListener("click", async () => {
-      const url = $("#isgdUrl").value;
-      try { await navigator.clipboard.writeText(url); $("#btn-copy-isgd").textContent = "Скопировано"; }
-      catch (err) { $("#isgdUrl").select(); document.execCommand("copy"); }
-      setTimeout(() => { $("#btn-copy-isgd").textContent = "Скопировать is.gd"; }, 1600);
-    });
+    async function copyFrom(id, btn, restore) {
+      const el = $(id);
+      const url = el ? el.value : "";
+      if (!url) return;
+      try { await navigator.clipboard.writeText(url); if (btn) btn.textContent = "Скопировано"; }
+      catch (err) { if (el) { el.select(); document.execCommand("copy"); } }
+      setTimeout(() => { if (btn) btn.textContent = restore; }, 1600);
+    }
+    $("#btn-copy-link").addEventListener("click", (e) => copyFrom("#shareUrl", e.currentTarget, "Скопировать"));
+    if ($("#btn-copy-long")) $("#btn-copy-long").addEventListener("click", (e) => copyFrom("#longUrl", e.currentTarget, "Скопировать длинную ссылку"));
     $("#btn-copy-snippet").addEventListener("click", async () => {
       const text = $("#shortSnippet").value;
       try { await navigator.clipboard.writeText(text); $("#btn-copy-snippet").textContent = "Скопировано"; }
