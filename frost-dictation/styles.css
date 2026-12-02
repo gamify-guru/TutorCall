@@ -625,7 +625,7 @@ body.is-student.show-teacher .teacher-only{display:block}
 @media print{
   .sky, .site-header, .wipe-tools, .keyboard, .btn-reset, .btn-next,
   .teacher-only, #howto, #play, #start, #ttc-wm-bar, .results-actions, .reflection textarea,
-  .preset-grid, .share-box {display:none!important}
+  .preset-grid, .share-box, .link-error {display:none!important}
   body{background:#fff;color:#2a1608;padding:0}
   .lesson-wrap{width:auto;margin:0;padding:0}
   .ending-page, .paper-section{
@@ -694,3 +694,22 @@ body.is-student.show-teacher .teacher-only{display:block}
   display:block;margin:8px 0 4px;font-size:12px;font-weight:800;
   letter-spacing:.06em;text-transform:uppercase;color:#8f1414;
 }
+
+.link-error{
+  margin:0 0 16px;padding:12px 14px;border-left:4px solid #8f1414;
+  background:#fdecea;background-color:#fdecea;color:#2a1608;font-weight:700;
+  border-radius:8px;
+  scroll-margin-top:96px;
+}
+.share-third{font-size:13px;line-height:1.45;margin:10px 0 0;color:#4a2c15;font-weight:600}
+#isgdBox{margin-top:10px}
+#shortPanel{margin-top:14px;padding-top:14px;border-top:1px dashed #e0a21c}
+#shortPanel label,#isgdBox label{display:block;font-weight:800;margin:8px 0 6px;color:#2a1608}
+#shortPanel input[type="text"],
+#isgdBox input[type="text"],
+#shortPanel textarea{
+  width:100%;padding:8px 10px;border:2px solid #b07a45;border-radius:8px;
+  background:#fff;background-color:#fff;color:#2a1608;font:inherit;font-size:13px;
+}
+#shortPanel textarea{min-height:8em;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.4}
+#isgdMsg,#shortStatus{margin-top:8px}

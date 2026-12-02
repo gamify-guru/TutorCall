@@ -33,6 +33,45 @@
   }
 
   /* ---------- pack / unpack / hash ---------- */
+  const RESERVED_IDS = new Set([
+    "start", "howto", "play", "ending", "builder",
+    "teacher", "teacher-open", "share", "sets", "set", "index",
+    "app", "data", "art", "styles", "fonts", "images",
+    "fd", "fd1", "fd1t", "fd1r", "fd2", "frost"
+  ]);
+  const CYR = {а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",ё:"e",ж:"zh",з:"z",и:"i",й:"j",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",х:"h",ц:"c",ч:"ch",ш:"sh",щ:"sch",ъ:"",ы:"y",ь:"",э:"e",ю:"yu",я:"ya"};
+
+  function slugify(text) {
+    let s = String(text || "").toLowerCase().replace(/[а-яё]/g, (ch) => CYR[ch] || "");
+    s = s.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").replace(/-+/g, "-");
+    if (!s) s = "set";
+    if (/^[0-9]/.test(s)) s = "s-" + s;
+    if (s.length > 32) s = s.slice(0, 32).replace(/-+$/g, "");
+    if (!s || !/^[a-z][a-z0-9-]{0,31}$/.test(s)) s = "set";
+    return s;
+  }
+  function isReservedId(id) {
+    const s = String(id || "").toLowerCase();
+    if (!s || RESERVED_IDS.has(s)) return true;
+    if (/^fd[0-9][a-z0-9-]*$/.test(s) && s.length <= 8) return true;
+    return false;
+  }
+  function proposeId(title, taken) {
+    let base = slugify(title);
+    let id = base;
+    let n = 2;
+    while (isReservedId(id) || (taken && taken.has(id))) {
+      const suffix = "-" + n;
+      id = base.slice(0, Math.max(1, 32 - suffix.length)) + suffix;
+      n++;
+      if (n > 99) {
+        id = "set-" + Date.now().toString(36).slice(-4);
+        break;
+      }
+    }
+    return id;
+  }
+
   function packText(set) {
     const head = ["F1", String(set.title || "").replace(/[\t\n\r]/g, " "), set.shuffle ? "1" : "0", String(set.n || 0)].join("\t");
     const rows = (set.words || []).map((w) =>
@@ -70,38 +109,160 @@
     for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
     return u8;
   }
+  async function deflateRaw(u8) {
+    if (typeof CompressionStream === "function") {
+      try {
+        const stream = new Blob([u8]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+        return new Uint8Array(await new Response(stream).arrayBuffer());
+      } catch (e) { /* fall through to fflate */ }
+    }
+    if (window.FFLATE_RAW && FFLATE_RAW.deflateSync) return FFLATE_RAW.deflateSync(u8);
+    throw new Error("deflate unsupported");
+  }
+  async function inflateRaw(u8) {
+    if (window.FFLATE_RAW && FFLATE_RAW.inflateSync) {
+      try { return FFLATE_RAW.inflateSync(u8); } catch (e) { /* try stream */ }
+    }
+    if (typeof DecompressionStream === "function") {
+      const stream = new Blob([u8]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      return new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+    throw new Error("inflate unsupported");
+  }
   function encodeSet(set) {
     const raw = new TextEncoder().encode(packText(set));
     return "fd1t" + b64urlFromBytes(raw);
   }
-  function decodeSet(hash) {
-    const s = String(hash || "").replace(/^#/, "").trim();
-    if (!s) return null;
-    try {
-      if (s.startsWith("fd1t") || s.startsWith("fd1r")) {
-        const bytes = bytesFromB64url(s.slice(4));
-        const text = new TextDecoder().decode(bytes);
-        if (s.startsWith("fd1t")) return unpackText(text);
-        return unpackJson(JSON.parse(text));
-      }
-    } catch (e) { return null; }
-    return null;
+  async function encodeSetFd2(set) {
+    const raw = new TextEncoder().encode(packText(set));
+    const deflated = await deflateRaw(raw);
+    return "fd2" + b64urlFromBytes(deflated);
   }
   function unpackJson(p) {
     return {
-      title: p.t || "Frost Dictation",
-      shuffle: !!p.sh,
+      title: p.t || p.title || "Frost Dictation",
+      shuffle: p.sh !== undefined ? !!p.sh : !!p.shuffle,
       n: p.n || 0,
-      words: (p.w || []).map((row) => {
+      words: (p.w || p.words || []).map((row) => {
         if (typeof row === "string") return { word: row, hint: "", ru: "", pic: "" };
-        return { word: row[0] || "", hint: row[1] || "", ru: row[2] || "", pic: row[3] || "" };
+        if (Array.isArray(row)) return { word: row[0] || "", hint: row[1] || "", ru: row[2] || "", pic: row[3] || "" };
+        return { word: row.word || "", hint: row.hint || "", ru: row.ru || "", pic: row.pic || "" };
       }).filter((w) => w.word)
     };
   }
-  FD.encodeSet = encodeSet;
-  FD.decodeSet = decodeSet;
-  FD.packText = packText;
-  FD.setIdOf = setIdOf;
+  async function decodePacked(s) {
+    const token = String(s || "").replace(/^#/, "").trim();
+    if (token.startsWith("fd1t") || token.startsWith("fd1r")) {
+      const bytes = bytesFromB64url(token.slice(4));
+      const text = new TextDecoder().decode(bytes);
+      if (token.startsWith("fd1t")) return unpackText(text);
+      return unpackJson(JSON.parse(text));
+    }
+    if (token.startsWith("fd2")) {
+      const bytes = bytesFromB64url(token.slice(3));
+      const raw = await inflateRaw(bytes);
+      return unpackText(new TextDecoder().decode(raw));
+    }
+    return null;
+  }
+
+  function normalizeSet(entry, fallbackId) {
+    if (!entry || typeof entry !== "object") return null;
+    const set = unpackJson(entry);
+    if (!set.words.length) return null;
+    set.id = entry.id || fallbackId || "";
+    set.titleRu = entry.titleRu || entry.tr || "";
+    if (entry.shuffle !== undefined) set.shuffle = !!entry.shuffle;
+    return set;
+  }
+  function parseRegistry(data) {
+    const raw = (data && data.sets && typeof data.sets === "object" && !Array.isArray(data.sets)) ? data.sets : data;
+    const map = {};
+    Object.keys(raw || {}).forEach((id) => {
+      if (isReservedId(id)) return;
+      const set = normalizeSet(raw[id], id);
+      if (set) map[id] = set;
+    });
+    return map;
+  }
+
+  let registryCache = null;
+  let registryPromise = null;
+  async function loadRegistry() {
+    if (registryCache) return registryCache;
+    if (!registryPromise) {
+      registryPromise = fetch("sets.json", { cache: "no-cache" }).then(async (r) => {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const map = parseRegistry(await r.json());
+        const curated = ["rooms", "christmas", "irregular"];
+        const list = [];
+        const seen = new Set();
+        curated.forEach((id) => { if (map[id]) { list.push(map[id]); seen.add(id); } });
+        Object.keys(map).sort().forEach((id) => { if (!seen.has(id)) list.push(map[id]); });
+        if (list.length) FD.presets = list;
+        registryCache = map;
+        return map;
+      }).catch((err) => {
+        registryPromise = null;
+        throw err;
+      });
+    }
+    return registryPromise;
+  }
+
+  async function resolveHash(hash) {
+    const s = String(hash || "").replace(/^#/, "").trim();
+    if (!s) return { kind: "nav" };
+    try {
+      if (/^fd1t|^fd1r|^fd2/.test(s)) {
+        const set = await decodePacked(s);
+        if (set && set.words && set.words.length) return { kind: "packed", set, token: s };
+        return { kind: "error", message: "Ссылка на набор повреждена или устарела. Попроси учителя прислать новую." };
+      }
+      if (isReservedId(s)) return { kind: "nav" };
+      const map = await loadRegistry();
+      const set = map[s] || map[s.toLowerCase()];
+      if (set) return { kind: "named", set, id: set.id || s };
+      return { kind: "missing", id: s };
+    } catch (e) {
+      if (/^fd1t|^fd1r|^fd2/.test(s)) return { kind: "error", message: "Ссылка на набор повреждена или устарела. Попроси учителя прислать новую." };
+      return { kind: "error", message: "Не получилось загрузить каталог наборов. Проверь интернет и обнови страницу." };
+    }
+  }
+
+  function hideLinkError() {
+    const el = $("#linkError");
+    if (el) { el.hidden = true; el.textContent = ""; }
+  }
+  function showLinkError(text) {
+    const el = $("#linkError");
+    if (!el) return;
+    el.hidden = false;
+    el.textContent = text;
+  }
+
+  let hashSeq = 0;
+  async function applyHash(hash, opts) {
+    const seq = ++hashSeq;
+    const r = await resolveHash(hash);
+    if (seq !== hashSeq) return r;
+    if (r.kind === "named" || r.kind === "packed") {
+      hideLinkError();
+      if (!opts || opts.fill !== false) fillForm(r.set);
+      applySet(r.set, { student: !opts || opts.student !== false });
+      return r;
+    }
+    if (r.kind === "missing") {
+      showLinkError("Набор «" + r.id + "» не найден. Проверь ссылку или попроси учителя прислать новую.");
+      return r;
+    }
+    if (r.kind === "error") {
+      showLinkError(r.message);
+      return r;
+    }
+    hideLinkError();
+    return r;
+  }
 
   function parseLines(text) {
     const words = [];
@@ -134,7 +295,20 @@
     }
     return { words: words.slice(0, FD.MAX_WORDS), warnings };
   }
+
+  FD.encodeSet = encodeSet;
+  FD.encodeSetFd2 = encodeSetFd2;
+  FD.decodePacked = decodePacked;
+  FD.resolveHash = resolveHash;
+  FD.loadRegistry = loadRegistry;
+  FD.packText = packText;
+  FD.setIdOf = setIdOf;
   FD.parseLines = parseLines;
+  FD.slugify = slugify;
+  FD.proposeId = proposeId;
+  FD.isReservedId = isReservedId;
+  FD.RESERVED = RESERVED_IDS;
+
 
   /* ---------- state / storage ---------- */
   let currentSet = null;
@@ -222,8 +396,15 @@
     const el = $("#sayText");
     if (el) el.textContent = text;
   }
+  function plannedTotal() {
+    if (state.list && state.list.length) return state.list.length;
+    if (!currentSet) return 0;
+    const nWords = (currentSet.words || []).length;
+    if (currentSet.n && currentSet.n > 0) return Math.min(currentSet.n, nWords);
+    return nWords;
+  }
   function setProgress() {
-    const total = state.list.length || 0;
+    const total = plannedTotal();
     $("#progressText").textContent = state.count + "/" + total;
     const bar = $("#pbar");
     if (bar) bar.style.setProperty("--p", (total ? (state.count / total) * 100 : 0) + "%");
@@ -831,7 +1012,7 @@
     const base = location.origin + location.pathname + location.search;
     return base + "#" + token;
   }
-  function showShare(token, warnings) {
+  function showShare(token, warnings, meta) {
     const url = shareUrlFor(token);
     const box = $("#shareBox");
     const msg = $("#builderMsg");
@@ -839,17 +1020,24 @@
     $("#shareUrl").value = url;
     let html = "";
     if (warnings && warnings.length) html += '<div class="warn">' + warnings.map(escapeHtml).join("<br>") + "</div>";
-    if (url.length > FD.MAX_LINK) {
+    const kind = (meta && meta.kind) || (String(token).startsWith("fd2") ? "fd2" : (String(token).startsWith("fd1") ? "fd1t" : "named"));
+    if (kind === "named") {
+      html += '<div class="note-ok">Короткая ссылка готова (' + url.length + " знаков). Её можно отправить ученикам.</div>";
+    } else if (url.length > FD.MAX_LINK) {
       html += '<div class="warn">Ссылка длинная (' + url.length + " знаков, лимит " + FD.MAX_LINK +
         "). Сократи набор или подсказки, иначе она может не открыться в некоторых мессенджерах.</div>";
     } else {
-      html += '<div class="note-ok">Ссылка готова (' + url.length + " знаков, " +
-        (currentSet ? currentSet.words.length : "") + " слов). Скопируй её и отправь ученикам.</div>";
+      const extra = (meta && meta.oldLength && meta.oldLength > url.length) ? " Без сжатия было бы " + meta.oldLength + " знаков." : "";
+      html += '<div class="note-ok">Сжатая ссылка готова (' + url.length + " знаков)." + extra +
+        " Она работает сразу — скопируй и отправь ученикам.</div>";
     }
     msg.innerHTML = html;
+    const isgdMsg = $("#isgdMsg");
+    if (isgdMsg) { isgdMsg.textContent = ""; isgdMsg.className = ""; }
+    if ($("#isgdBox")) $("#isgdBox").hidden = true;
     return url;
   }
-  function makeLink(andOpen) {
+  async function makeLink(andOpen) {
     const built = setFromForm();
     const msg = $("#builderMsg");
     if (!built.words.length) {
@@ -858,15 +1046,125 @@
       return null;
     }
     const set = { title: built.title, shuffle: built.shuffle, n: built.n, words: built.words };
-    const token = encodeSet(set);
+    const oldToken = encodeSet(set);
+    const token = await encodeSetFd2(set);
     applySet(set, { student: false });
-    const url = showShare(token, built.warnings);
+    const url = showShare(token, built.warnings, { kind: "fd2", oldLength: shareUrlFor(oldToken).length });
+    if ($("#shortPanel") && !andOpen) { /* leave short panel as-is if already open from the other button */ }
     if (andOpen) {
+      if ($("#shortPanel")) $("#shortPanel").hidden = true;
       history.replaceState(null, "", "#" + token);
       enterStudent();
       $("#play").scrollIntoView({ behavior: "auto", block: "start" });
     }
     return url;
+  }
+  function snippetFor(id, set) {
+    const rec = {
+      id: id,
+      t: set.title,
+      sh: set.shuffle ? 1 : 0,
+      n: set.n || 0,
+      w: set.words.map((w) => {
+        const row = [w.word, w.hint || "", w.ru || "", w.pic || ""];
+        while (row.length && !row[row.length - 1]) row.pop();
+        return row;
+      })
+    };
+    return JSON.stringify(rec);
+  }
+  function takenFromRegistry(map) {
+    const taken = new Set();
+    Object.keys(map || {}).forEach((k) => taken.add(k));
+    return taken;
+  }
+  function currentBuiltSet() {
+    const built = setFromForm();
+    return { title: built.title, shuffle: built.shuffle, n: built.n, words: built.words, warnings: built.warnings };
+  }
+  function updateShortPreview(id, set, catalogOk, taken) {
+    const note = $("#shortStatus");
+    const s = String(id || "").trim().toLowerCase();
+    let ok = true;
+    let status = "Отправь этот сниппет ассистенту (Кодик) — он добавит набор на сайт, и ссылка заработает.";
+    if (!/^[a-z][a-z0-9-]{0,31}$/.test(s)) {
+      ok = false;
+      status = "Имя может содержать только латинские буквы, цифры и дефис, начинаться с буквы и быть не длиннее 32 знаков.";
+    } else if (isReservedId(s)) {
+      ok = false;
+      status = "Это имя занято страницей. Выбери другое, например «" + proposeId(s + "-set", taken) + "».";
+    } else if (taken && taken.has(s)) {
+      ok = false;
+      status = "Имя «" + s + "» уже есть в каталоге. Выбери другое, например «" + proposeId(s, taken) + "».";
+    } else if (!catalogOk) {
+      status = "Не получилось проверить имя в каталоге. Сниппет всё равно можно скопировать, но имя нужно будет проверить при добавлении на сайт.";
+    }
+    $("#shortUrl").value = shareUrlFor(s);
+    $("#shortSnippet").value = snippetFor(s, set);
+    if (note) {
+      note.className = ok ? "note-ok" : "warn";
+      note.textContent = status;
+    }
+    return ok;
+  }
+  async function proposeShortLink() {
+    const set = currentBuiltSet();
+    const msg = $("#builderMsg");
+    if (!set.words.length) {
+      msg.innerHTML = '<div class="warn">Добавь хотя бы одно слово.</div>';
+      $("#shareBox").hidden = true;
+      return;
+    }
+    const oldToken = encodeSet(set);
+    const token = await encodeSetFd2(set);
+    applySet(set, { student: false });
+    showShare(token, set.warnings, { kind: "fd2", oldLength: shareUrlFor(oldToken).length });
+    let taken = new Set();
+    let catalogOk = true;
+    try {
+      taken = takenFromRegistry(await loadRegistry());
+    } catch (e) {
+      catalogOk = false;
+    }
+    const id = proposeId(set.title, taken);
+    $("#shortPanel").hidden = false;
+    $("#shortId").value = id;
+    updateShortPreview(id, set, catalogOk, taken);
+    $("#shortPanel").dataset.catalogOk = catalogOk ? "1" : "0";
+  }
+  async function refreshShortPreview() {
+    const set = currentBuiltSet();
+    if (!set.words.length) return;
+    let taken = new Set();
+    let catalogOk = $("#shortPanel").dataset.catalogOk !== "0";
+    try {
+      taken = takenFromRegistry(await loadRegistry());
+      catalogOk = true;
+    } catch (e) {
+      catalogOk = false;
+    }
+    updateShortPreview($("#shortId").value, set, catalogOk, taken);
+  }
+  async function shortenIsGd() {
+    const url = $("#shareUrl").value;
+    const out = $("#isgdMsg");
+    if (!url || !out) return;
+    if (!confirm("Отправить ссылку на сервис is.gd? Если в адресе есть слова набора, они уйдут на чужой сайт, не связанный с TutorCall.")) return;
+    out.className = "note-ok";
+    out.textContent = "Отправляю на is.gd…";
+    try {
+      const api = "https://is.gd/create.php?format=json&url=" + encodeURIComponent(url);
+      const resp = await fetch(api);
+      const data = JSON.parse(await resp.text());
+      if (!data.shorturl) throw new Error(data.errormessage || "нет ответа");
+      $("#isgdBox").hidden = false;
+      $("#isgdUrl").value = data.shorturl;
+      out.className = "note-ok";
+      out.textContent = "Короткая ссылка is.gd готова. Наш адрес тоже сохрани: он не зависит от чужого сервиса.";
+    } catch (e) {
+      out.className = "warn";
+      out.textContent = "is.gd сейчас не ответил. Используй нашу ссылку — она уже работает.";
+    }
   }
 
   function renderPresets() {
@@ -882,15 +1180,16 @@
       box.appendChild(b);
     });
   }
-  function openPreset(id, asStudent) {
-    const p = FD.presets.find((x) => x.id === id);
+  async function openPreset(id, asStudent) {
+    try { await loadRegistry(); } catch (e) { /* use fallback presets */ }
+    const p = (FD.presets || []).find((x) => x.id === id);
     if (!p) return;
-    const set = { title: p.title, shuffle: p.shuffle, n: p.n, words: p.words };
+    const set = { title: p.title, shuffle: p.shuffle, n: p.n, words: p.words, id: p.id };
     fillForm(set);
-    const token = encodeSet(set);
     applySet(set, { student: !!asStudent });
-    showShare(token, []);
-    history.replaceState(null, "", "#" + token);
+    showShare(id, [], { kind: "named" });
+    history.replaceState(null, "", "#" + id);
+    if ($("#shortPanel")) $("#shortPanel").hidden = true;
     if (asStudent) {
       enterStudent();
       $("#play").scrollIntoView({ behavior: "auto", block: "start" });
@@ -962,7 +1261,7 @@
       });
     });
     document.addEventListener("keydown", (e) => {
-      if (e.target && (e.target.tagName === "TEXTAREA" || e.target.id === "answer" || e.target.id === "setText" || e.target.id === "setTitle")) return;
+      if (e.target && (e.target.tagName === "TEXTAREA" || e.target.id === "answer" || e.target.id === "setText" || e.target.id === "setTitle" || e.target.id === "shortId" || e.target.id === "shareUrl" || e.target.id === "shortSnippet")) return;
       if ($("#window").classList.contains("wiping") && (e.key === " " || e.key === "Enter")) {
         e.preventDefault();
         revealHint(true);
@@ -970,11 +1269,29 @@
     });
     $("#builderForm").addEventListener("submit", (e) => { e.preventDefault(); makeLink(false); });
     $("#btn-open-student").addEventListener("click", () => makeLink(true));
+    $("#btn-short").addEventListener("click", () => proposeShortLink());
+    $("#btn-isgd").addEventListener("click", () => shortenIsGd());
+    $("#shortId").addEventListener("input", () => refreshShortPreview());
+    $("#shortId").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); refreshShortPreview(); }
+    });
     $("#btn-copy-link").addEventListener("click", async () => {
       const url = $("#shareUrl").value;
       try { await navigator.clipboard.writeText(url); $("#btn-copy-link").textContent = "Скопировано"; }
       catch (err) { $("#shareUrl").select(); document.execCommand("copy"); }
       setTimeout(() => { $("#btn-copy-link").textContent = "Скопировать ссылку"; }, 1600);
+    });
+    $("#btn-copy-isgd").addEventListener("click", async () => {
+      const url = $("#isgdUrl").value;
+      try { await navigator.clipboard.writeText(url); $("#btn-copy-isgd").textContent = "Скопировано"; }
+      catch (err) { $("#isgdUrl").select(); document.execCommand("copy"); }
+      setTimeout(() => { $("#btn-copy-isgd").textContent = "Скопировать is.gd"; }, 1600);
+    });
+    $("#btn-copy-snippet").addEventListener("click", async () => {
+      const text = $("#shortSnippet").value;
+      try { await navigator.clipboard.writeText(text); $("#btn-copy-snippet").textContent = "Скопировано"; }
+      catch (err) { $("#shortSnippet").select(); document.execCommand("copy"); }
+      setTimeout(() => { $("#btn-copy-snippet").textContent = "Скопировать сниппет"; }, 1600);
     });
     $("#presetGrid").addEventListener("click", (e) => {
       const b = e.target.closest(".preset-btn");
@@ -999,27 +1316,31 @@
       if (printBtn) window.print();
     });
     window.addEventListener("hashchange", () => {
-      const set = decodeSet(location.hash);
-      if (set && set.words.length) applySet(set, { student: true });
+      applyHash(location.hash, { student: true });
     });
     bindFrost();
     if (window.speechSynthesis) speechSynthesis.getVoices();
   }
 
-  function init() {
+  function fallbackRooms() {
+    const rooms = (FD.presets || []).find((p) => p.id === "rooms") || FD.presets[0];
+    applySet({ title: rooms.title, shuffle: rooms.shuffle, n: rooms.n, words: rooms.words }, { student: false });
+    fillForm({ title: "", shuffle: true, n: 0, words: [] });
+  }
+  async function init() {
     renderPresets();
     renderKeyboard();
     decorate();
-    const fromHash = decodeSet(location.hash);
-    if (fromHash && fromHash.words.length) {
-      fillForm(fromHash);
-      applySet(fromHash, { student: true });
-    } else {
-      const rooms = FD.presets[0];
-      applySet({ title: rooms.title, shuffle: rooms.shuffle, n: rooms.n, words: rooms.words }, { student: false });
-      fillForm({ title: "", shuffle: true, n: 0, words: [] });
-    }
     bind();
+    try {
+      await loadRegistry();
+      renderPresets();
+    } catch (e) { /* keep fallback presets from data.js */ }
+    const r = await applyHash(location.hash, { student: true, fill: true });
+    if (!r || r.kind === "nav" || r.kind === "missing" || r.kind === "error") {
+      if (r && (r.kind === "missing" || r.kind === "error")) fallbackRooms();
+      else if (!r || r.kind === "nav") fallbackRooms();
+    }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
