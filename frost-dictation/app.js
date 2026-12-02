@@ -289,32 +289,6 @@
     return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
-  function bankFor(word, allWords) {
-    const right = primary(word);
-    const others = allWords.map(primary).filter((w) => norm(w) !== norm(right));
-    const picks = shuffle(others).slice(0, 3);
-    const fakes = shuffle(FD.genericFakes.filter((f) => norm(f) !== norm(right) && !others.some((o) => norm(o) === norm(f))))
-      .slice(0, 2);
-    let tiles = [right].concat(picks, fakes);
-    if (tiles.length < 4) {
-      tiles = tiles.concat(shuffle(FD.genericFakes.filter((f) => !tiles.some((t) => norm(t) === norm(f)))).slice(0, 4 - tiles.length));
-    }
-    return shuffle(tiles).slice(0, 6);
-  }
-  function renderBank(word) {
-    const box = $("#wordBank");
-    box.innerHTML = "";
-    const pool = (currentSet.words || []).map((w) => w.word);
-    bankFor(word, pool).forEach((w) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "chip";
-      b.dataset.word = w;
-      b.textContent = w;
-      box.appendChild(b);
-    });
-  }
-
   function renderKeyboard() {
     const kb = $("#keyboard");
     const rows = ["QWERTYUIO", "ASDFGHJKL", "ZXCVBNM"];
@@ -569,7 +543,6 @@
     $("#window").classList.add("wiping");
     $("#wipePrompt").classList.remove("hide");
     Frost.show();
-    renderBank(item.word);
     state.wrongThis = 0;
     say("Listen, then type the word. Wipe the frost if you need a hint.");
     requestAnimationFrame(() => {
@@ -591,7 +564,7 @@
   function letterWhy(got, need, ru) {
     const g = norm(got), n = norm(need);
     let msg = "";
-    if (!g) msg = "Напиши слово или нажми на деревянную плитку.";
+    if (!g) msg = "Напиши слово, которое услышал.";
     else if (g === n) msg = "";
     else if (g.length < n.length && n.indexOf(g) !== -1) msg = "Почти! В слове не хватает букв. Нужно: <strong>" + escapeHtml(need) + "</strong>.";
     else if (g.length > n.length && g.indexOf(n) !== -1) msg = "Почти! Есть лишние буквы. Нужно: <strong>" + escapeHtml(need) + "</strong>.";
@@ -639,7 +612,7 @@
     const val = $("#answer").value;
     const ok = altsOf(item.word).some((a) => norm(val) === norm(a));
     if (!norm(val)) {
-      feedback("bad", "Type the word or tap a wooden tile.");
+      feedback("bad", "Type the word you heard.");
       return;
     }
     if (ok) {
@@ -722,7 +695,7 @@
       if (actions) actions.hidden = true;
     } else {
       box.innerHTML = h +
-        '<p class="ending-locked">Напиши все слова диктанта, чтобы открыть код мастерской. Подсказки за инеем и плитки уже можно использовать.</p>' +
+        '<p class="ending-locked">Напиши все слова диктанта, чтобы открыть код мастерской. Подсказку за инеем можно открыть варежкой.</p>' +
         (state.results.length ? resultsTableHtml() : "");
       actions.hidden = !state.results.length;
     }
@@ -973,11 +946,6 @@
       }
     });
     $("#answerForm").addEventListener("submit", (e) => { e.preventDefault(); checkAnswer(); });
-    $("#wordBank").addEventListener("click", (e) => {
-      const chip = e.target.closest(".chip");
-      if (!chip) return;
-      $("#answer").value = chip.dataset.word;
-    });
     $("#keyboard").addEventListener("click", (e) => {
       const key = e.target.closest(".key");
       if (!key) return;

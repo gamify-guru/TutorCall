@@ -31,7 +31,7 @@
       <img class="hero" src="images/hero.webp" alt="A red knitted mitten wipes frost from Santa’s workshop window." width="1152" height="864">
       <div class="start-ru">
         <h2 id="start-title">Диктант «Изображение за инеем»</h2>
-        <p id="intro-text">Послушай английское слово и напиши его. Если нужна подсказка — протри иней варежкой на окне: за ним картинка, эмодзи или перевод. Можно пользоваться деревянными плитками и клавиатурой.</p>
+        <p id="intro-text">Послушай английское слово и напиши его. Если нужна подсказка — протри иней варежкой на окне: за ним картинка, эмодзи или перевод. Слово можно набрать на деревянной клавиатуре с буквами или на своей.</p>
         <p class="goal" id="goal-text">Цель: правильно написать слова диктанта и получить код мастерской. Озвучка включается только по кнопке. На телефоне иней стирается пальцем.</p>
         <a class="btn-next" href="#howto">Дальше</a>
         <p><a class="teacher-link" href="#builder" id="teacher-open">Я учитель</a></p>
@@ -43,9 +43,9 @@
       <div class="how">
         <article class="card"><div class="num">1</div><h3>Listen</h3><p>Press <strong>Listen</strong> to hear the word in British English. Use <strong>Slow</strong> or <strong>Repeat</strong> if you need it again. The sound never starts by itself.</p></article>
         <article class="card"><div class="num">2</div><h3>Wipe the frost</h3><p>If you need a hint, move your mitten (mouse or finger) across the icy window. You can also press <strong>Reveal the hint</strong> or Space / Enter.</p></article>
-        <article class="card"><div class="num">3</div><h3>Type the word</h3><p>Type what you heard, or tap a wooden word tile. Then press Check. Ten (or more) presents fill the sack.</p></article>
+        <article class="card"><div class="num">3</div><h3>Type the word</h3><p>Type what you heard on the wooden letter keys or your own keyboard. Then press Check. The presents fill the sack.</p></article>
       </div>
-      <p class="how-ru" style="background:transparent;padding:8px 0 0">Сначала послушай и попробуй написать слово сам. Подсказка за инеем и плитки — если слово трудное. Все разделы открыты сразу.</p>
+      <p class="how-ru" style="background:transparent;padding:8px 0 0">Сначала послушай и напиши слово сам. Если трудно — протри иней и посмотри подсказку. Все разделы открыты сразу.</p>
       <a class="btn-next" href="#play">Дальше</a>
     </section>
 
@@ -59,7 +59,7 @@ colour|color ; A shade, like red or blue. ; цвет ; 🎨
 apple ; A red or green fruit. ; яблоко ; https://example.com/apple.png</pre>
         <p>До 60 слов. Если ссылка получится длиннее 6000 знаков, страница предупредит и предложит сократить набор.</p>
       </div>
-      <p class="bank-label" style="color:#8f1414">Готовые наборы — одна кнопка, сразу ссылка для учеников</p>
+      <p class="preset-heading">Готовые наборы — одна кнопка, сразу ссылка для учеников</p>
       <div class="preset-grid" id="presetGrid"></div>
       <form class="builder-grid" id="builderForm">
         <label class="fld">Название диктанта
@@ -123,9 +123,7 @@ apple ; A red or green fruit. ; яблоко ; https://example.com/apple.png</pr
             <button type="button" class="btn-reveal" id="revealBtn" hidden>Reveal the hint</button>
           </div>
           <form class="answer" id="answerForm" hidden autocomplete="off">
-            <span class="bank-label">Word tiles — one is right, some are traps</span>
-            <div class="bank" id="wordBank"></div>
-            <label class="sr-only" for="answer">Type the English word</label>
+            <label class="sr-only" for="answer">Type the English word you heard</label>
             <input id="answer" type="text" placeholder="Type the word…" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="48">
             <button class="btn-check" type="submit" id="btn-submit-word">Check ✓</button>
           </form>
