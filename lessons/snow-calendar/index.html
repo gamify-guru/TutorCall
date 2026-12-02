@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12082c">
+  <meta name="description" content="The Snow Calendar — Time Detective: The Busy Week Mystery. Интерактивный урок английского: дни недели и активности, Academy Stars 2, Unit 2.">
+  <title>The Snow Calendar — Time Detective: The Busy Week Mystery</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <a class="sr-only skip-link" href="#start">К содержанию</a>
+
+  <div class="page">
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="#start">
+          <span class="brand-mark">SC</span>
+          <span class="brand-text">
+            <b>The Snow Calendar</b>
+            <span>Academy Stars 2 · Unit 2</span>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Навигация урока">
+          <a href="#start">Старт</a>
+          <a href="#howto">Как играть</a>
+          <a href="#stage1">Урок</a>
+          <a href="#report">Отчёт</a>
+          <a href="#homework">ДЗ</a>
+          <a href="#ending">Код</a>
+        </nav>
+        <div class="topbar-right">
+          <div class="progress-wrap">
+            <div class="progress-track" role="progressbar" aria-label="Прогресс урока" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="progress-label num" id="progressLabel">0 / 6</span>
+          </div>
+          <button class="btn btn-ice btn-sm" type="button" data-open-cards>Карточки</button>
+          <button class="btn btn-gold btn-sm" type="button" id="resetBtn">↺ Начать заново</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="wrap" id="start">
+      <div class="poster-frame">
+        <picture>
+          <source type="image/webp" srcset="images/hero.webp">
+          <img src="images/hero.jpg" width="1152" height="864" alt="Постер урока The Snow Calendar — Time Detective: The Busy Week Mystery: сыщик в клетчатой кепке и красном пальто с лупой у ледяных кубиков дней недели, дедушка машет из бревенчатой избушки в заснеженном лесу.">
+        </picture>
+        <p class="poster-caption">The Snow Calendar — Time Detective: The Busy Week Mystery</p>
+      </div>
+
+      <div class="intro-card">
+        <p class="micro" style="color:#7a4a0e">Миссия урока · 45 минут · Academy Stars 2, Unit 2, Lesson 1</p>
+        <h2>Домик на замёрзшем озере забыл своё расписание.</h2>
+        <p>На крыльце стоит календарь из семи ледяных кубиков. Ночью вьюга замела плитки, и всё, что на них было написано, пропало. Ты — детектив времени. С лупой в руке ты «растапливаешь» лёд, находишь дни недели и активности и собираешь снежный календарь заново.</p>
+        <div class="goal"><b>Цель:</b> растопить все семь ледяных плиток, собрать расписание домика и получить код <span class="en-gold">SNOW-SEVEN-DAYS</span>. Озвучка английских фраз включается только по кнопке «Слушать».</div>
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="#howto">Дальше</a>
+          <button class="btn btn-wood" type="button" data-open-cards>Карточки с правилами</button>
+          <a class="btn btn-ice" href="#homework" style="color:#4a2a06;background:#fff3d0;border-color:#c48a4a">Домашнее задание</a>
+        </div>
+        <div class="hero-facts">
+          <span class="fact">7 дней недели</span>
+          <span class="fact">4 активности</span>
+          <span class="fact">5 этапов + отчёт</span>
+          <span class="fact">Present Simple: I / we / they</span>
+        </div>
+      </div>
+
+      <div class="tile-band">
+        <div class="tile-row" id="tileRow" aria-label="Ледяные плитки недели">
+          <div class="ice-tile"><span class="abbr">MON</span><span class="full">Monday</span></div>
+          <div class="ice-tile"><span class="abbr">TUE</span><span class="full">Tuesday</span></div>
+          <div class="ice-tile"><span class="abbr">WED</span><span class="full">Wednesday</span></div>
+          <div class="ice-tile lit"><span class="abbr">THU</span><span class="full">Thursday</span></div>
+          <div class="ice-tile lit"><span class="abbr">FRI</span><span class="full">Friday</span></div>
+          <div class="ice-tile"><span class="abbr">SAT</span><span class="full">Saturday</span></div>
+          <div class="ice-tile"><span class="abbr">SUN</span><span class="full">Sunday</span></div>
+        </div>
+        <p class="tile-caption">Семь ледяных плиток · two already glow — <span class="en-gold">Thursday</span> and <span class="en-gold">Friday</span></p>
+      </div>
+    </section>
+
+    <section class="wrap" id="howto">
+      <p class="micro">Как играть</p>
+      <h2 class="stage-head" style="font-family:var(--font-title);color:#fff6e8;margin:6px 0 14px">Три шага детектива</h2>
+      <div class="howto-grid">
+        <article class="howto-card"><div class="n">1</div><h3>Растопи лёд</h3><p>Нажимай на ледяные плитки с ответом. Верная плитка загорается золотом. Если ошибёшься, появится короткая подсказка — это не страшно.</p></article>
+        <article class="howto-card"><div class="n">2</div><h3>Собери неделю</h3><p>Выбери активности, разложи снежные плитки по дням и проверь факты. Предложения собирай сам из карточек со словами-ловушками.</p></article>
+        <article class="howto-card"><div class="n">3</div><h3>Зажги отчёт</h3><p>Нажми на семь плиток финального отчёта. Слушай фразы только по кнопке. Когда вся неделя горит, откроется код.</p></article>
+      </div>
+      <div class="next-row"><a class="btn btn-gold" href="#stage1">Дальше — к расследованию</a></div>
+    </section>
+
+    <div class="wrap shell">
+      <aside class="rail" aria-label="План урока">
+        <p class="micro">План урока</p>
+        <h3>Маршрут детектива</h3>
+        <p style="margin:0 0 10px;color:#e8f2ff;font-size:.9rem">Проходи по порядку или возвращайся в любой момент — прогресс сохраняется.</p>
+        <ul class="rail-list" id="railList">
+          <li data-rail="1"><a href="#stage1"><span class="key">1</span><span>Treasure Hunt дней</span><span class="rail-time num">8 мин</span></a></li>
+          <li data-rail="2"><a href="#stage2"><span class="key">2</span><span>Поиск активностей</span><span class="rail-time num">8 мин</span></a></li>
+          <li data-rail="3"><a href="#stage3"><span class="key">3</span><span>Сборка календаря</span><span class="rail-time num">10 мин</span></a></li>
+          <li data-rail="4"><a href="#stage4"><span class="key">4</span><span>Правда или ложь</span><span class="rail-time num">6 мин</span></a></li>
+          <li data-rail="5"><a href="#stage5"><span class="key">5</span><span>Собери предложение</span><span class="rail-time num">8 мин</span></a></li>
+          <li data-rail="6"><a href="#report"><span class="key">★</span><span>Финальный отчёт</span><span class="rail-time num">5 мин</span></a></li>
+          <li data-rail="hw"><a href="#homework"><span class="key">Д</span><span>Домашнее задание</span></a></li>
+        </ul>
+        <div class="rail-tip"><b>Совет детектива.</b> Если лёд не тает — открой «Карточки». Ошибка не страшна: она оставляет каплю подсказки.</div>
+      </aside>
+
+      <main>
+        <section class="stage" id="stage1">
+          <div class="stage-head">
+            <span class="stage-tag micro">Этап 01 · 8 мин</span>
+            <h2>Treasure Hunt: растапливаем лёд и находим дни</h2>
+          </div>
+          <p class="stage-lede">Нажми на плитку с правильным ответом. Верная плитка тает и загорается золотом. Ложные растворяются и оставляют подсказку. Семь вопросов — семь дней недели.</p>
+          <div class="panel">
+            <div class="hunt-top">
+              <div>
+                <p class="micro" style="color:#7a4a0e">Вопрос <span id="huntIndex" class="num">1</span> из <span class="num">7</span></p>
+                <p class="hunt-q" id="huntQuestion">Первый день недели в английском языке. Найди его под льдом!</p>
+              </div>
+              <div class="hunt-counter">
+                <span class="hint">Найдено плиток</span>
+                <div class="dots" id="huntDots"></div>
+              </div>
+            </div>
+            <div class="hunt-field" id="huntField">
+              <div class="lens" id="lens" aria-hidden="true"></div>
+              <div class="hunt-grid" id="huntGrid"></div>
+            </div>
+            <div class="feedback" id="huntFeedback" role="status" aria-live="polite">Нажми на плитку, где спрятан правильный ответ.</div>
+            <div class="next-row">
+              <button class="btn btn-wood btn-sm" id="huntHint" type="button">Подсказка</button>
+              <button class="btn btn-ice btn-sm" id="huntRestart" type="button" style="color:#4a2a06;background:#fff3d0">Начать этап заново</button>
+            </div>
+          </div>
+          <div class="next-row"><a class="btn btn-gold" href="#stage2">Дальше</a></div>
+        </section>
+
+        <section class="stage" id="stage2">
+          <div class="stage-head">
+            <span class="stage-tag micro">Этап 02 · 8 мин</span>
+            <h2>Поиск активностей: что мы делаем?</h2>
+          </div>
+          <p class="stage-lede">Лёд растаял — внутри спрятались дела. Прочитай предложение и выбери правильную активность.</p>
+          <div class="split">
+            <div class="panel">
+              <p class="micro" style="color:#7a4a0e">Задание · 7 фраз</p>
+              <h3>Выбери активность</h3>
+              <p class="hint">Варианты из учебника: <span class="en">go to school, do gymnastics, have a music lesson, play basketball</span>.</p>
+              <div id="quizList"></div>
+              <div class="feedback" id="quizFeedback" role="status" aria-live="polite">Кликни по варианту. Всё получится — лёд поддаётся.</div>
+            </div>
+            <figure class="figure">
+              <picture>
+                <source type="image/webp" srcset="images/interior.webp">
+                <img src="images/interior.jpg" alt="Уютный деревянный интерьер с книгами и камином" width="1350" height="1800" loading="lazy">
+              </picture>
+              <figcaption>Внутри домика: книги, тепло и расписание на стене.</figcaption>
+            </figure>
+          </div>
+          <div class="next-row"><a class="btn btn-gold" href="#stage3">Дальше</a></div>
+        </section>
+
+        <section class="stage" id="stage3">
+          <div class="stage-head">
+            <span class="stage-tag micro">Этап 03 · 10 мин</span>
+            <h2>Сборка календаря: снежные плитки на свои места</h2>
+          </div>
+          <p class="stage-lede">Перетащи плитку на нужный день — или нажми на плитку, потом на день. Верная плитка встаёт в лёд и начинает светиться.</p>
+          <div class="panel">
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px">
+              <div>
+                <p class="micro" style="color:#7a4a0e">Расписание домика · the busy week</p>
+                <h3>Куда положить плитку?</h3>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="btn btn-ice btn-sm" id="boardReset" type="button" style="color:#4a2a06;background:#fff3d0">Сбросить поле</button>
+                <button class="btn btn-gold btn-sm" id="boardCheck" type="button">Проверить всё</button>
+              </div>
+            </div>
+            <div class="board" id="board"></div>
+            <p class="micro" style="color:#7a4a0e;margin:22px 0 0">Снежные плитки</p>
+            <div class="tray" id="tray"></div>
+            <div class="feedback" id="boardFeedback" role="status" aria-live="polite">Возьми плитку и отправляй её к правильному дню.</div>
+          </div>
+          <div class="panel panel-dark" style="margin-top:18px">
+            <p class="micro">Подсказка по расписанию</p>
+            <h3>Что где происходит</h3>
+            <p class="hint" style="line-height:1.8">
+              <span class="en-gold">go to school</span> — <b>Monday–Friday</b><br>
+              <span class="en-gold">do gymnastics</span> — <b>Tuesday</b> и <b>Thursday</b><br>
+              <span class="en-gold">have a music lesson</span> — <b>Monday</b><br>
+              <span class="en-gold">play basketball</span> — <b>Wednesday</b> и <b>Friday</b><br>
+              <span class="en-gold">visit my friends / have a rest</span> — <b>Saturday</b> и <b>Sunday</b>
+            </p>
+          </div>
+          <div class="split" style="margin-top:16px">
+            <figure class="figure">
+              <picture><source type="image/webp" srcset="images/cabin.webp"><img src="images/cabin.jpg" alt="Домик в заснеженном лесу с тёплым светом в окнах" width="1310" height="1800" loading="lazy"></picture>
+              <figcaption>Домик на озере ждёт своего детектива.</figcaption>
+            </figure>
+            <figure class="figure">
+              <picture><source type="image/webp" srcset="images/pier.webp"><img src="images/pier.jpg" alt="Заснеженный деревянный пирс на замёрзшем озере" width="1200" height="1800" loading="lazy"></picture>
+              <figcaption>Мостик к домику скользит по льду.</figcaption>
+            </figure>
+          </div>
+          <div class="next-row"><a class="btn btn-gold" href="#stage4">Дальше</a></div>
+        </section>
+
+        <section class="stage" id="stage4">
+          <div class="stage-head">
+            <span class="stage-tag micro">Этап 04 · 6 мин</span>
+            <h2>Правда или ложь: <span style="color:#ffd56a">True or False?</span></h2>
+          </div>
+          <p class="stage-lede">Прочитай предложение и реши: это правда или ложь про неделю домика. После ответа появится короткое «почему».</p>
+          <div class="panel">
+            <div id="tfList"></div>
+            <div class="feedback" id="tfFeedback" role="status" aria-live="polite">Выбери TRUE или FALSE.</div>
+          </div>
+          <div class="next-row"><a class="btn btn-gold" href="#stage5">Дальше</a></div>
+        </section>
+
+        <section class="stage" id="stage5">
+          <div class="stage-head">
+            <span class="stage-tag micro">Этап 05 · 8 мин</span>
+            <h2>Собери предложение из карточек</h2>
+          </div>
+          <p class="stage-lede">Прочитай фразу по-русски и собери английское предложение сам: нажимай слова в нужном порядке. В банке есть лишние слова-ловушки.</p>
+          <div class="panel">
+            <div id="buildList"></div>
+            <div class="feedback" id="buildFeedback" role="status" aria-live="polite">Нажимай на слова внизу — они соберутся в строке.</div>
+          </div>
+          <div class="next-row"><a class="btn btn-gold" href="#report">Дальше — к отчёту</a></div>
+        </section>
+
+        <section class="stage" id="report">
+          <div class="stage-head">
+            <span class="stage-tag micro">Финальный отчёт · 5 мин</span>
+            <h2>Финальный отчёт: зажигаем все плитки</h2>
+          </div>
+          <p class="stage-lede">Нажми на каждый день, чтобы зажечь плитку и увидеть фразу. Чтобы услышать её, нажми «Слушать» — звук сам не включается.</p>
+          <div class="panel">
+            <div class="report-grid" id="reportGrid"></div>
+            <div class="feedback" id="reportFeedback" role="status" aria-live="polite">Зажги семь плиток недели.</div>
+            <div class="next-row">
+              <button class="btn btn-gold btn-sm" id="reportAll" type="button">Зажечь все плитки</button>
+              <button class="btn btn-wood btn-sm" id="reportSpeak" type="button">Слушать всю неделю</button>
+              <button class="btn btn-ice btn-sm" id="reportReset" type="button" style="color:#4a2a06;background:#fff3d0">Сбросить отчёт</button>
+            </div>
+          </div>
+          <div class="split" style="margin-top:16px">
+            <figure class="figure">
+              <picture><source type="image/webp" srcset="images/deck.webp"><img src="images/deck.jpg" alt="Заснеженная деревянная терраса с дровами" width="1400" height="934" loading="lazy"></picture>
+              <figcaption>Палуба домика: снег, дрова и следы расследования.</figcaption>
+            </figure>
+            <figure class="figure">
+              <picture><source type="image/webp" srcset="images/kitchen.webp"><img src="images/kitchen.jpg" alt="Тёплая кухня деревянного домика с печью" width="1200" height="1800" loading="lazy"></picture>
+              <figcaption>На кухне снова можно топить печь по расписанию.</figcaption>
+            </figure>
+          </div>
+          <div class="next-row"><a class="btn btn-gold" href="#ending">Дальше — к коду</a></div>
+        </section>
+
+        <section class="stage" id="ending">
+          <div class="stage-head">
+            <span class="stage-tag micro">Код мастерской</span>
+            <h2>Дело раскрыто?</h2>
+          </div>
+          <div class="panel" id="endingPanel">
+            <p id="endingHint">Пройди пять этапов и зажги все семь плиток отчёта — тогда здесь появится код.</p>
+            <div class="code-box" id="endingBox" hidden>
+              <p class="micro">Код снежного календаря</p>
+              <div class="code" id="endingCode"></div>
+              <p style="margin:10px 0 0">Скажи его учителю. The ice is melting — and the week is back!</p>
+            </div>
+          </div>
+          <div class="next-row"><a class="btn btn-gold" href="#homework">Дальше — домашнее задание</a></div>
+        </section>
+
+        <section class="stage" id="homework">
+          <div class="stage-head">
+            <span class="stage-tag micro">Домашнее задание · 3 задания</span>
+            <h2>Неделя продолжается дома</h2>
+          </div>
+          <p class="stage-lede">Три задания другого формата, не как в классе: свой планер, пропуски и исправление ошибок. Можно заполнить здесь или распечатать лист и писать от руки.</p>
+          <div class="next-row">
+            <button class="btn btn-gold" id="hwDownload" type="button">Скачать мои ответы (.txt)</button>
+            <button class="btn btn-wood" id="hwPrint" type="button">Распечатать лист</button>
+            <button class="btn btn-ice" id="hwClear" type="button" style="color:#4a2a06;background:#fff3d0">Очистить поля</button>
+          </div>
+          <div class="print-title">The Snow Calendar — Homework · My busy week</div>
+
+          <div class="panel" style="margin-top:18px">
+            <h3>Задание 1. Моё расписание недели</h3>
+            <p class="hint">Напиши, что <b>ты</b> делаешь в каждый день. Рамка: <span class="en">On Monday I ...</span> Это твой планер, не расписание домика.</p>
+            <div id="hwPlan"></div>
+          </div>
+          <div class="panel" style="margin-top:18px">
+            <h3>Задание 2. Закончи предложения</h3>
+            <p class="hint">Впиши недостающие слова. Подсказки в скобках помогут. Нажми «Проверить», чтобы увидеть, что верно.</p>
+            <div id="hwFinish"></div>
+            <button class="btn btn-ice btn-sm" id="hwFinishCheck" type="button" style="margin-top:14px;color:#4a2a06;background:#fff3d0">Проверить</button>
+          </div>
+          <div class="panel" style="margin-top:18px">
+            <h3>Задание 3. Найди и исправь ошибку</h3>
+            <p class="hint">В каждом предложении есть ошибка. Перепиши предложение правильно целиком.</p>
+            <div id="hwFix"></div>
+            <button class="btn btn-ice btn-sm" id="hwFixCheck" type="button" style="margin-top:14px;color:#4a2a06;background:#fff3d0">Проверить</button>
+          </div>
+          <div class="panel" style="margin-top:18px">
+            <h3>Бонус. Мини-диалог «Моя неделя»</h3>
+            <p class="hint">Разыграй диалог с другом или родителем и впиши свои реплики. Здесь нет одного правильного ответа.</p>
+            <div class="hw-item" style="border-top:0">
+              <div class="hw-row"><span class="hw-day">A</span><span class="hint" style="flex:1 1 240px"><span class="en">What do you do on Monday?</span></span></div>
+              <div class="hw-row" style="margin-top:11px"><span class="hw-day">B</span><input class="field" data-hw="dialog-1" placeholder="On Monday I go to school and ..."></div>
+            </div>
+            <div class="hw-item">
+              <div class="hw-row"><span class="hw-day">A</span><span class="hint" style="flex:1 1 240px"><span class="en">Do you play basketball at the weekend?</span></span></div>
+              <div class="hw-row" style="margin-top:11px"><span class="hw-day">B</span><input class="field" data-hw="dialog-2" placeholder="No, I don't. I ... at the weekend."></div>
+            </div>
+            <div class="hw-item">
+              <div class="hw-row"><span class="hw-day">A</span><span class="hint" style="flex:1 1 240px"><span class="en">When do you do gymnastics?</span></span></div>
+              <div class="hw-row" style="margin-top:11px"><span class="hw-day">B</span><input class="field" data-hw="dialog-3" placeholder="I do gymnastics on ... and ..."></div>
+            </div>
+          </div>
+          <div class="next-row"><a class="btn btn-gold" href="#reflection">Дальше — три вопроса</a></div>
+        </section>
+
+        <section class="stage" id="reflection">
+          <div class="stage-head">
+            <span class="stage-tag micro">Рефлексия · 2 мин</span>
+            <h2>Три вопроса на прощание</h2>
+          </div>
+          <div class="panel panel-dark" id="reflectPanel"></div>
+          <div class="next-row"><button class="btn btn-gold" id="reflectSave" type="button">Сохранить размышления</button></div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div>
+          <p class="micro">The Snow Calendar</p>
+          <p style="margin-top:11px"><b>Time Detective: The Busy Week Mystery.</b> Урок на 45 минут по теме «My busy week» — дни недели и активности.</p>
+        </div>
+        <div>
+          <p class="micro">Лексика урока</p>
+          <p style="margin-top:11px">Monday · Tuesday · Wednesday · Thursday · Friday · Saturday · Sunday</p>
+          <p style="margin-top:8px">go to school · do gymnastics · have a music lesson · play basketball</p>
+        </div>
+        <div>
+          <p class="micro">Грамматика</p>
+          <p style="margin-top:11px">Present Simple: I / we / they — утверждение, отрицание и вопрос.</p>
+          <p style="margin-top:8px">Порядок слов: Who → Action → When</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal" id="cardsModal" role="dialog" aria-modal="true" aria-label="Карточки с правилами">
+    <div class="modal-in">
+      <div class="modal-top">
+        <div>
+          <p class="micro" style="color:#7a4a0e">Всегда под рукой</p>
+          <h2 style="font-family:var(--font-title);margin:6px 0 0;color:#2a1848">Карточки и правила</h2>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-ice btn-sm" id="cardsPrint" type="button" style="color:#4a2a06;background:#fff3d0">Распечатать карточки</button>
+          <button class="btn btn-gold btn-sm" id="cardsClose" type="button">Вернуться к делу</button>
+        </div>
+      </div>
+      <div class="cards-grid">
+        <div class="card">
+          <p class="micro" style="color:#7a4a0e">Карточка 1</p>
+          <h4>Дни недели · Days of the week</h4>
+          <p class="hint" style="margin-top:8px">Порядок важен: неделя начинается с <span class="en">Monday</span>.</p>
+          <ul>
+            <li><span class="b">1</span><span><b class="en">Monday</b> — понедельник <span class="pron">[мандэй]</span></span></li>
+            <li><span class="b">2</span><span><b class="en">Tuesday</b> — вторник <span class="pron">[тьюздей]</span></span></li>
+            <li><span class="b">3</span><span><b class="en">Wednesday</b> — среда <span class="pron">[уэнздэй]</span></span></li>
+            <li><span class="b">4</span><span><b class="en">Thursday</b> — четверг <span class="pron">[сёздэй]</span></span></li>
+            <li><span class="b">5</span><span><b class="en">Friday</b> — пятница <span class="pron">[фрайдей]</span></span></li>
+            <li><span class="b">6</span><span><b class="en">Saturday</b> — суббота <span class="pron">[сэтэдей]</span></span></li>
+            <li><span class="b">7</span><span><b class="en">Sunday</b> — воскресенье <span class="pron">[сандэй]</span></span></li>
+          </ul>
+          <div class="rule">the day after Wednesday — Thursday · the day before Saturday — Friday · the first day — Monday · the last day — Sunday.</div>
+        </div>
+        <div class="card">
+          <p class="micro" style="color:#7a4a0e">Карточка 2</p>
+          <h4>Активности · Activities</h4>
+          <ul>
+            <li><span class="b">A</span><span><b class="en">go to school</b> — ходить в школу. <i>На буднях: Monday–Friday.</i><br><span class="speech">I go to school on Monday.</span></span></li>
+            <li><span class="b">B</span><span><b class="en">do gymnastics</b> — делать гимнастику. <i>Два раза в неделю.</i><br><span class="speech">We do gymnastics on Tuesday.</span></span></li>
+            <li><span class="b">C</span><span><b class="en">have a music lesson</b> — иметь урок музыки. <i>Один раз, в понедельник.</i><br><span class="speech">I have a music lesson on Monday.</span></span></li>
+            <li><span class="b">D</span><span><b class="en">play basketball</b> — играть в баскетбол. <i>Среда и пятница.</i><br><span class="speech">They play basketball on Friday.</span></span></li>
+          </ul>
+          <div class="rule">Для выходных: <b class="en">visit my friends</b> (суббота), <b class="en">have a rest</b> (воскресенье), <b class="en">read a book</b>, <b class="en">help my family</b>.</div>
+        </div>
+        <div class="card">
+          <p class="micro" style="color:#7a4a0e">Карточка 3</p>
+          <h4>Present Simple: I / we / they</h4>
+          <ul>
+            <li><span class="b">+</span><span><b>Утверждение.</b> <span class="en">I play basketball. We go to school. They do gymnastics.</span></span></li>
+            <li><span class="b">–</span><span><b>Отрицание.</b> <span class="en">I don’t play basketball. They don’t go to school on Sunday.</span></span></li>
+            <li><span class="b">?</span><span><b>Вопрос.</b> <span class="en">Do you play basketball? — Yes, I do. / No, I don’t.</span></span></li>
+            <li><span class="b">!</span><span>У <span class="en">I / we / they</span> глагол без окончания <b>-s</b>.</span></li>
+          </ul>
+          <div class="rule"><b>Порядок слов:</b> Кто → что делает → когда.<br><span class="en">I + play basketball + on Friday.</span></div>
+        </div>
+        <div class="card">
+          <p class="micro" style="color:#7a4a0e">Карточка 4</p>
+          <h4>Расписание из учебника</h4>
+          <ul>
+            <li><span class="b">M</span><span><b class="en">go to school</b> — Monday–Friday</span></li>
+            <li><span class="b">T</span><span><b class="en">do gymnastics</b> — Tuesday and Thursday</span></li>
+            <li><span class="b">M</span><span><b class="en">have a music lesson</b> — Monday</span></li>
+            <li><span class="b">W</span><span><b class="en">play basketball</b> — Wednesday and Friday</span></li>
+            <li><span class="b">S</span><span>Выходные: Saturday и Sunday — без школы.</span></li>
+          </ul>
+          <div class="rule">Рамка для рассказа:<br><span class="en">On Monday I go to school and I have a music lesson.</span><br><span class="en">At the weekend I visit my friends and have a rest.</span></div>
+        </div>
+        <div class="card">
+          <p class="micro" style="color:#7a4a0e">Карточка 5</p>
+          <h4>Как рассказать о неделе</h4>
+          <ul>
+            <li><span class="b">1</span><span>Начни с <b class="en">On Monday ...</b></span></li>
+            <li><span class="b">2</span><span>Соединяй дела союзом <b class="en">and</b>.</span></li>
+            <li><span class="b">3</span><span>Добавь выходные: <span class="en">On Saturday I ...</span></span></li>
+            <li><span class="b">4</span><span>Спроси собеседника: <span class="en">What about you?</span></span></li>
+          </ul>
+          <div class="rule">Частые ошибки: <b>on Monday</b> (не in Monday), <b>go to school</b> (без the), <b>do gymnastics</b> (не make gymnastics).</div>
+        </div>
+        <div class="card">
+          <p class="micro" style="color:#7a4a0e">Карточка 6</p>
+          <h4>Мини-словарь детектива</h4>
+          <ul>
+            <li><span class="b">EN</span><span><b class="en">busy week</b> — занятая неделя</span></li>
+            <li><span class="b">EN</span><span><b class="en">ice tile</b> — ледяная плитка</span></li>
+            <li><span class="b">EN</span><span><b class="en">to melt</b> — таять, растапливать</span></li>
+            <li><span class="b">EN</span><span><b class="en">snow calendar</b> — снежный календарь</span></li>
+            <li><span class="b">EN</span><span><b class="en">every week</b> — каждую неделю</span></li>
+            <li><span class="b">EN</span><span><b class="en">at the weekend</b> — на выходных</span></li>
+          </ul>
+          <div class="rule">Фраза урока: <b class="en">“The ice is melting — and the week is back!”</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="fab" data-open-cards type="button" aria-label="Открыть карточки с правилами">❄ Карточки</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="../_shared/watermark.js" data-mode="bar" data-position="bottom" defer></script>
+</body>
+</html>
