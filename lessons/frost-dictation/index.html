@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1a33">
+  <title>Диктант «Изображение за инеем» — Frost Dictation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-logo" href="#start">Frost Dictation</a>
+      <nav class="site-nav" aria-label="Разделы">
+        <a href="#start">Старт</a>
+        <a href="#howto">Как играть</a>
+        <a href="#play">Диктант</a>
+        <a href="#ending">Финал</a>
+      </nav>
+      <button type="button" class="btn-reset" id="btn-reset">↺ Начать заново</button>
+    </div>
+  </header>
+
+  <div class="sky" aria-hidden="true">
+    <div class="stars" id="stars"></div>
+    <div class="moon"></div>
+  </div>
+
+  <div class="lesson-wrap">
+    <section id="start" class="hero-card" aria-labelledby="start-title">
+      <img class="hero" src="images/hero.webp" alt="A red knitted mitten wipes frost from Santa’s workshop window." width="1152" height="864">
+      <div class="start-ru">
+        <h2 id="start-title">Диктант «Изображение за инеем»</h2>
+        <p id="intro-text">Послушай английское слово и напиши его. Если нужна подсказка — протри иней варежкой на окне: за ним картинка, эмодзи или перевод. Можно пользоваться деревянными плитками и клавиатурой.</p>
+        <p class="goal" id="goal-text">Цель: правильно написать слова диктанта и получить код мастерской. Озвучка включается только по кнопке. На телефоне иней стирается пальцем.</p>
+        <a class="btn-next" href="#howto">Дальше</a>
+        <p><a class="teacher-link" href="#builder" id="teacher-open">Я учитель</a></p>
+      </div>
+    </section>
+
+    <section id="howto" class="paper-section" aria-labelledby="howto-title">
+      <h2 id="howto-title">How to play</h2>
+      <div class="how">
+        <article class="card"><div class="num">1</div><h3>Listen</h3><p>Press <strong>Listen</strong> to hear the word in British English. Use <strong>Slow</strong> or <strong>Repeat</strong> if you need it again. The sound never starts by itself.</p></article>
+        <article class="card"><div class="num">2</div><h3>Wipe the frost</h3><p>If you need a hint, move your mitten (mouse or finger) across the icy window. You can also press <strong>Reveal the hint</strong> or Space / Enter.</p></article>
+        <article class="card"><div class="num">3</div><h3>Type the word</h3><p>Type what you heard, or tap a wooden word tile. Then press Check. Ten (or more) presents fill the sack.</p></article>
+      </div>
+      <p class="how-ru" style="background:transparent;padding:8px 0 0">Сначала послушай и попробуй написать слово сам. Подсказка за инеем и плитки — если слово трудное. Все разделы открыты сразу.</p>
+      <a class="btn-next" href="#play">Дальше</a>
+    </section>
+
+    <section id="builder" class="paper-section builder-card teacher-only" aria-labelledby="builder-title">
+      <h2 id="builder-title">Для учителя: свой список слов</h2>
+      <div class="builder-help">
+        <p><strong>Как пользоваться.</strong> Напиши слова — по одному на строку — и нажми «Создать ссылку». Эту ссылку отправь ученикам: у них откроется тот же диктант, без панели учителя. Готовый набор можно выбрать одной кнопкой ниже.</p>
+        <p>Формат строки — четыре поля через точку с запятой, табуляцию или пробел-палочку-пробел. Подсказка, перевод и картинка не обязательны. Британский и американский варианты пишутся в самом слове через палочку без пробелов:</p>
+        <pre>kitchen ; Mum cooks here. ; кухня ; 🍲
+colour|color ; A shade, like red or blue. ; цвет ; 🎨
+apple ; A red or green fruit. ; яблоко ; https://example.com/apple.png</pre>
+        <p>До 60 слов. Если ссылка получится длиннее 6000 знаков, страница предупредит и предложит сократить набор.</p>
+      </div>
+      <p class="bank-label" style="color:#8f1414">Готовые наборы — одна кнопка, сразу ссылка для учеников</p>
+      <div class="preset-grid" id="presetGrid"></div>
+      <form class="builder-grid" id="builderForm">
+        <label class="fld">Название диктанта
+          <input type="text" id="setTitle" maxlength="80" placeholder="Например: Unit 5, my words">
+        </label>
+        <label class="fld">Список слов
+          <textarea id="setText" spellcheck="false" placeholder="kitchen ; Mum cooks here. ; кухня ; 🍲&#10;colour|color ; A shade, like red or blue. ; цвет ; 🎨"></textarea>
+        </label>
+        <div class="builder-opts">
+          <label><input type="checkbox" id="setShuffle" checked> Перемешивать слова</label>
+          <label>Слов в раунде
+            <input type="number" id="setCount" min="1" max="60" placeholder="все" style="width:5em">
+          </label>
+        </div>
+        <div class="builder-actions">
+          <button type="submit" class="btn-next" id="btn-make">Создать ссылку</button>
+          <button type="button" class="btn-reveal" id="btn-open-student">Открыть как ученик</button>
+        </div>
+        <div id="builderMsg"></div>
+        <div class="share-box" id="shareBox" hidden>
+          <label for="shareUrl">Ссылка для учеников</label>
+          <input type="text" id="shareUrl" readonly>
+          <div class="builder-actions" style="margin-top:8px">
+            <button type="button" class="btn-check" id="btn-copy-link">Скопировать ссылку</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <main class="stage" id="play">
+      <div class="cabinet">
+        <header class="banner">
+          <span class="stitch"></span>
+          <h1 id="bannerTitle">Frost Dictation</h1>
+          <p>Listen. Wipe the frost. Type the word.</p>
+          <div class="lights" id="lights" aria-hidden="true"></div>
+        </header>
+
+        <section class="frame" id="frame" aria-label="Workshop window">
+          <div class="window wiping" id="window">
+            <div class="scene">
+              <div class="scene-bg" id="sceneBg"></div>
+              <div class="item" id="itemSlot"></div>
+            </div>
+            <canvas class="frost" id="frost" aria-hidden="true"></canvas>
+            <div class="wipe-prompt hide" id="wipePrompt">Wipe the frost for a hint!</div>
+            <div class="glass"></div>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Dictation controls">
+          <div class="panel-top">
+            <div class="progress"><span>Presents:</span> <strong id="progressText">0/0</strong><span class="pbar" id="pbar"></span></div>
+          </div>
+          <div class="elf-say" id="elfSay" aria-live="polite"><span id="sayText">Press Start, then Listen.</span></div>
+          <div class="wipe-tools tts-row">
+            <button type="button" class="btn-primary" id="startBtn">Start</button>
+            <button type="button" class="btn-tts" id="listenBtn" hidden>Listen (en-GB)</button>
+            <button type="button" class="btn-slow" id="slowBtn" hidden>Slow</button>
+            <button type="button" class="btn-repeat" id="repeatBtn" hidden>Repeat</button>
+            <button type="button" class="btn-reveal" id="revealBtn" hidden>Reveal the hint</button>
+          </div>
+          <form class="answer" id="answerForm" hidden autocomplete="off">
+            <span class="bank-label">Word tiles — one is right, some are traps</span>
+            <div class="bank" id="wordBank"></div>
+            <label class="sr-only" for="answer">Type the English word</label>
+            <input id="answer" type="text" placeholder="Type the word…" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="48">
+            <button class="btn-check" type="submit" id="btn-submit-word">Check ✓</button>
+          </form>
+          <div id="fb-play"></div>
+          <div class="keyboard locked" id="keyboard" aria-label="Wooden keyboard"></div>
+        </section>
+      </div>
+    </main>
+
+    <section id="ending" class="paper-section ending-page" aria-labelledby="ending-title">
+      <div id="ending-inner"></div>
+      <div class="results-actions" id="resultsActions" hidden>
+        <button type="button" class="btn-check" id="btn-copy-results">Скопировать результаты</button>
+        <button type="button" class="btn-reveal" id="btn-print">Печать / PDF</button>
+      </div>
+      <div class="print-wm">© @gamify_guru</div>
+      <div class="reflection">
+        <h3>A short reflection</h3>
+        <label for="refl-0" id="lbl-refl-0"></label>
+        <textarea id="refl-0" data-refl="0" rows="3"></textarea>
+        <label for="refl-1" id="lbl-refl-1"></label>
+        <textarea id="refl-1" data-refl="1" rows="3"></textarea>
+        <label for="refl-2" id="lbl-refl-2"></label>
+        <textarea id="refl-2" data-refl="2" rows="3"></textarea>
+      </div>
+    </section>
+  </div>
+
+  <script src="../_shared/watermark.js" data-mode="bar" data-position="bottom" defer></script>
+  <script src="data.js"></script>
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
