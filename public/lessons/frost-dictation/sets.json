@@ -232,5 +232,91 @@
         "🛍️"
       ]
     ]
+  },
+  "days": {
+    "title": "Days and the busy week",
+    "titleRu": "Дни недели и занятия",
+    "shuffle": true,
+    "n": 0,
+    "words": [
+      [
+        "Monday",
+        "The first day of the week. After the weekend.",
+        "понедельник",
+        "📅"
+      ],
+      [
+        "Tuesday",
+        "The day after Monday.",
+        "вторник",
+        "📅"
+      ],
+      [
+        "Wednesday",
+        "The long day in the middle of the week.",
+        "среда",
+        "📅"
+      ],
+      [
+        "Thursday",
+        "The day after Wednesday.",
+        "четверг",
+        "📅"
+      ],
+      [
+        "Friday",
+        "The last school day of the week.",
+        "пятница",
+        "📅"
+      ],
+      [
+        "Saturday",
+        "The first day of the weekend. No school.",
+        "суббота",
+        "🎈"
+      ],
+      [
+        "Sunday",
+        "The last day of the week. A day of rest.",
+        "воскресенье",
+        "😴"
+      ],
+      [
+        "go to school",
+        "You do this Monday to Friday in the morning.",
+        "ходить в школу",
+        "🏫"
+      ],
+      [
+        "do gymnastics",
+        "A sport with stretching and jumps. Tuesday and Thursday in the lesson.",
+        "делать гимнастику",
+        "🤸"
+      ],
+      [
+        "have a music lesson",
+        "You sing or play an instrument in class. Monday in the lesson.",
+        "урок музыки",
+        "🎵"
+      ],
+      [
+        "play basketball",
+        "A ball game with a hoop. Wednesday and Friday in the lesson.",
+        "играть в баскетбол",
+        "🏀"
+      ],
+      [
+        "visit my friends",
+        "You go to see your friends. Saturday in the lesson.",
+        "навещать друзей",
+        "👋"
+      ],
+      [
+        "have a rest",
+        "You relax and do not work. Sunday in the lesson.",
+        "отдыхать",
+        "☕"
+      ]
+    ]
   }
 }

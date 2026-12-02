@@ -74,5 +74,27 @@ FD.presets = [
       { word: "ran", hint: "The past of run. The children ___ in the park.", ru: "ran — прошедшее от run", pic: "🏃" },
       { word: "bought", hint: "The past of buy. He ___ a new bag.", ru: "bought — прошедшее от buy", pic: "🛍️" }
     ]
+  },
+  {
+    id: "days",
+    titleRu: "Дни недели и занятия",
+    title: "Days and the busy week",
+    shuffle: true,
+    n: 0,
+    words: [
+      { word: "Monday", hint: "The first day of the week. After the weekend.", ru: "понедельник", pic: "📅" },
+      { word: "Tuesday", hint: "The day after Monday.", ru: "вторник", pic: "📅" },
+      { word: "Wednesday", hint: "The long day in the middle of the week.", ru: "среда", pic: "📅" },
+      { word: "Thursday", hint: "The day after Wednesday.", ru: "четверг", pic: "📅" },
+      { word: "Friday", hint: "The last school day of the week.", ru: "пятница", pic: "📅" },
+      { word: "Saturday", hint: "The first day of the weekend. No school.", ru: "суббота", pic: "🎈" },
+      { word: "Sunday", hint: "The last day of the week. A day of rest.", ru: "воскресенье", pic: "😴" },
+      { word: "go to school", hint: "You do this Monday to Friday in the morning.", ru: "ходить в школу", pic: "🏫" },
+      { word: "do gymnastics", hint: "A sport with stretching and jumps. Tuesday and Thursday in the lesson.", ru: "делать гимнастику", pic: "🤸" },
+      { word: "have a music lesson", hint: "You sing or play an instrument in class. Monday in the lesson.", ru: "урок музыки", pic: "🎵" },
+      { word: "play basketball", hint: "A ball game with a hoop. Wednesday and Friday in the lesson.", ru: "играть в баскетбол", pic: "🏀" },
+      { word: "visit my friends", hint: "You go to see your friends. Saturday in the lesson.", ru: "навещать друзей", pic: "👋" },
+      { word: "have a rest", hint: "You relax and do not work. Sunday in the lesson.", ru: "отдыхать", pic: "☕" }
+    ]
   }
 ];
