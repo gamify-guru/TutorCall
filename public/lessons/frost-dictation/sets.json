@@ -1,0 +1,236 @@
+{
+  "rooms": {
+    "title": "Rooms and furniture",
+    "titleRu": "Комнаты и мебель",
+    "shuffle": true,
+    "n": 0,
+    "words": [
+      [
+        "bathroom",
+        "You wash here. There is a bath and a shower.",
+        "ванная",
+        "🛁"
+      ],
+      [
+        "dining room",
+        "The family eats dinner here at a big table.",
+        "столовая",
+        "🍽️"
+      ],
+      [
+        "hall",
+        "You walk in here. Coats hang on the hooks.",
+        "прихожая",
+        "🚪"
+      ],
+      [
+        "kitchen",
+        "Mum cooks here. There is a stove and a sink.",
+        "кухня",
+        "🍲"
+      ],
+      [
+        "living room",
+        "The family sits here. There is a sofa and a fire.",
+        "гостиная",
+        "🛋️"
+      ],
+      [
+        "bookcase",
+        "Books live here on many shelves.",
+        "книжный шкаф",
+        "📚"
+      ],
+      [
+        "shower",
+        "Water falls from above. You stand under it.",
+        "душ",
+        "🚿"
+      ],
+      [
+        "sofa",
+        "A soft seat with cushions for two or three.",
+        "диван",
+        "🛋️"
+      ],
+      [
+        "bedroom",
+        "You sleep here. There is a bed and a lamp.",
+        "спальня",
+        "🛏️"
+      ],
+      [
+        "table",
+        "It has four legs. You put a vase on it.",
+        "стол",
+        "🌿"
+      ],
+      [
+        "chair",
+        "One person sits on it. It has a back and four legs.",
+        "стул",
+        "🪑"
+      ]
+    ]
+  },
+  "christmas": {
+    "title": "Christmas words",
+    "titleRu": "Рождественские слова",
+    "shuffle": true,
+    "n": 0,
+    "words": [
+      [
+        "Christmas",
+        "The holiday on the 25th of December.",
+        "Рождество",
+        "🎄"
+      ],
+      [
+        "Santa",
+        "The kind man in a red coat who brings presents.",
+        "Санта",
+        "🎅"
+      ],
+      [
+        "reindeer",
+        "The animals that pull Santa’s sleigh.",
+        "северный олень",
+        "🦌"
+      ],
+      [
+        "sleigh",
+        "Santa’s flying vehicle in the sky.",
+        "сани",
+        "🛷"
+      ],
+      [
+        "present",
+        "A gift you give or get at Christmas.",
+        "подарок",
+        "🎁"
+      ],
+      [
+        "stocking",
+        "A long sock that Santa fills with small gifts.",
+        "носок для подарков",
+        "🧦"
+      ],
+      [
+        "snowman",
+        "A figure made of snow, with a carrot nose.",
+        "снеговик",
+        "⛄"
+      ],
+      [
+        "holly",
+        "A plant with sharp green leaves and red berries.",
+        "остролист",
+        "🌿"
+      ],
+      [
+        "elf",
+        "A little helper in Santa’s workshop.",
+        "эльф",
+        "🧝"
+      ],
+      [
+        "chimney",
+        "Santa comes down this on Christmas Eve.",
+        "дымоход",
+        "🏠"
+      ],
+      [
+        "ornament",
+        "A shiny decoration you hang on a Christmas tree.",
+        "ёлочная игрушка",
+        "🔮"
+      ],
+      [
+        "wreath",
+        "A circle of leaves or holly on the door.",
+        "венок",
+        "⭕"
+      ]
+    ]
+  },
+  "irregular": {
+    "title": "Past Simple irregular verbs",
+    "titleRu": "Past Simple: неправильные глаголы",
+    "shuffle": true,
+    "n": 0,
+    "words": [
+      [
+        "went",
+        "The past of go. Yesterday I ___ to school.",
+        "went — прошедшее от go",
+        "🚶"
+      ],
+      [
+        "saw",
+        "The past of see. We ___ a film last night.",
+        "saw — прошедшее от see",
+        "👀"
+      ],
+      [
+        "ate",
+        "The past of eat. She ___ an apple.",
+        "ate — прошедшее от eat",
+        "🍎"
+      ],
+      [
+        "came",
+        "The past of come. He ___ home late.",
+        "came — прошедшее от come",
+        "🚪"
+      ],
+      [
+        "wrote",
+        "The past of write. I ___ a letter.",
+        "wrote — прошедшее от write",
+        "✍️"
+      ],
+      [
+        "took",
+        "The past of take. They ___ the bus.",
+        "took — прошедшее от take",
+        "🚌"
+      ],
+      [
+        "gave",
+        "The past of give. Mum ___ me a book.",
+        "gave — прошедшее от give",
+        "🎁"
+      ],
+      [
+        "made",
+        "The past of make. We ___ a cake.",
+        "made — прошедшее от make",
+        "🍰"
+      ],
+      [
+        "did",
+        "The past of do. I ___ my homework.",
+        "did — прошедшее от do",
+        "✅"
+      ],
+      [
+        "had",
+        "The past of have. She ___ a little dog.",
+        "had — прошедшее от have",
+        "🐕"
+      ],
+      [
+        "ran",
+        "The past of run. The children ___ in the park.",
+        "ran — прошедшее от run",
+        "🏃"
+      ],
+      [
+        "bought",
+        "The past of buy. He ___ a new bag.",
+        "bought — прошедшее от buy",
+        "🛍️"
+      ]
+    ]
+  }
+}

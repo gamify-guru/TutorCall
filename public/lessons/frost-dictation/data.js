@@ -1,4 +1,4 @@
-/* Frost Dictation — presets and pack format. */
+/* Frost Dictation — fallback presets if sets.json cannot be loaded. Keep the three built-in sets in sync with sets.json. */
 window.FD = window.FD || {};
 FD.STORAGE = "tutorcall-frost-dictation-v1";
 FD.VERSION = 1;
