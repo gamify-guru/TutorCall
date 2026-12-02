@@ -48,6 +48,7 @@ Options:
   --words PATH     Word list (word ; hint ; ru ; pic)
   --no-shuffle     Do not shuffle
   --n N            Use only the first N words in a round (0 = all)
+  --sec N          Seconds to show the word (2-20, default 5)
   --replace        Overwrite an existing custom set with the same id
   --force          Allow replacing a built-in preset (rooms, christmas, irregular)
   --dry-run        Validate and print the URL, do not write sets.json
@@ -97,6 +98,7 @@ function parseArgs(argv) {
     words: null,
     shuffle: true,
     n: 0,
+    sec: 5,
     replace: false,
     force: false,
     dryRun: false,
@@ -118,6 +120,7 @@ function parseArgs(argv) {
     else if (a === "--words") args.words = next();
     else if (a === "--no-shuffle") args.shuffle = false;
     else if (a === "--n") args.n = parseInt(next(), 10) || 0;
+    else if (a === "--sec") args.sec = parseInt(next(), 10) || 5;
     else if (a === "--replace") args.replace = true;
     else if (a === "--force") args.force = true;
     else if (a === "--dry-run") args.dryRun = true;
@@ -178,10 +181,11 @@ function readSnippet(raw) {
   const titleRu = data.tr || data.titleRu || "";
   const shuffle = data.sh !== undefined ? !!data.sh : (data.shuffle === undefined ? true : !!data.shuffle);
   const n = data.n || 0;
+  const sec = data.sec || data.s || 5;
   const words = asRows(data.w || data.words);
   if (!words.length) die("snippet has no words");
   if (words.length > 60) die("more than 60 words");
-  return { id, title, titleRu, shuffle, n, words };
+  return { id, title, titleRu, shuffle, n, sec, words };
 }
 
 function looksLikeJson(text) {
@@ -212,6 +216,8 @@ function toRecord(entry) {
     words: entry.words
   };
   if (entry.titleRu) rec.titleRu = entry.titleRu;
+  const sec = Math.min(20, Math.max(2, parseInt(entry.sec, 10) || 5));
+  if (sec !== 5) rec.sec = sec;
   return rec;
 }
 
@@ -228,7 +234,7 @@ function main() {
   }
   if (args.words) wordText = fs.readFileSync(args.words, "utf8");
 
-  let entry = { id: args.id, title: args.title || "", titleRu: args.titleRu || "", shuffle: args.shuffle, n: args.n, words: null };
+  let entry = { id: args.id, title: args.title || "", titleRu: args.titleRu || "", shuffle: args.shuffle, n: args.n, sec: args.sec, words: null };
   if (snippet) {
     const parsed = readSnippet(snippet);
     entry = {
@@ -237,6 +243,7 @@ function main() {
       titleRu: args.titleRu || parsed.titleRu,
       shuffle: args.snippet ? parsed.shuffle : args.shuffle,
       n: args.n || parsed.n,
+      sec: args.sec !== 5 ? args.sec : (parsed.sec || 5),
       words: parsed.words
     };
   }

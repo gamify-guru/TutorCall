@@ -72,12 +72,20 @@
     return id;
   }
 
+  const DEFAULT_SEC = 5;
+  function parseSec(v) {
+    const n = parseInt(v, 10);
+    if (!Number.isFinite(n) || n <= 0) return DEFAULT_SEC;
+    return Math.min(20, Math.max(2, n));
+  }
   function packText(set) {
-    const head = ["F1", String(set.title || "").replace(/[\t\n\r]/g, " "), set.shuffle ? "1" : "0", String(set.n || 0)].join("\t");
+    const head = ["F1", String(set.title || "").replace(/[\t\n\r]/g, " "), set.shuffle ? "1" : "0", String(set.n || 0)];
+    const sec = parseSec(set.sec);
+    if (sec !== DEFAULT_SEC) head.push(String(sec));
     const rows = (set.words || []).map((w) =>
       [w.word, w.hint || "", w.ru || "", w.pic || ""].map((x) => String(x).replace(/[\t\n\r]/g, " ")).join("\t")
     );
-    return [head].concat(rows).join("\n");
+    return [head.join("\t")].concat(rows).join("\n");
   }
   function unpackText(text) {
     const lines = String(text).split(/\n/);
@@ -90,6 +98,7 @@
       title: head[1] || "Frost Dictation",
       shuffle: head[2] === "1",
       n: parseInt(head[3], 10) || 0,
+      sec: parseSec(head[4]),
       words
     };
   }
@@ -143,6 +152,7 @@
       title: p.t || p.title || "Frost Dictation",
       shuffle: p.sh !== undefined ? !!p.sh : !!p.shuffle,
       n: p.n || 0,
+      sec: parseSec(p.sec !== undefined ? p.sec : p.s),
       words: (p.w || p.words || []).map((row) => {
         if (typeof row === "string") return { word: row, hint: "", ru: "", pic: "" };
         if (Array.isArray(row)) return { word: row[0] || "", hint: row[1] || "", ru: row[2] || "", pic: row[3] || "" };
@@ -173,6 +183,7 @@
     set.id = entry.id || fallbackId || "";
     set.titleRu = entry.titleRu || entry.tr || "";
     if (entry.shuffle !== undefined) set.shuffle = !!entry.shuffle;
+    if (entry.sec !== undefined || entry.s !== undefined) set.sec = parseSec(entry.sec !== undefined ? entry.sec : entry.s);
     return set;
   }
   function parseRegistry(data) {
@@ -308,6 +319,9 @@
   FD.proposeId = proposeId;
   FD.isReservedId = isReservedId;
   FD.RESERVED = RESERVED_IDS;
+  FD.DEFAULT_SEC = DEFAULT_SEC;
+  FD.parseSec = parseSec;
+  FD.getPhase = () => phase;
 
 
   /* ---------- state / storage ---------- */
@@ -326,6 +340,11 @@
   };
   let lastSpoken = { text: "", rate: 0.9 };
   let pollTimer = null;
+  let phase = "idle";
+  let memTimer = null;
+  let memTick = null;
+  let memStartedAt = 0;
+  let peekedThis = false;
 
   function loadStore() {
     try { return JSON.parse(localStorage.getItem(FD.STORAGE) || "{}") || {}; }
@@ -372,6 +391,7 @@
     state.won = false;
     state.reflection = ["", "", ""];
     state.results = [];
+    peekedThis = false;
   }
 
   /* ---------- TTS ---------- */
@@ -379,6 +399,7 @@
     try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
   }
   function speak(text, rate) {
+    if (phase !== "type") return;
     if (!text || !window.speechSynthesis) return;
     stopAudio();
     const u = new SpeechSynthesisUtterance(text);
@@ -430,42 +451,46 @@
     return !/^[a-z0-9][a-z0-9 .,'-]*$/i.test(t);
   }
 
-  function renderHint(item) {
+  function renderScene(item, mode) {
     const slot = $("#itemSlot");
-    const word = primary(item.word);
-    const key = word.toLowerCase();
-    if (window.SWWArt && SWWArt.ART && SWWArt.ART[key]) {
-      slot.innerHTML = SWWArt.itemSVG(key);
+    if (!item || mode === "hidden") {
+      slot.innerHTML = "";
       return;
     }
+    const word = primary(item.word);
+    const alts = altsOf(item.word).slice(1);
     const pic = (item.pic || "").trim();
     const parts = [];
-    if (isPicUrl(pic)) {
+    const key = word.toLowerCase();
+    if (window.SWWArt && SWWArt.ART && SWWArt.ART[key]) {
+      parts.push('<div class="item-inner shown">' + SWWArt.itemSVG(key) + "</div>");
+    } else if (isPicUrl(pic)) {
       parts.push('<img class="hint-pic" alt="" src="' + pic.replace(/"/g, "") + '">');
     } else if (pic) {
       parts.push('<div class="hint-emoji">' + escapeHtml(pic) + "</div>");
-    } else if (item.ru || item.hint) {
-      parts.push('<div class="hint-emoji" aria-hidden="true">❄️</div>');
     } else {
-      parts.push('<div class="hint-emoji" aria-hidden="true">🎁</div>');
+      parts.push('<div class="hint-emoji" aria-hidden="true">' + (mode === "memorize" ? "✨" : "❄️") + "</div>");
     }
-    if (item.hint) parts.push('<p class="hint-en">' + escapeHtml(item.hint) + "</p>");
-    if (item.ru) parts.push('<p class="hint-ru">' + escapeHtml(item.ru) + "</p>");
-    if (!item.hint && !item.ru && !pic) {
-      parts.push('<p class="hint-en">Listen and type the word.</p>');
+    if (mode === "memorize") {
+      const mem = [];
+      mem.push('<p class="mem-word">' + escapeHtml(word) + "</p>");
+      if (alts.length) mem.push('<p class="mem-alt">or ' + alts.map(escapeHtml).join(" / ") + "</p>");
+      if (item.ru) mem.push('<p class="hint-ru">' + escapeHtml(item.ru) + "</p>");
+      parts.unshift.apply(parts, mem);
     }
-    slot.innerHTML = '<div class="hint-reveal">' + parts.join("") + "</div>";
+    slot.innerHTML = '<div class="hint-reveal' + (mode === "memorize" ? " is-memorize" : "") + '">' + parts.join("") + "</div>";
     const img = slot.querySelector("img.hint-pic");
     if (img) {
       img.addEventListener("error", () => {
-        const fallback = looksLikeEmoji(pic) ? "" : (item.hint || item.ru ? "❄️" : "🎁");
         img.replaceWith(Object.assign(document.createElement("div"), {
           className: "hint-emoji",
-          textContent: fallback || "🎁"
+          textContent: "❄️"
         }));
       });
     }
   }
+  function renderHint(item) { renderScene(item, "wipe"); }
+
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
@@ -518,7 +543,7 @@
   function typeKey(k) {
     if ($("#keyboard").classList.contains("locked")) return;
     const input = $("#answer");
-    if (k === "Hint") { hintLadder(); return; }
+    if (k === "Hint") { if (phase !== "type") return; hintLadder(); return; }
     if (k === "Backspace") input.value = input.value.slice(0, -1);
     else if (k === " " || /^[a-zA-Z]$/.test(k)) {
       if (input.value.length < 48) input.value += k === " " ? " " : k.toLowerCase();
@@ -647,6 +672,18 @@
         this.canvas.style.opacity = "1";
         this.canvas.style.pointerEvents = "";
       }
+    },
+    closeBack() {
+      this.drawing = false;
+      this.last = null;
+      this.show();
+      if (!this.canvas) return;
+      const r = this.canvas.getBoundingClientRect();
+      if (r.width) {
+        if (!this.ctx) this.resize();
+        else this.fill(r.width, r.height);
+      }
+      this.canvas.style.pointerEvents = "none";
     }
   };
 
@@ -656,7 +693,7 @@
   function startWipeWatch() {
     clearPoll();
     pollTimer = setInterval(() => {
-      if (Frost.cleared() > 0.42) { clearPoll(); revealHint(false); }
+      if (phase === "wipe" && Frost.cleared() > 0.42) { clearPoll(); revealHint(false); }
     }, 140);
   }
   function bindFrost() {
@@ -707,41 +744,156 @@
     const n = currentSet.n && currentSet.n > 0 ? Math.min(currentSet.n, list.length) : list.length;
     return list.slice(0, n);
   }
+  function showSeconds() {
+    return parseSec(currentSet && currentSet.sec);
+  }
+  function setPhase(next, hint) {
+    phase = next;
+    document.body.dataset.phase = next;
+    const lock = $("#lockHint");
+    const memorize = $("#memorizeBar");
+    const peek = $("#peekBtn");
+    if (next === "wipe") {
+      setTypingEnabled(false);
+      if (lock) { lock.hidden = false; lock.textContent = hint || "Сначала протри иней варежкой и запомни слово."; }
+      if (memorize) memorize.hidden = true;
+      if (peek) peek.hidden = true;
+      if ($("#revealBtn")) $("#revealBtn").hidden = false;
+    } else if (next === "memorize") {
+      setTypingEnabled(false);
+      if (lock) { lock.hidden = false; lock.textContent = hint || "Сейчас запомни слово. Печать откроется, когда время выйдет."; }
+      if (memorize) memorize.hidden = false;
+      if (peek) peek.hidden = true;
+      if ($("#revealBtn")) $("#revealBtn").hidden = true;
+    } else if (next === "type") {
+      setTypingEnabled(true);
+      if (lock) lock.hidden = true;
+      if (memorize) memorize.hidden = true;
+      if (peek) peek.hidden = false;
+      if ($("#revealBtn")) $("#revealBtn").hidden = true;
+    } else {
+      setTypingEnabled(false);
+      if (lock) lock.hidden = true;
+      if (memorize) memorize.hidden = true;
+      if (peek) peek.hidden = true;
+    }
+  }
+  function setTypingEnabled(on) {
+    ["listenBtn", "slowBtn", "repeatBtn", "btn-submit-word"].forEach((id) => {
+      const el = $("#" + id);
+      if (el) el.disabled = !on;
+    });
+    const ans = $("#answer");
+    if (ans) ans.disabled = !on;
+    const form = $("#answerForm");
+    if (form) form.hidden = false;
+    const kb = $("#keyboard");
+    if (kb) kb.classList.toggle("locked", !on);
+  }
+  function clearMemorize() {
+    if (memTimer) { clearTimeout(memTimer); memTimer = null; }
+    if (memTick) { clearInterval(memTick); memTick = null; }
+    memStartedAt = 0;
+    const bar = $("#memorizeBar");
+    if (bar) bar.hidden = true;
+  }
+  function updateCountdown(left, total) {
+    const sec = Math.max(0, Math.ceil(left));
+    const num = $("#memSec");
+    const text = $("#memorizeText");
+    const ring = $("#memRing");
+    const bar = $("#memBar");
+    if (num) num.textContent = String(sec);
+    if (text) text.textContent = "Запомни слово! " + sec;
+    const frac = total > 0 ? Math.max(0, Math.min(1, left / total)) : 0;
+    if (ring) ring.style.strokeDashoffset = String((1 - frac) * 97.4);
+    if (bar) bar.style.transform = "scaleX(" + frac + ")";
+  }
+  function startMemorize(item, isPeek) {
+    clearPoll();
+    clearMemorize();
+    renderScene(item, "memorize");
+    const total = showSeconds();
+    setPhase("memorize");
+    say(isPeek ? "Запомни слово ещё раз." : "Запомни слово!");
+    memStartedAt = Date.now();
+    updateCountdown(total, total);
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const bar = $("#memBar");
+    if (bar) {
+      bar.style.transition = "none";
+      bar.style.transform = "scaleX(1)";
+      if (!reduce) {
+        requestAnimationFrame(() => {
+          bar.style.transition = "transform " + total + "s linear";
+          requestAnimationFrame(() => { bar.style.transform = "scaleX(0)"; });
+        });
+      }
+    }
+    memTick = setInterval(() => {
+      const left = total - (Date.now() - memStartedAt) / 1000;
+      updateCountdown(left, total);
+      if (left <= 0) { clearInterval(memTick); memTick = null; }
+    }, 200);
+    memTimer = setTimeout(() => hideMemorize(item), total * 1000);
+  }
+  function hideMemorize(item) {
+    clearMemorize();
+    renderScene(item, "hidden");
+    Frost.closeBack();
+    setPhase("type");
+    say("Послушай слово и напиши его по памяти.");
+  }
+  function peekAgain() {
+    if (phase !== "type") return;
+    const item = currentItem();
+    if (!item) return;
+    peekedThis = true;
+    state.wrongTotal += 1;
+    saveState();
+    startMemorize(item, true);
+  }
+
   function beginRound() {
     clearPoll();
+    clearMemorize();
     feedback("", "");
+    peekedThis = false;
     const item = currentItem();
     if (!item) { finishIfDone(); return; }
-    renderHint(item);
+    renderScene(item, "wipe");
     $("#answer").value = "";
     $("#answer").placeholder = "Type the word…";
     $("#answerForm").hidden = false;
     $("#listenBtn").hidden = false;
     $("#slowBtn").hidden = false;
     $("#repeatBtn").hidden = false;
-    $("#revealBtn").hidden = false;
-    $("#keyboard").classList.remove("locked");
     $("#window").classList.add("wiping");
     $("#wipePrompt").classList.remove("hide");
+    $("#wipePrompt").textContent = "Wipe the frost to see the word!";
     Frost.show();
-    state.wrongThis = 0;
-    say("Listen, then type the word. Wipe the frost if you need a hint.");
     requestAnimationFrame(() => {
       Frost.resize();
       startWipeWatch();
     });
+    state.wrongThis = 0;
+    setPhase("wipe");
+    say("Протри иней варежкой и запомни слово.");
     const coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
     $("#answer").setAttribute("inputmode", coarse ? "none" : "text");
   }
   function revealHint(fromButton) {
+    if (phase !== "wipe") return;
     clearPoll();
     $("#window").classList.remove("wiping");
     $("#wipePrompt").classList.add("hide");
-    $("#revealBtn").hidden = true;
-    const after = () => { say("Look at the hint and type the word."); };
+    if ($("#revealBtn")) $("#revealBtn").hidden = true;
+    const item = currentItem();
+    const after = () => { startMemorize(item, false); };
     if (fromButton || Frost.cleared() < 0.85) Frost.autoWipe(after);
     else { Frost.hide(); after(); }
   }
+
   function letterWhy(got, need, ru) {
     const g = norm(got), n = norm(need);
     let msg = "";
@@ -759,6 +911,7 @@
     return msg;
   }
   function hintLadder() {
+    if (phase !== "type") return;
     const item = currentItem();
     if (!item) return;
     const need = primary(item.word);
@@ -788,6 +941,7 @@
     if (ok) rec.correct = true;
   }
   function checkAnswer() {
+    if (phase !== "type") return;
     const item = currentItem();
     if (!item) return;
     const val = $("#answer").value;
@@ -831,6 +985,7 @@
     }
   }
   function startGame(forceNew) {
+    clearMemorize();
     if (!currentSet || !currentSet.words.length) {
       say("Сначала выбери набор или создай свой список.");
       return;
@@ -876,7 +1031,7 @@
       if (actions) actions.hidden = true;
     } else {
       box.innerHTML = h +
-        '<p class="ending-locked">Напиши все слова диктанта, чтобы открыть код мастерской. Подсказку за инеем можно открыть варежкой.</p>' +
+        '<p class="ending-locked">Напиши все слова диктанта, чтобы открыть код мастерской. Сначала протри иней и запомни слово, потом послушай и напиши его по памяти.</p>' +
         (state.results.length ? resultsTableHtml() : "");
       actions.hidden = !state.results.length;
     }
@@ -912,6 +1067,7 @@
       title: set.title || "Frost Dictation",
       shuffle: !!set.shuffle,
       n: set.n || 0,
+      sec: parseSec(set.sec),
       words: (set.words || []).slice()
     };
     setId = setIdOf(currentSet);
@@ -919,10 +1075,11 @@
     loadState();
     $("#bannerTitle").textContent = currentSet.title;
     const n = (currentSet.n && currentSet.n > 0) ? Math.min(currentSet.n, currentSet.words.length) : currentSet.words.length;
-    $("#intro-text").textContent = "Послушай английское слово из набора «" + currentSet.title + "» (" + n +
-      " слов) и напиши его. Если нужна подсказка — протри иней варежкой на окне.";
-    $("#goal-text").textContent = "Цель: правильно написать слова диктанта и получить код " + endingCode(n) +
-      ". Озвучка включается только по кнопке. На телефоне иней стирается пальцем.";
+    const sec = showSeconds();
+    $("#intro-text").textContent = "Протри иней варежкой — из набора «" + currentSet.title + "» (" + n +
+      " слов) слово появится на " + sec + " сек. Запомни его, а когда спрячется — послушай и напиши по памяти.";
+    $("#goal-text").textContent = "Цель: запомнить слово с окна, правильно написать его и получить код " + endingCode(n) +
+      ". Озвучка включается только по кнопке и только после того, как слово спрячется. На телефоне иней стирается пальцем.";
     setProgress();
     renderEnding();
     if (opts && opts.student) enterStudent();
@@ -937,7 +1094,7 @@
       $("#repeatBtn").hidden = true;
       $("#answerForm").hidden = true;
       $("#keyboard").classList.add("locked");
-      say("Press Start, then Listen.");
+      say("Press Start, then wipe the frost.");
     }
   }
 
@@ -955,6 +1112,8 @@
     if (!confirm("Начать диктант заново? Прогресс, порядок слов и результаты этого набора сбросятся.")) return;
     stopAudio();
     clearPoll();
+    clearMemorize();
+    setPhase("idle");
     if (setId) {
       const store = loadStore();
       delete store[setId];
@@ -975,7 +1134,7 @@
     $("#answer").value = "";
     $("#answer").placeholder = "Type the word…";
     feedback("", "");
-    say("Press Start, then Listen.");
+    say("Press Start, then wipe the frost.");
     setProgress();
     renderEnding();
     if (Frost.ctx && Frost.canvas) {
@@ -994,6 +1153,7 @@
       title: title,
       shuffle: $("#setShuffle").checked,
       n: n,
+      sec: parseSec($("#setSec") && $("#setSec").value),
       words: parsed.words,
       warnings: parsed.warnings
     };
@@ -1002,6 +1162,7 @@
     $("#setTitle").value = set.title || "";
     $("#setShuffle").checked = set.shuffle !== false;
     $("#setCount").value = set.n ? String(set.n) : "";
+    if ($("#setSec")) $("#setSec").value = String(parseSec(set.sec));
     $("#setText").value = (set.words || []).map((w) => {
       const cols = [w.word, w.hint, w.ru, w.pic];
       while (cols.length && !cols[cols.length - 1]) cols.pop();
@@ -1045,7 +1206,7 @@
       $("#shareBox").hidden = true;
       return null;
     }
-    const set = { title: built.title, shuffle: built.shuffle, n: built.n, words: built.words };
+    const set = { title: built.title, shuffle: built.shuffle, n: built.n, sec: built.sec, words: built.words };
     const oldToken = encodeSet(set);
     const token = await encodeSetFd2(set);
     applySet(set, { student: false });
@@ -1071,6 +1232,8 @@
         return row;
       })
     };
+    const sec = parseSec(set.sec);
+    if (sec !== DEFAULT_SEC) rec.sec = sec;
     return JSON.stringify(rec);
   }
   function takenFromRegistry(map) {
@@ -1080,7 +1243,7 @@
   }
   function currentBuiltSet() {
     const built = setFromForm();
-    return { title: built.title, shuffle: built.shuffle, n: built.n, words: built.words, warnings: built.warnings };
+    return { title: built.title, shuffle: built.shuffle, n: built.n, sec: built.sec, words: built.words, warnings: built.warnings };
   }
   function updateShortPreview(id, set, catalogOk, taken) {
     const note = $("#shortStatus");
@@ -1184,7 +1347,7 @@
     try { await loadRegistry(); } catch (e) { /* use fallback presets */ }
     const p = (FD.presets || []).find((x) => x.id === id);
     if (!p) return;
-    const set = { title: p.title, shuffle: p.shuffle, n: p.n, words: p.words, id: p.id };
+    const set = { title: p.title, shuffle: p.shuffle, n: p.n, sec: p.sec, words: p.words, id: p.id };
     fillForm(set);
     applySet(set, { student: !!asStudent });
     showShare(id, [], { kind: "named" });

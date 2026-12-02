@@ -32,8 +32,8 @@
       <img class="hero" src="images/hero.webp" alt="A red knitted mitten wipes frost from Santa’s workshop window." width="1152" height="864">
       <div class="start-ru">
         <h2 id="start-title">Диктант «Изображение за инеем»</h2>
-        <p id="intro-text">Послушай английское слово и напиши его. Если нужна подсказка — протри иней варежкой на окне: за ним картинка, эмодзи или перевод. Слово можно набрать на деревянной клавиатуре с буквами или на своей.</p>
-        <p class="goal" id="goal-text">Цель: правильно написать слова диктанта и получить код мастерской. Озвучка включается только по кнопке. На телефоне иней стирается пальцем.</p>
+        <p id="intro-text">Протри иней варежкой на окне — за ним на несколько секунд появится английское слово. Запомни его. Когда слово спрячется, послушай его по кнопке и напиши по памяти на деревянной клавиатуре или на своей.</p>
+        <p class="goal" id="goal-text">Цель: запомнить слово с окна, потом правильно написать его и получить код мастерской. Озвучка включается только по кнопке и только после того, как слово спрячется. На телефоне иней стирается пальцем.</p>
         <a class="btn-next" href="#howto">Дальше</a>
         <p><a class="teacher-link" href="#builder" id="teacher-open">Я учитель</a></p>
       </div>
@@ -42,11 +42,11 @@
     <section id="howto" class="paper-section" aria-labelledby="howto-title">
       <h2 id="howto-title">How to play</h2>
       <div class="how">
-        <article class="card"><div class="num">1</div><h3>Listen</h3><p>Press <strong>Listen</strong> to hear the word in British English. Use <strong>Slow</strong> or <strong>Repeat</strong> if you need it again. The sound never starts by itself.</p></article>
-        <article class="card"><div class="num">2</div><h3>Wipe the frost</h3><p>If you need a hint, move your mitten (mouse or finger) across the icy window. You can also press <strong>Reveal the hint</strong> or Space / Enter.</p></article>
-        <article class="card"><div class="num">3</div><h3>Type the word</h3><p>Type what you heard on the wooden letter keys or your own keyboard. Then press Check. The presents fill the sack.</p></article>
+        <article class="card"><div class="num">1</div><h3>Wipe the frost</h3><p>Move your mitten (mouse or finger) across the icy window until the word appears. You can also press <strong>Reveal the word</strong> or Space / Enter. The sound never starts by itself.</p></article>
+        <article class="card"><div class="num">2</div><h3>Remember it</h3><p>The English word stays on the window for a few seconds. Watch the countdown: <strong>Запомни слово!</strong> Then the frost closes and the word hides.</p></article>
+        <article class="card"><div class="num">3</div><h3>Listen and type</h3><p>Only after the word hides can you press <strong>Listen</strong>, <strong>Slow</strong> or <strong>Repeat</strong>, then type it from memory on the wooden keys or your own keyboard.</p></article>
       </div>
-      <p class="how-ru" style="background:transparent;padding:8px 0 0">Сначала послушай и напиши слово сам. Если трудно — протри иней и посмотри подсказку. Все разделы открыты сразу.</p>
+      <p class="how-ru" style="background:transparent;padding:8px 0 0">Сначала протри иней и запомни слово, пока идёт отсчёт. Когда оно спрячется, послушай его и напиши по памяти. Все разделы открыты сразу.</p>
       <a class="btn-next" href="#play">Дальше</a>
     </section>
 
@@ -59,6 +59,7 @@
         <pre>kitchen ; Mum cooks here. ; кухня ; 🍲
 colour|color ; A shade, like red or blue. ; цвет ; 🎨
 apple ; A red or green fruit. ; яблоко ; https://example.com/apple.png</pre>
+        <p>После того как ученик протрёт иней, слово видно несколько секунд — по умолчанию 5. Это можно изменить в поле «Сколько секунд показывать слово». Потом слово прячется, и только тогда открываются озвучка и клавиатура.</p>
         <p>До 60 слов. Сжатая ссылка обычно умещается в сообщение. Если она всё же длиннее 6000 знаков, страница предупредит.</p>
       </div>
       <p class="preset-heading">Готовые наборы — короткие ссылки #rooms, #christmas, #irregular</p>
@@ -74,6 +75,9 @@ apple ; A red or green fruit. ; яблоко ; https://example.com/apple.png</pr
           <label><input type="checkbox" id="setShuffle" checked> Перемешивать слова</label>
           <label>Слов в раунде
             <input type="number" id="setCount" min="1" max="60" placeholder="все" style="width:5em">
+          </label>
+          <label>Сколько секунд показывать слово
+            <input type="number" id="setSec" min="2" max="20" value="5" style="width:5em">
           </label>
         </div>
         <div class="builder-actions">
@@ -130,7 +134,18 @@ apple ; A red or green fruit. ; яблоко ; https://example.com/apple.png</pr
               <div class="item" id="itemSlot"></div>
             </div>
             <canvas class="frost" id="frost" aria-hidden="true"></canvas>
-            <div class="wipe-prompt hide" id="wipePrompt">Wipe the frost for a hint!</div>
+            <div class="wipe-prompt hide" id="wipePrompt">Wipe the frost to see the word!</div>
+            <div class="memorize" id="memorizeBar" hidden>
+              <div class="mem-ring-wrap">
+                <svg class="mem-ring" viewBox="0 0 36 36" aria-hidden="true">
+                  <circle class="mem-track" cx="18" cy="18" r="15.5" fill="none"></circle>
+                  <circle class="mem-val" id="memRing" cx="18" cy="18" r="15.5" fill="none"></circle>
+                </svg>
+                <span class="mem-num" id="memSec">5</span>
+              </div>
+              <p id="memorizeText">Запомни слово! 5</p>
+              <div class="mem-bar" aria-hidden="true"><span id="memBar"></span></div>
+            </div>
             <div class="glass"></div>
           </div>
         </section>
@@ -139,13 +154,15 @@ apple ; A red or green fruit. ; яблоко ; https://example.com/apple.png</pr
           <div class="panel-top">
             <div class="progress"><span>Presents:</span> <strong id="progressText">0/0</strong><span class="pbar" id="pbar"></span></div>
           </div>
-          <div class="elf-say" id="elfSay" aria-live="polite"><span id="sayText">Press Start, then Listen.</span></div>
+          <div class="elf-say" id="elfSay" aria-live="polite"><span id="sayText">Press Start, then wipe the frost.</span></div>
+          <p class="lock-hint" id="lockHint" hidden>Сначала протри иней варежкой и запомни слово.</p>
           <div class="wipe-tools tts-row">
             <button type="button" class="btn-primary" id="startBtn">Start</button>
             <button type="button" class="btn-tts" id="listenBtn" hidden>Listen (en-GB)</button>
             <button type="button" class="btn-slow" id="slowBtn" hidden>Slow</button>
             <button type="button" class="btn-repeat" id="repeatBtn" hidden>Repeat</button>
-            <button type="button" class="btn-reveal" id="revealBtn" hidden>Reveal the hint</button>
+            <button type="button" class="btn-reveal" id="revealBtn" hidden>Reveal the word</button>
+            <button type="button" class="btn-reveal" id="peekBtn" hidden>Подсмотреть ещё раз</button>
           </div>
           <form class="answer" id="answerForm" hidden autocomplete="off">
             <label class="sr-only" for="answer">Type the English word you heard</label>
