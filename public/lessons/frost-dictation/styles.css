@@ -210,13 +210,6 @@ kbd{padding:1px 6px;border-radius:5px;border:1px solid rgba(255,215,102,.4);back
 .card p{margin:0;line-height:1.5;font-size:.98rem;opacity:.92}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
-.wordbank{margin-top:20px;padding:14px 18px;border-radius:14px;background:rgba(255,243,214,.07);border:1px solid rgba(255,215,102,.25);color:#fff3d6}
-.wordbank summary{cursor:pointer;font-weight:700;color:#ffd45c;list-style:none}
-.wordbank summary::-webkit-details-marker{display:none}
-.wordbank summary::before{content:"▸ "}
-.wordbank[open] summary::before{content:"▾ "}
-.wordbank ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:12px 0 0}
-.wordbank li{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,215,102,.25);font-weight:700}
 footer{text-align:center;margin-top:28px;font-size:.85rem;opacity:.7;line-height:1.6}
 
 /* ---------- Responsive ---------- */
@@ -246,7 +239,7 @@ footer{text-align:center;margin-top:28px;font-size:.85rem;opacity:.7;line-height
 html, body, .stage, .cabinet, .sky, .info {
   cursor: url("images/mitten-cursor.png") 20 2, auto;
 }
-a, button, .key, .chip, .tile, summary, [role="button"],
+a, button, .key, summary, [role="button"],
 .wipe-hit, .icon-btn, .btn-primary, .btn-check, .btn-next, .btn-reset,
 .btn-reveal, .word-card, .gallery-card, .banner, .krow .key {
   cursor: url("images/mitten-pointer.png") 13 2, pointer;
@@ -371,20 +364,6 @@ body{padding-bottom:80px}
   background:#fff3d6;background-color:#fff3d6;color:#2a1608;font-weight:800;font-size:12px;
 }
 
-/* Banks */
-.bank-label{display:block;margin:8px 0 4px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4a2c15}
-.bank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
-.chip, .tile{
-  font-family:var(--font-keys);
-  border:2px solid #6a4222;border-radius:8px;
-  background:linear-gradient(#f0c98a,#c98a48);
-  background-color:#d6a86a;
-  color:#2a1608;
-  padding:7px 11px;font-size:16px;font-weight:700;
-  box-shadow:0 2px 0 #5a3a1e, inset 0 1px 0 #ffe9a8;
-}
-.chip:hover,.tile:hover{filter:brightness(1.06)}
-.chip.is-wrong{background:#f3c2c2;background-color:#f3c2c2;border-color:#8f1414}
 
 .feedback{margin:10px 0 0;padding:10px 12px;border-left:4px solid #e0a21c;background:#fff8e6;background-color:#fff8e6;color:#2a1608;font-size:15px;line-height:1.5}
 .feedback.is-ok{border-left-color:#2e9e4f;background:#e8f6eb;background-color:#e8f6eb}
@@ -465,8 +444,6 @@ form.answer,
   align-items:stretch;
   gap:10px;
 }
-.answer .bank-label,
-.answer .bank{flex:1 1 100%}
 .answer input#answer,
 .answer input{
   flex:1;
@@ -526,10 +503,6 @@ form.answer,
 .hero-card img.hero {
   max-height: 400px;
   object-position: center 20%;
-}
-.panel .bank-label,
-.bank-label {
-  color: #ffe9a8;
 }
 .key[data-k="Hint"],
 .key.hint {
@@ -715,4 +688,9 @@ body.is-student.show-teacher .teacher-only{display:block}
 .keyboard .key.hint, .keyboard .key[data-k="Hint"]{
   background-color:#ffe08a;
   color:#1a0c04 !important;
+}
+
+.preset-heading{
+  display:block;margin:8px 0 4px;font-size:12px;font-weight:800;
+  letter-spacing:.06em;text-transform:uppercase;color:#8f1414;
 }

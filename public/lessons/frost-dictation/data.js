@@ -7,16 +7,10 @@ FD.MAX_LINK = 6000;
 
 FD.reflection = [
   "Какое слово запомнить было труднее всего? Почему?",
-  "Что помогло больше: озвучка, подсказка за инеем или банк слов?",
+  "Что помогло больше: озвучка, подсказка за инеем или деревянная клавиатура?",
   "Какое слово ты теперь напишешь без ошибки?"
 ];
 
-/* Auto-distractors used when a set is too small or to fill 2 trap tiles. */
-FD.genericFakes = [
-  "house", "garden", "window", "school", "friend", "apple", "water", "night",
-  "morning", "family", "colour", "color", "favourite", "favorite", "grey", "gray",
-  "because", "beautiful", "together", "through", "thought", "caught", "bought"
-];
 
 FD.presets = [
   {
