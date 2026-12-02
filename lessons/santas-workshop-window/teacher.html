@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teacher · Santa’s Workshop Window</title>
+  <link rel="stylesheet" href="fonts.css">
+  <style>
+    :root{--paper:#fff8e6;--ink:#2a1608;--red:#8f1414;--gold:#c9a14a;--line:#e0a21c;--display:"Lilita One",Georgia,serif;--ui:"Nunito",Verdana,sans-serif}
+    body{margin:0;background:#0b1a33;color:var(--ink);font-family:var(--ui);padding:24px 16px 80px}
+    main{max-width:820px;margin:0 auto;background:var(--paper);background-color:#fff8e6;border:4px solid #6a4222;padding:28px 32px 40px;border-radius:16px;box-shadow:0 18px 45px #0008}
+    h1,h2,h3{font-family:var(--display);color:var(--red)}
+    h1{font-size:clamp(28px,6vw,44px);margin:8px 0 12px;font-weight:400}
+    h2{border-top:1px solid var(--line);padding-top:18px;margin-top:28px}
+    code, .code{font-family:ui-monospace,monospace}
+    .code{display:inline-block;background:#7a1212;background-color:#7a1212;color:#ffd45c;padding:8px 14px;letter-spacing:.08em;font-family:var(--display);font-size:1.3rem;border-radius:8px}
+    .note{background:#fff3d6;background-color:#fff3d6;border:1px solid var(--line);padding:12px 14px;margin:16px 0}
+    ol,ul{padding-left:22px}
+    li{margin:8px 0}
+    .kicker{letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--red);font-size:11px}
+    a{color:var(--red)}
+  </style>
+</head>
+<body>
+<main>
+  <p class="kicker">Teacher page · не связана со страницей ученика</p>
+  <h1>Santa’s Workshop Window</h1>
+  <p>Рождественская игра на слова комнат и мебели (Academy Stars 2, Unit 9 Lesson 1, A1). Ученик протирает иней на окне и печатает слово. Ключи сверены с <code>data.js</code>.</p>
+  <p>Код в конце: <span class="code">SWW-TEN-PRESENTS</span></p>
+  <div class="note">
+    <p><strong>Для учителя.</strong> Все разделы открыты сразу. Код появляется только когда собраны все 10 подарков. Домашки в оригинале не было — я её не добавляла. Озвучка en-GB только по кнопке. Курсор на компьютере — красная вязаная варежка; на телефоне ученик водит пальцем по окну. Если протирать неудобно, есть кнопка <em>Reveal the picture</em> и клавиши Space / Enter.</p>
+    <p>В каждой партии 10 слов: все 9 основных и <strong>одно случайное</strong> из двух бонусных (<em>table</em> или <em>chair</em>). Пробелы и регистр при проверке не важны: <em>diningroom</em> = <em>dining room</em>.</p>
+    <p>Звёзды на финале: 3, если ошибок не больше 2; 2, если не больше 6; иначе 1. На код это не влияет.</p>
+  </div>
+
+  <h2>9 основных слов</h2>
+  <ol>
+    <li><strong>bathroom</strong> — You wash here. There is a bath and a shower.</li>
+    <li><strong>dining room</strong> — The family eats dinner here at a big table.</li>
+    <li><strong>hall</strong> — You walk in here. Coats hang on the hooks.</li>
+    <li><strong>kitchen</strong> — Mum cooks here. There is a stove and a sink.</li>
+    <li><strong>living room</strong> — The family sits here. There is a sofa and a fire.</li>
+    <li><strong>bookcase</strong> — Books live here on many shelves.</li>
+    <li><strong>shower</strong> — Water falls from above. You stand under it.</li>
+    <li><strong>sofa</strong> — A soft seat with cushions for two or three.</li>
+    <li><strong>bedroom</strong> — You sleep here. There is a bed and a lamp.</li>
+  </ol>
+
+  <h2>Два бонусных (в игру попадает только одно)</h2>
+  <ol>
+    <li><strong>table</strong> — It has four legs. You put a vase on it.</li>
+    <li><strong>chair</strong> — One person sits on it. It has a back and four legs.</li>
+  </ol>
+
+  <h2>Ловушки в банке слов</h2>
+  <p>Они никогда не бывают правильным ответом: bath, dinner room, hallway, cooker, sitting room, bookshelf, couch, bed, desk, stool, garden, garage. Правильный вариант в этом раунде тоже лежит в банке, плюс три других слова из урока.</p>
+
+  <h2>Лесенка подсказок после ошибки</h2>
+  <ol>
+    <li>Первая буква слова и короткое объяснение по-русски.</li>
+    <li>Маска слова (первая буква открыта, остальные — прочерки).</li>
+    <li>Само слово появляется как подсказка в поле. Ученик всё равно набирает его и нажимает Check.</li>
+  </ol>
+
+  <h2>Финальный код</h2>
+  <p><span class="code">SWW-TEN-PRESENTS</span> — когда в мешке 10/10 подарков.</p>
+</main>
+</body>
+</html>
