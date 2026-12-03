@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1430">
+  <meta name="description" content="Santa's Parcel in Space — интерактивный урок английского: чтение для деталей, was / were, there was / there wasn't. Unit 9, Lesson 4.">
+  <title>Santa's Parcel in Space — Unit 9 · Lesson 4</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <a class="sr-only skip-link" href="#start">К содержанию</a>
+
+  <div class="page">
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="#start">
+          <span class="brand-mark" aria-hidden="true">🎁</span>
+          <span class="brand-text">
+            <b>Santa's Parcel in Space</b>
+            <span>Unit 9 · Lesson 4</span>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Навигация урока">
+          <a href="#start">Старт</a>
+          <a href="#m0">Миссии</a>
+          <a href="#m5">Отчёт</a>
+          <a href="#ending">Код</a>
+          <a href="#homework">ДЗ</a>
+        </nav>
+        <div class="topbar-right">
+          <div class="progress-wrap">
+            <div class="progress-track" role="progressbar" aria-label="Прогресс урока" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progressBar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="progress-label num" id="progressLabel">0 / 6</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" type="button" data-open-cards>Карточки</button>
+          <button class="btn btn-gold btn-sm" type="button" id="resetBtn">↺ Начать заново</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="wrap" id="start">
+      <div class="poster-frame">
+        <picture>
+          <source type="image/webp" srcset="images/hero.webp">
+          <img src="images/hero.jpg" width="1152" height="864" alt="Постер урока Santa's Parcel in Space: Санта в санях с оленем Рудольфом держит посылку у круглого окна космической станции с видом на Землю, девочка-астронавт в белом скафандре и колпаке Санты машет ему рукой.">
+        </picture>
+      </div>
+
+      <div class="intro-card">
+        <p class="micro">Миссия урока · 45 минут · Unit 9, Lesson 4 · Reading for detail</p>
+        <h1>24 декабря. Санта летит к космической станции!</h1>
+        <div class="santa-say">
+          <span class="santa-face" aria-hidden="true">🎅</span>
+          <p class="en-quote">“Ho ho ho! It's December 24th! I'm flying to the space station with a parcel for <b>Hope Parker</b>. But the tag is empty! Help me read her journal and fill in the report!”
+            <button class="btn btn-ghost btn-sm listen" type="button" data-say="Ho ho ho! It's December 24th! I'm flying to the space station with a parcel for Hope Parker. But the tag is empty! Help me read her journal and fill in the report!">🔊 Слушать</button>
+          </p>
+        </div>
+        <p>У Санты есть посылка для астронавтки Хоуп Паркер, но бирка на ней пустая. Ты прочитаешь дневник Хоуп о рождественской неделе в космосе, найдёшь в тексте точные ответы и заполнишь бирку. С каждой миссией на карте станции загорается новая комната.</p>
+        <div class="goal"><b>Цель:</b> пройти 6 миссий, зажечь все комнаты станции, собрать отчёт для бирки и получить код доставки. Английские фразы звучат только по кнопке «🔊 Слушать».</div>
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="#howto">Дальше</a>
+          <button class="btn btn-ghost" type="button" data-open-cards>Карточки с правилами</button>
+          <a class="btn btn-ghost" href="#homework">Домашнее задание</a>
+        </div>
+        <div class="hero-facts">
+          <span class="fact">was / were</span>
+          <span class="fact">there was / there wasn't</span>
+          <span class="fact">чтение для деталей</span>
+          <span class="fact">6 миссий + ДЗ</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="howto">
+      <p class="micro">Как играть</p>
+      <h2 class="section-title">Три шага помощника Санты</h2>
+      <div class="howto-grid">
+        <article class="howto-card"><div class="n">1</div><h3>Прочитай вопрос</h3><p>Найди в вопросе ключевые слова: <span class="en-gold">Monday, kitchen, beds…</span></p></article>
+        <article class="howto-card"><div class="n">2</div><h3>Найди в тексте</h3><p>Отыщи предложение с этими словами в дневнике Хоуп и выбери ответ. Ошибка не страшна — появится подсказка «почему».</p></article>
+        <article class="howto-card"><div class="n">3</div><h3>Зажги станцию</h3><p>Каждая миссия зажигает комнату и добавляет строчку на бирку посылки. Все комнаты горят — посылка доставлена!</p></article>
+      </div>
+      <div class="next-row"><a class="btn btn-gold" href="#m0">Дальше — к миссиям</a></div>
+    </section>
+
+    <div class="wrap shell">
+      <aside class="rail" aria-label="План урока">
+        <p class="micro">Карта урока</p>
+        <ul class="rail-list" id="railList">
+          <li data-rail="0"><a href="#m0"><span class="key">0</span><span>Слова станции</span></a></li>
+          <li data-rail="1"><a href="#m1"><span class="key">1</span><span>Дневник Хоуп</span></a></li>
+          <li data-rail="2"><a href="#m2"><span class="key">2</span><span>Кухня · Monday</span></a></li>
+          <li data-rail="3"><a href="#m3"><span class="key">3</span><span>Гостиная и спальня</span></a></li>
+          <li data-rail="4"><a href="#m4"><span class="key">4</span><span>True / False</span></a></li>
+          <li data-rail="5"><a href="#m5"><span class="key">5</span><span>Отчёт для бирки</span></a></li>
+          <li data-rail="end"><a href="#ending"><span class="key">★</span><span>Код и рефлексия</span></a></li>
+          <li data-rail="hw"><a href="#homework"><span class="key">Д</span><span>Домашнее задание</span></a></li>
+        </ul>
+        <div class="station" aria-label="Карта станции">
+          <p class="micro">Станция</p>
+          <div class="rooms">
+            <div class="room" data-room="kitchen"><span>🍳</span><b>Kitchen</b><small>Monday</small></div>
+            <div class="room" data-room="living"><span>🎄</span><b>Living room</b><small>Wednesday</small></div>
+            <div class="room" data-room="bedroom"><span>⭐</span><b>Bedroom</b><small>Friday</small></div>
+            <div class="room" data-room="bathroom"><span>🚿</span><b>Bathroom</b><small>all week</small></div>
+          </div>
+        </div>
+        <div class="tag" aria-label="Бирка посылки">
+          <span class="tag-hole" aria-hidden="true"></span>
+          <p class="tag-title">📦 Parcel tag — Hope Parker</p>
+          <ul class="tag-lines" id="tagLines"><li class="empty">Пройди миссии, чтобы заполнить бирку 🔓</li></ul>
+        </div>
+      </aside>
+
+      <main>
+        <!-- MISSION 0 -->
+        <section class="stage" id="m0">
+          <div class="stage-head">
+            <span class="stage-tag">Миссия 0 · 5 мин</span>
+            <h2>Слова станции</h2>
+          </div>
+          <p class="stage-lede">Нажми на английское слово, потом на подходящую картинку. Две картинки лишние — они ни к чему не подходят. 🔊 рядом со словом — послушать.</p>
+          <div class="panel">
+            <div class="match">
+              <div><p class="col-label">Words</p><div class="match-col" id="vocabWords"></div></div>
+              <div><p class="col-label">Pictures</p><div class="match-col pics" id="vocabPics"></div></div>
+            </div>
+            <div class="feedback" id="vocabFb" role="status" aria-live="polite">Выбери слово.</div>
+          </div>
+          <div class="next-row"><a class="btn btn-gold" href="#m1" data-next="0" hidden>Дальше</a></div>
+        </section>
+
+        <figure class="figure">
+          <picture><source type="image/webp" srcset="images/arrival.webp"><img src="images/arrival.jpg" width="1152" height="864" loading="lazy" alt="Санта в красных санях с оленем с красным носом подлетает к круглому окну станции с посылкой в руках, за ним машет девочка-астронавт в колпаке Санты, вдали сияет Земля."></picture>
+          <figcaption>Санта уже у окна станции. Но кому же посылка? Бирка пустая…</figcaption>
+        </figure>
+
+        <!-- MISSION 1 -->
+        <section class="stage" id="m1">
+          <div class="stage-head">
+            <span class="stage-tag">Миссия 1 · 8 мин</span>
+            <h2>Дневник Хоуп</h2>
+          </div>
+          <p class="stage-lede">Дневник прикреплён к посылке. Прочитай его (можно послушать по частям) и ответь на вопрос Санты. К тексту можно возвращаться в любой миссии.</p>
+          <div class="panel story" id="story"></div>
+          <div class="panel">
+            <p class="q"><span aria-hidden="true">🎅</span> <span id="gistQ"></span></p>
+            <div class="opts" id="gistOpts"></div>
+            <div class="feedback" id="gistFb" role="status" aria-live="polite">Выбери ответ.</div>
+          </div>
+          <div class="next-row"><a class="btn btn-gold" href="#m2" data-next="1" hidden>Дальше</a></div>
+        </section>
+
+        <figure class="figure">
+          <picture><source type="image/webp" srcset="images/kitchen.webp"><img src="images/kitchen.jpg" width="1152" height="864" loading="lazy" alt="Кухня космической станции: Хоуп и два астронавта парят над столом с горячим супом и звёздочками рождественского печенья, в иллюминаторе Земля."></picture>
+          <figcaption>Понедельник: на кухне горячий суп и рождественское печенье.</figcaption>
+        </figure>
+
+        <!-- MISSION 2 -->
+        <section class="stage" id="m2">
+          <div class="stage-head">
+            <span class="stage-tag">Миссия 2 · 7 мин</span>
+            <h2>Кухня · Monday</h2>
+          </div>
+          <p class="stage-lede">Санта заглядывает на кухню. Прочитай отрывок и выбери правильный <b>краткий ответ</b>. Следи за was / were!</p>
+          <div class="panel">
+            <div class="excerpt" data-part="mon"></div>
+            <p class="counter">Вопрос <span class="num" id="kIdx">1</span> из <span class="num" id="kTotal">7</span></p>
+            <p class="q"><span aria-hidden="true">🎅</span> <span id="kQ"></span></p>
+            <div class="opts" id="kOpts"></div>
+            <div class="feedback" id="kFb" role="status" aria-live="polite">Выбери ответ.</div>
+          </div>
+          <div class="next-row"><a class="btn btn-gold" href="#m3" data-next="2" hidden>Дальше</a></div>
+        </section>
+
+        <figure class="figure">
+          <picture><source type="image/webp" srcset="images/living-room.webp"><img src="images/living-room.jpg" width="1152" height="864" loading="lazy" alt="Гостиная станции: Хоуп и друзья-астронавты в колпаках Санты сидят на фиолетовом диване, рядом маленькая ёлка с огоньками, по стенам гирлянды."></picture>
+          <figcaption>Среда: маленькая ёлка рядом с диваном, и все счастливы.</figcaption>
+        </figure>
+
+        <!-- MISSION 3 -->
+        <section class="stage" id="m3">
+          <div class="stage-head">
+            <span class="stage-tag">Миссия 3 · 8 мин</span>
+            <h2>Гостиная и спальня</h2>
+          </div>
+          <p class="stage-lede">Среда и пятница. Прочитай два отрывка и ответь <b>Yes</b> или <b>No</b>.</p>
+          <div class="panel">
+            <div class="excerpt" data-part="wed"></div>
+            <div class="excerpt" data-part="fri"></div>
+            <p class="counter">Вопрос <span class="num" id="rIdx">1</span> из <span class="num" id="rTotal">8</span></p>
+            <p class="q"><span aria-hidden="true">🎅</span> <span id="rQ"></span></p>
+            <div class="opts" id="rOpts"></div>
+            <div class="feedback" id="rFb" role="status" aria-live="polite">Выбери ответ.</div>
+          </div>
+          <div class="next-row"><a class="btn btn-gold" href="#m4" data-next="3" hidden>Дальше</a></div>
+        </section>
+
+        <figure class="figure">
+          <picture><source type="image/webp" srcset="images/bedroom.webp"><img src="images/bedroom.jpg" width="1152" height="864" loading="lazy" alt="Спальня станции ночью: Хоуп и ещё одна девочка-астронавт не спят в спальных мешках, закреплённых на стене, и смотрят в окно на яркие звёзды и огни ночной Земли, на стене часы."></picture>
+          <figcaption>Пятница: кровати на стене, а за окном очень яркие звёзды.</figcaption>
+        </figure>
+
+        <!-- MISSION 4 -->
+        <section class="stage" id="m4">
+          <div class="stage-head">
+            <span class="stage-tag">Миссия 4 · 6 мин</span>
+            <h2>True / False: проверь бирки</h2>
+          </div>
+          <p class="stage-lede">Санта нашёл восемь бирок. Какие верные (<b>True</b>), а какие нет (<b>False</b>)? Если ошибёшься, бирка вернётся — попробуй ещё раз.</p>
+          <div class="panel">
+            <div id="tfList"></div>
+            <div class="feedback" id="tfFb" role="status" aria-live="polite">Проверь все восемь бирок.</div>
+          </div>
+          <div class="next-row"><a class="btn btn-gold" href="#m5" data-next="4" hidden>Дальше</a></div>
+        </section>
+
+        <!-- MISSION 5 -->
+        <section class="stage" id="m5">
+          <div class="stage-head">
+            <span class="stage-tag">Миссия 5 · 8 мин</span>
+            <h2>Отчёт для бирки</h2>
+          </div>
+          <p class="stage-lede"><b>Шаг А.</b> Нажимай на предложения по порядку истории: понедельник → среда → пятница → ванная → счастливый конец.</p>
+          <div class="panel">
+            <div class="sort" id="reportItems"></div>
+            <ol class="placed" id="reportPlaced"></ol>
+            <div class="feedback" id="reportFb" role="status" aria-live="polite">Какое предложение первое?</div>
+          </div>
+          <p class="stage-lede" style="margin-top:18px"><b>Шаг Б.</b> Подпиши бирку сам: собери три предложения из слов. В каждом наборе есть слова-ловушки.</p>
+          <div class="panel" id="buildPanel"></div>
+          <div class="next-row"><a class="btn btn-gold" href="#ending" data-next="5" hidden>Дальше</a></div>
+        </section>
+
+        <figure class="figure">
+          <picture><source type="image/webp" srcset="images/delivery.webp"><img src="images/delivery.jpg" width="1152" height="864" loading="lazy" alt="Санта вручает посылку с красным бантом счастливой Хоуп, олень с красным носом заглядывает в дверь, вокруг летают конфетти и звёзды."></picture>
+          <figcaption>Посылка доставлена! Хоуп получила свой рождественский подарок.</figcaption>
+        </figure>
+
+        <!-- ENDING -->
+        <section class="stage" id="ending">
+          <div class="stage-head">
+            <span class="stage-tag">Финиш</span>
+            <h2>Код доставки и рефлексия</h2>
+          </div>
+          <div class="panel">
+            <p id="endingHint">Пройди все шесть миссий — тогда здесь появится код доставки.</p>
+            <div class="code-box" id="endingBox" hidden>
+              <p class="micro">Код доставки</p>
+              <div class="code" id="endingCode"></div>
+              <p>Скажи этот код учителю. <span class="en-gold">Parcel delivered — Merry Christmas, Hope!</span></p>
+            </div>
+          </div>
+          <div class="panel" id="reflectPanel">
+            <h3>Рефлексия</h3>
+            <p class="hint">Здесь нет правильных ответов — выбери то, что думаешь ты.</p>
+            <div id="reflectBox"></div>
+            <div class="feedback" id="reflectFb" role="status" aria-live="polite"></div>
+          </div>
+          <div class="next-row"><a class="btn btn-gold" href="#homework">Дальше — домашнее задание</a></div>
+        </section>
+
+        <!-- HOMEWORK -->
+        <section class="stage" id="homework">
+          <div class="stage-head">
+            <span class="stage-tag">Домашнее задание · 4 задания</span>
+            <h2>Homework — My Christmas Report</h2>
+          </div>
+          <p class="stage-lede">Четыре задания дома. Инструкции на английском, подсказки на русском. Ответы сохраняются в браузере. Можно скачать ответы или распечатать лист.</p>
+          <div class="next-row">
+            <button class="btn btn-gold" id="hwDownload" type="button">Скачать мои ответы (.txt)</button>
+            <button class="btn btn-ghost" id="hwPrint" type="button">Распечатать лист</button>
+          </div>
+          <div class="print-title">Santa's Parcel in Space — Homework · My Christmas Report</div>
+
+          <div class="panel">
+            <h3>Task 1. My Christmas in Space</h3>
+            <p class="hint">Imagine you are on the space station at Christmas. Write <b>6–8 sentences</b> about your week. Use <span class="en-gold">was / were / there was / there wasn't</span>. <i>Представь, что ты на станции. Можно нажимать на фразы из банка и менять их.</i></p>
+            <div class="chips" id="hw1Bank"></div>
+            <textarea id="hw1" rows="7" placeholder="On Monday I was in the kitchen. There was hot soup…"></textarea>
+            <div class="row"><button class="btn btn-gold btn-sm" type="button" id="hw1Check">Check</button></div>
+            <div class="feedback" id="hw1Fb" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="panel">
+            <h3>Task 2. Fix the mistakes</h3>
+            <p class="hint">One word in each sentence is wrong. Choose the correct word from the list. <i>Одно слово в каждом предложении неверное — выбери правильное по тексту.</i></p>
+            <div id="hw2List"></div>
+            <div class="row"><button class="btn btn-gold btn-sm" type="button" id="hw2Check">Check all</button></div>
+            <div class="feedback" id="hw2Fb" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="panel">
+            <h3>Task 3. About you!</h3>
+            <p class="hint">Answer the questions about <b>your</b> Christmas. Choose a short answer that is true for you, then add one more sentence if you can. <i>Два ответа из четырёх — с грамматической ошибкой. Не попадись!</i></p>
+            <div id="hw3List"></div>
+            <div class="row"><button class="btn btn-gold btn-sm" type="button" id="hw3Check">Check</button></div>
+            <div class="feedback" id="hw3Fb" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="panel">
+            <h3>Task 4. Number the report</h3>
+            <p class="hint">Put the sentences in the right order. Choose a number <b>1–6</b> for each sentence. <i>Поставь номер каждому предложению.</i></p>
+            <div id="hw4List"></div>
+            <div class="row"><button class="btn btn-gold btn-sm" type="button" id="hw4Check">Check order</button></div>
+            <div class="feedback" id="hw4Fb" role="status" aria-live="polite"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <div class="wrap"><p>Santa's Parcel in Space · Unit 9 · Lesson 4 · TutorCall</p></div>
+    </footer>
+  </div>
+
+  <!-- Rules cards -->
+  <div class="modal" id="cardsModal" role="dialog" aria-modal="true" aria-label="Карточки с правилами" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Карточки и правила</h2>
+        <button class="btn btn-ghost btn-sm" type="button" data-close-cards>Закрыть ✕</button>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <h4>🔍 Как читать для деталей</h4>
+          <ol>
+            <li><b>Read the question</b> — прочитай вопрос.</li>
+            <li><b>Find key words</b> — найди ключевые слова.</li>
+            <li><b>Scan the text</b> — найди предложение с ними в тексте.</li>
+          </ol>
+          <p class="ex">❓ Were the beds on the wall? 🔑 <b>beds, wall</b> → ✅ “The beds were on the wall.”</p>
+        </div>
+        <div class="card">
+          <h4>📚 Was / Were — Past Simple</h4>
+          <p>Прошедшее время глагола «быть»:</p>
+          <p class="ex"><b>I / He / She / It</b> → was<br><b>We / You / They</b> → were</p>
+          <p class="ex">✅ They were in the kitchen.<br>✅ Hope was happy.<br>❌→✅ They weren't at home.</p>
+          <p class="ex">Краткие ответы: Yes, they were. / No, it wasn't.</p>
+        </div>
+        <div class="card">
+          <h4>🏠 There was / There were / There wasn't</h4>
+          <p>Когда что-то <b>было</b> или <b>не было</b>:</p>
+          <p class="ex">✅ There was a Christmas tree. (одна вещь)<br>✅ There were cookies on the table. (много)<br>❌ There wasn't a shower.</p>
+        </div>
+        <div class="card">
+          <h4>🏷️ Шпаргалка по дневнику</h4>
+          <p class="ex">Monday → Kitchen → soup, cookies<br>Wednesday → Living room → Christmas tree<br>Friday → Bedroom → beds on the wall, stars<br>Bathroom → no shower, wet towels</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="../_shared/watermark.js" data-mode="bar" data-position="bottom" defer></script>
+</body>
+</html>
