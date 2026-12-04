@@ -8,6 +8,18 @@
   function norm(s) {
     return String(s || "").toLowerCase().replace(/[^a-z]/g, "");
   }
+  /* language of the current set; "en" keeps the original A–Z behaviour byte-for-byte */
+  const LANG = window.FDLang;
+  function validLang(id) {
+    return (LANG && id && LANG.LANGS.some((l) => l.id === id)) ? id : "en";
+  }
+  function curLang() {
+    return (currentSet && currentSet.lang) || "en";
+  }
+  function normL(s, lang) {
+    const id = lang || curLang();
+    return id === "en" ? norm(s) : LANG.normFor(id, s);
+  }
   function altsOf(word) {
     return String(word || "").split("|").map((w) => w.trim()).filter(Boolean);
   }
@@ -81,7 +93,9 @@
   function packText(set) {
     const head = ["F1", String(set.title || "").replace(/[\t\n\r]/g, " "), set.shuffle ? "1" : "0", String(set.n || 0)];
     const sec = parseSec(set.sec);
-    if (sec !== DEFAULT_SEC) head.push(String(sec));
+    const lang = validLang(set.lang);
+    if (sec !== DEFAULT_SEC || lang !== "en") head.push(String(sec));
+    if (lang !== "en") head.push(lang);
     const rows = (set.words || []).map((w) =>
       [w.word, w.hint || "", w.ru || "", w.pic || ""].map((x) => String(x).replace(/[\t\n\r]/g, " ")).join("\t")
     );
@@ -99,6 +113,7 @@
       shuffle: head[2] === "1",
       n: parseInt(head[3], 10) || 0,
       sec: parseSec(head[4]),
+      lang: validLang(head[5]),
       words
     };
   }
@@ -153,6 +168,7 @@
       shuffle: p.sh !== undefined ? !!p.sh : !!p.shuffle,
       n: p.n || 0,
       sec: parseSec(p.sec !== undefined ? p.sec : p.s),
+      lang: validLang(p.lang || p.l),
       words: (p.w || p.words || []).map((row) => {
         if (typeof row === "string") return { word: row, hint: "", ru: "", pic: "" };
         if (Array.isArray(row)) return { word: row[0] || "", hint: row[1] || "", ru: row[2] || "", pic: row[3] || "" };
@@ -275,7 +291,8 @@
     return r;
   }
 
-  function parseLines(text) {
+  function parseLines(text, lang) {
+    lang = validLang(lang);
     const words = [];
     const warnings = [];
     const seen = new Set();
@@ -289,9 +306,13 @@
       else parts = [raw];
       parts = parts.map((p) => p.trim());
       const word = parts[0] || "";
-      const key = norm(primary(word));
+      const key = normL(primary(word), lang);
+      if (!key && /\p{L}/u.test(word) && LANG) {
+        warnings.push("Строка " + (i + 1) + ": «" + word + "» — не те буквы для языка «" + LANG.get(lang).ru + "», слово пропущено. Выбери нужный язык в поле «Язык слов».");
+        return;
+      }
       if (!key) {
-        warnings.push("Строка " + (i + 1) + ": нет английского слова.");
+        warnings.push("Строка " + (i + 1) + (lang === "en" ? ": нет английского слова." : ": нет слова на языке «" + LANG.get(lang).ru + "»."));
         return;
       }
       if (seen.has(key)) {
@@ -403,13 +424,58 @@
     if (!text || !window.speechSynthesis) return;
     stopAudio();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-GB";
+    const lang = curLang();
     u.rate = rate || 0.9;
     lastSpoken = { text: text, rate: u.rate };
     const voices = speechSynthesis.getVoices() || [];
-    const gb = voices.find((v) => /en-GB/i.test(v.lang)) || voices.find((v) => /^en/i.test(v.lang));
-    if (gb) u.voice = gb;
+    if (lang === "en") {
+      u.lang = "en-GB";
+      const gb = voices.find((v) => /en-GB/i.test(v.lang)) || voices.find((v) => /^en/i.test(v.lang));
+      if (gb) u.voice = gb;
+    } else {
+      const v = pickVoice(lang, voices);
+      u.lang = LANG.get(lang).tts;
+      if (v) u.voice = v;
+      else if (voices.length) voiceNotice(lang);
+    }
     speechSynthesis.speak(u);
+  }
+
+  /* exact BCP-47 voice → same language → none (the browser then tries u.lang itself) */
+  function pickVoice(lang, voices) {
+    const l = LANG.get(lang);
+    const tag = l.tts.toLowerCase().replace(/_/g, "-");
+    const base = tag.split("-")[0];
+    const alt = base === "nb" ? ["nb", "no", "nn"] : (lang === "sr-Latn" || lang === "sr-Cyrl") ? ["sr"] : lang === "bs" ? ["bs", "hr", "sr"] : [base];
+    const vl = (v) => String(v.lang || "").toLowerCase().replace(/_/g, "-");
+    return voices.find((v) => vl(v) === tag) ||
+      voices.find((v) => alt.indexOf(vl(v).split("-")[0]) !== -1) || null;
+  }
+  let voiceNoticeShown = "";
+  function voiceNotice(lang) {
+    if (voiceNoticeShown === setId) return;
+    voiceNoticeShown = setId;
+    const el = $("#voiceNote");
+    if (!el) return;
+    el.textContent = "На этом устройстве нет голоса для языка «" + LANG.get(lang).ru +
+      "» — браузер может прочитать слово с акцентом или промолчать. Слово всё равно видно " + showSeconds() + " сек. на окне, его можно подсмотреть ещё раз и напечатать.";
+    el.hidden = false;
+  }
+  function updateLangUi() {
+    const lang = curLang();
+    const l = LANG ? LANG.get(lang) : null;
+    const listen = $("#listenBtn");
+    if (listen) listen.textContent = lang === "en" ? "Listen (en-GB)" : "Listen (" + l.name + ")";
+    const lab = $("#answerLabel");
+    if (lab) lab.textContent = lang === "en" ? "Type the English word you heard" : "Type the word you heard (" + l.name + ")";
+    const ans = $("#answer");
+    if (ans) {
+      if (lang === "en") ans.removeAttribute("lang"); else ans.setAttribute("lang", l.tts);
+      ans.setAttribute("autocapitalize", "off");
+    }
+    const note = $("#voiceNote");
+    if (note) { note.hidden = true; note.textContent = ""; }
+    renderKeyboard(lang);
   }
 
   /* ---------- UI helpers ---------- */
@@ -473,7 +539,8 @@
     }
     if (mode === "memorize") {
       const mem = [];
-      mem.push('<p class="mem-word">' + escapeHtml(word) + "</p>");
+      const ml = curLang();
+      mem.push('<p class="mem-word' + (ml === "en" ? "" : " intl") + '"' + (ml === "en" ? "" : ' lang="' + LANG.get(ml).tts + '"') + ">" + escapeHtml(word) + "</p>");
       if (alts.length) mem.push('<p class="mem-alt">or ' + alts.map(escapeHtml).join(" / ") + "</p>");
       if (item.ru) mem.push('<p class="hint-ru">' + escapeHtml(item.ru) + "</p>");
       parts.unshift.apply(parts, mem);
@@ -505,8 +572,14 @@
     row.appendChild(b);
     return b;
   }
-  function renderKeyboard() {
+  let kbLang = "";
+  function renderKeyboard(lang) {
+    lang = validLang(lang);
+    if (lang !== "en") { renderIntlKeyboard(lang); return; }
+    kbLang = "en";
     const kb = $("#keyboard");
+    kb.classList.remove("kb-intl");
+    kb.removeAttribute("lang");
     /* QWERTY first row must be QWERTYUIOP (10 letters). An earlier typo used
        QWERTYUIO to fit a 9-column grid and dropped P. */
     const rows = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
@@ -529,7 +602,58 @@
     kb.appendChild(r);
   }
 
+  /* school layout of the language (QWERTZ / AZERTY / ЙЦУКЕН / Greek), lowercase keys,
+     every letter of the alphabet that is not on the three main rows sits on the extra row(s) */
+  function renderIntlKeyboard(lang) {
+    kbLang = lang;
+    const kb = $("#keyboard");
+    const lay = LANG.layout(lang);
+    kb.classList.add("kb-intl");
+    kb.setAttribute("lang", LANG.get(lang).tts);
+    kb.innerHTML = "";
+    const wide = Math.max.apply(null, lay.rows.map((r) => Array.from(r).length));
+    kb.style.setProperty("--kcols", String(wide));
+    if (lay.extras.length) {
+      const maxPer = Math.max(wide, 11);
+      const per = Math.ceil(lay.extras.length / Math.ceil(lay.extras.length / maxPer));
+      for (let i = 0; i < lay.extras.length; i += per) {
+        const r = document.createElement("div");
+        r.className = "krow spec";
+        const chunk = lay.extras.slice(i, i + per);
+        const cols = Math.max(per, wide);
+        r.style.gridTemplateColumns = "repeat(" + cols + ",1fr)";
+        chunk.forEach((ch, j) => {
+          const b = addKey(r, ch, ch, "spec");
+          if (j === 0 && chunk.length < cols) b.style.gridColumnStart = String(Math.floor((cols - chunk.length) / 2) + 1);
+        });
+        kb.appendChild(r);
+      }
+    }
+    lay.rows.forEach((row, i) => {
+      const chars = Array.from(row);
+      const r = document.createElement("div");
+      r.className = "krow" + (i === 0 ? " top" : i === 1 ? " mid" : " last") + (chars.length >= 11 ? " wide" : "");
+      if (i === lay.rows.length - 1) r.style.gridTemplateColumns = "repeat(" + chars.length + ",1fr) 1.4fr";
+      else r.style.gridTemplateColumns = "repeat(" + chars.length + ",1fr)";
+      chars.forEach((ch) => addKey(r, ch, ch));
+      if (i === lay.rows.length - 1) addKey(r, "Backspace", "⌫", "fn", "Backspace");
+      kb.appendChild(r);
+    });
+    const r = document.createElement("div");
+    r.className = "krow extras";
+    const p = Array.from(lay.punct || "");
+    r.style.gridTemplateColumns = "1fr 1fr " + p.map(() => "1fr ").join("") + "3fr 2fr";
+    addKey(r, "'", "’", "fn punct", "Apostrophe");
+    addKey(r, "-", "-", "fn punct", "Hyphen");
+    p.forEach((ch) => addKey(r, ch, ch, "fn punct", ch === "·" ? "Middle dot" : ch));
+    addKey(r, " ", "space", "fn", "Space");
+    addKey(r, "Hint", "Hint", "fn hint");
+    kb.appendChild(r);
+  }
+
   function isTypeChar(k) {
+    const lang = curLang();
+    if (lang !== "en") return LANG.isTypeCharFor(lang, k);
     return k === " " || k === "'" || k === "-" || k === "’" || /^[a-zA-Z]$/.test(k);
   }
   function typeKey(k) {
@@ -538,8 +662,9 @@
     if (k === "Hint") { if (phase !== "type") return; hintLadder(); return; }
     if (k === "Backspace") input.value = input.value.slice(0, -1);
     else if (isTypeChar(k)) {
-      const ch = (k === "’") ? "'" : (/^[a-zA-Z]$/.test(k) ? k.toLowerCase() : k);
-      if (input.value.length < 48) input.value += ch;
+      const lang = curLang();
+      const ch = (k === "’") ? "'" : lang !== "en" ? k.normalize("NFC").toLocaleLowerCase(LANG.get(lang).tts) : (/^[a-zA-Z]$/.test(k) ? k.toLowerCase() : k);
+      if (Array.from(input.value).length < 48) input.value = (input.value + ch).normalize("NFC");
     }
   }
 
@@ -888,7 +1013,7 @@
   }
 
   function letterWhy(got, need, ru) {
-    const g = norm(got), n = norm(need);
+    const g = normL(got), n = normL(need);
     let msg = "";
     if (!g) msg = "Напиши слово, которое услышал.";
     else if (g === n) msg = "";
@@ -910,10 +1035,14 @@
     const need = primary(item.word);
     state.wrongThis += 1;
     const n = state.wrongThis;
-    const mask = need.replace(/[a-z]/gi, (ch, i) => (i === 0 ? ch : (ch === " " ? " " : "_")));
+    const lang = curLang();
+    const mask = lang === "en"
+      ? need.replace(/[a-z]/gi, (ch, i) => (i === 0 ? ch : (ch === " " ? " " : "_")))
+      : Array.from(need.normalize("NFC")).map((ch, i) => (i === 0 || !/\p{L}/u.test(ch)) ? ch : "_").join("");
+    const first = lang === "en" ? need[0].toUpperCase() : Array.from(need.normalize("NFC"))[0].toLocaleUpperCase(LANG.get(lang).tts);
     const why = letterWhy($("#answer").value, need, item.ru);
     if (n === 1) {
-      feedback("bad", "Hint: it starts with <strong>" + need[0].toUpperCase() + "</strong>. " + why);
+      feedback("bad", "Hint: it starts with <strong>" + escapeHtml(first) + "</strong>. " + why);
     } else if (n === 2) {
       feedback("bad", "Hint: <strong>" + escapeHtml(mask) + "</strong>. " + why);
     } else {
@@ -938,8 +1067,8 @@
     const item = currentItem();
     if (!item) return;
     const val = $("#answer").value;
-    const ok = altsOf(item.word).some((a) => norm(val) === norm(a));
-    if (!norm(val)) {
+    const ok = altsOf(item.word).some((a) => normL(val) === normL(a));
+    if (!normL(val)) {
       feedback("bad", "Type the word you heard.");
       return;
     }
@@ -1061,9 +1190,11 @@
       shuffle: !!set.shuffle,
       n: set.n || 0,
       sec: parseSec(set.sec),
+      lang: validLang(set.lang),
       words: (set.words || []).slice()
     };
     setId = setIdOf(currentSet);
+    updateLangUi();
     resetStateVars();
     loadState();
     $("#bannerTitle").textContent = currentSet.title;
@@ -1140,9 +1271,12 @@
   /* ---------- builder ---------- */
   function setFromForm() {
     const title = $("#setTitle").value.trim() || "My dictation";
-    const parsed = parseLines($("#setText").value);
+    const lang = validLang($("#setLang") && $("#setLang").value);
+    const parsed = parseLines($("#setText").value, lang);
+    scriptWarnings(parsed, lang);
     const n = parseInt($("#setCount").value, 10) || 0;
     return {
+      lang: lang,
       title: title,
       shuffle: $("#setShuffle").checked,
       n: n,
@@ -1156,12 +1290,107 @@
     $("#setShuffle").checked = set.shuffle !== false;
     $("#setCount").value = set.n ? String(set.n) : "";
     if ($("#setSec")) $("#setSec").value = String(parseSec(set.sec));
+    if ($("#setLang")) { $("#setLang").value = validLang(set.lang); langTouched = false; showLangNote(""); }
     $("#setText").value = (set.words || []).map((w) => {
       const cols = [w.word, w.hint, w.ru, w.pic];
       while (cols.length && !cols[cols.length - 1]) cols.pop();
       return cols.join(" ; ");
     }).join("\n");
   }
+  /* ---------- word language in the builder ---------- */
+  let langTouched = false;
+  function wordsColumn(text) {
+    return String(text || "").split(/\r?\n/).map((line) => {
+      const raw = line.trim();
+      if (!raw) return "";
+      let parts;
+      if (raw.includes("\t")) parts = raw.split("\t");
+      else if (raw.includes(";")) parts = raw.split(";");
+      else if (/\s\|\s/.test(raw)) parts = raw.split(/\s\|\s/);
+      else parts = [raw];
+      return (parts[0] || "").trim();
+    }).filter(Boolean);
+  }
+  const SCRIPT_RU = { Latn: "латиница", Cyrl: "кириллица", Grek: "греческий алфавит" };
+  function showLangNote(html, kind) {
+    const el = $("#langNote");
+    if (!el) return;
+    el.className = "lang-note" + (kind ? " is-" + kind : "");
+    el.innerHTML = html;
+    el.hidden = !html;
+  }
+  function langLabel(id) {
+    const l = LANG.get(id);
+    return l.name + " — " + l.ru;
+  }
+  function autoDetectLang() {
+    if (!LANG || !$("#setLang")) return;
+    const words = wordsColumn($("#setText").value);
+    const d = LANG.detect(words);
+    if (d.kind === "none") { showLangNote(""); return; }
+    if (d.kind === "mixed") {
+      showLangNote("В словах смешаны алфавиты (" + d.scripts.map((s) => SCRIPT_RU[s]).join(" + ") +
+        "). Язык не угадываю — выбери его сам и проверь слова: ученик сможет напечатать только буквы выбранного языка.", "warn");
+      return;
+    }
+    if (d.kind === "unknown") {
+      showLangNote("Не узнаю буквы " + d.special.join(" ") + ". Выбери язык сам.", "warn");
+      return;
+    }
+    const cur = $("#setLang").value;
+    if (d.plain) {
+      if (!langTouched && cur !== "en") $("#setLang").value = "en";
+      showLangNote("");
+      return;
+    }
+    const alts = (d.alts || []).map((x) => LANG.get(x).ru);
+    const altTxt = alts.length ? " Подходит и: " + alts.join(", ") + " — можно выбрать в списке." : "";
+    if (langTouched) {
+      if (cur !== d.id) showLangNote("По буквам похоже на «" + langLabel(d.id) + "», но выбран «" + langLabel(cur) + "». Оставлю твой выбор." + altTxt, "info");
+      else showLangNote("Язык: " + langLabel(cur) + ".", "ok");
+      return;
+    }
+    $("#setLang").value = d.id;
+    showLangNote("Язык подобран по буквам: <strong>" + escapeHtml(langLabel(d.id)) + "</strong>." + escapeHtml(altTxt) + " Если не так — выбери другой.", "ok");
+  }
+  /* teacher-only warnings: words the student could not type in the chosen language */
+  function scriptWarnings(parsed, lang) {
+    if (!LANG) return;
+    const l = LANG.get(lang);
+    const bad = [];
+    const accents = [];
+    parsed.words.forEach((w) => {
+      altsOf(w.word).forEach((a) => {
+        const chars = Array.from(a.normalize("NFC").toLowerCase()).filter((ch) => /\p{L}/u.test(ch));
+        if (lang === "en") {
+          if (chars.some((ch) => LANG.scriptOf(ch) !== "Latn")) bad.push(a);
+          else if (chars.some((ch) => !/[a-z]/.test(ch))) accents.push(a);
+        } else if (chars.some((ch) => LANG.scriptOf(ch) !== l.script)) bad.push(a);
+      });
+    });
+    if (bad.length) parsed.warnings.push("Эти слова написаны не тем алфавитом для языка «" + l.ru + "» — ученик не сможет их напечатать: " + bad.slice(0, 6).join(", ") + ". Выбери другой язык или исправь слова.");
+    if (accents.length) parsed.warnings.push("В английском наборе есть буквы с диакритикой (" + accents.slice(0, 6).join(", ") + ") — на английской клавиатуре их нет, и проверка их не учитывает. Если это другой язык, выбери его в поле «Язык слов».");
+  }
+  function fillLangSelect() {
+    const sel = $("#setLang");
+    if (!sel || !LANG || sel.options.length) return;
+    const groups = { Latn: "Латиница", Cyrl: "Кириллица", Grek: "Греческий алфавит" };
+    Object.keys(groups).forEach((sc) => {
+      const g = document.createElement("optgroup");
+      g.label = groups[sc];
+      LANG.LANGS.filter((l) => l.script === sc).forEach((l) => {
+        const o = document.createElement("option");
+        o.value = l.id;
+        o.textContent = l.name + " — " + l.ru;
+        g.appendChild(o);
+      });
+      sel.appendChild(g);
+    });
+    sel.value = "en";
+  }
+  FD.detectLang = (words) => LANG.detect(words);
+  FD.normFor = normL;
+
   const CANONICAL_BASE = "https://gamify-guru.github.io/TutorCall/frost-dictation/";
   const SHORT_CACHE_KEY = "tutorcall-frost-dictation-shorts-v1";
   const ISGD_MAX = 5000;
@@ -1364,7 +1593,7 @@
       if ($("#shareBox")) $("#shareBox").hidden = true;
       return null;
     }
-    const set = { title: built.title, shuffle: built.shuffle, n: built.n, sec: built.sec, words: built.words };
+    const set = { title: built.title, shuffle: built.shuffle, n: built.n, sec: built.sec, lang: built.lang, words: built.words };
     const token = await encodeSetFd2(set);
     applySet(set, { student: false });
     const longUrl = canonicalShareUrl(token);
@@ -1410,6 +1639,8 @@
     };
     const sec = parseSec(set.sec);
     if (sec !== DEFAULT_SEC) rec.sec = sec;
+    const lang = validLang(set.lang);
+    if (lang !== "en") rec.lang = lang;
     return JSON.stringify(rec);
   }
   function takenFromRegistry(map) {
@@ -1419,7 +1650,7 @@
   }
   function currentBuiltSet() {
     const built = setFromForm();
-    return { title: built.title, shuffle: built.shuffle, n: built.n, sec: built.sec, words: built.words, warnings: built.warnings };
+    return { title: built.title, shuffle: built.shuffle, n: built.n, sec: built.sec, lang: built.lang, words: built.words, warnings: built.warnings };
   }
   function updateShortPreview(id, set, catalogOk, taken) {
     const note = $("#shortStatus");
@@ -1504,7 +1735,7 @@
     try { await loadRegistry(); } catch (e) { /* use fallback presets */ }
     const p = (FD.presets || []).find((x) => x.id === id);
     if (!p) return;
-    const set = { title: p.title, shuffle: p.shuffle, n: p.n, sec: p.sec, words: p.words, id: p.id };
+    const set = { title: p.title, shuffle: p.shuffle, n: p.n, sec: p.sec, lang: p.lang, words: p.words, id: p.id };
     fillForm(set);
     applySet(set, { student: !!asStudent });
     showNamedShare(id, []);
@@ -1570,7 +1801,8 @@
       typeKey(key.dataset.k);
     });
     $("#answer").addEventListener("input", () => {
-      const v = $("#answer").value.replace(/[^a-zA-Z '\-]/g, "");
+      const lang = curLang();
+      const v = lang === "en" ? $("#answer").value.replace(/[^a-zA-Z '\-]/g, "") : LANG.filterInput(lang, $("#answer").value).replace(/’/g, "'");
       if (v !== $("#answer").value) $("#answer").value = v;
     });
     $$(".reflection textarea").forEach((ta) => {
@@ -1580,7 +1812,7 @@
       });
     });
     document.addEventListener("keydown", (e) => {
-      if (e.target && (e.target.tagName === "TEXTAREA" || e.target.id === "answer" || e.target.id === "setText" || e.target.id === "setTitle" || e.target.id === "setSec" || e.target.id === "shortId" || e.target.id === "shareUrl" || e.target.id === "longUrl" || e.target.id === "shortSnippet")) return;
+      if (e.target && (e.target.tagName === "TEXTAREA" || e.target.id === "answer" || e.target.id === "setText" || e.target.id === "setTitle" || e.target.id === "setSec" || e.target.id === "setLang" || e.target.id === "shortId" || e.target.id === "shareUrl" || e.target.id === "longUrl" || e.target.id === "shortSnippet")) return;
       if ($("#window").classList.contains("wiping") && (e.key === " " || e.key === "Enter")) {
         e.preventDefault();
         revealHint(true);
@@ -1591,6 +1823,11 @@
         else if (isTypeChar(e.key)) { e.preventDefault(); typeKey(e.key); }
       }
     });
+    if ($("#setLang")) {
+      $("#setLang").addEventListener("change", () => { langTouched = true; autoDetectLang(); });
+      let dt = 0;
+      $("#setText").addEventListener("input", () => { clearTimeout(dt); dt = setTimeout(autoDetectLang, 250); });
+    }
     $("#builderForm").addEventListener("submit", (e) => { e.preventDefault(); makeLink(false); });
     $("#btn-open-student").addEventListener("click", () => makeLink(true));
     $("#btn-short").addEventListener("click", () => {
@@ -1650,11 +1887,12 @@
   function fallbackRooms() {
     const rooms = (FD.presets || []).find((p) => p.id === "rooms") || FD.presets[0];
     applySet({ title: rooms.title, shuffle: rooms.shuffle, n: rooms.n, words: rooms.words }, { student: false });
-    fillForm({ title: "", shuffle: true, n: 0, words: [] });
+    fillForm({ title: "", shuffle: true, n: 0, lang: "en", words: [] });
   }
   async function init() {
     renderPresets();
-    renderKeyboard();
+    fillLangSelect();
+    renderKeyboard("en");
     decorate();
     bind();
     try {

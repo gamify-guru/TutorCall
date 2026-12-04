@@ -43,7 +43,7 @@
       <h2 id="howto-title">How to play</h2>
       <div class="how">
         <article class="card"><div class="num">1</div><h3>Wipe the frost</h3><p>Move your mitten (mouse or finger) across the icy window until the word appears. You can also press <strong>Reveal the word</strong> or Space / Enter. The sound never starts by itself.</p></article>
-        <article class="card"><div class="num">2</div><h3>Remember it</h3><p>The English word stays on the window for a few seconds. Watch the countdown: <strong>Запомни слово!</strong> Then the frost closes and the word hides.</p></article>
+        <article class="card"><div class="num">2</div><h3>Remember it</h3><p>The word stays on the window for a few seconds. Watch the countdown: <strong>Запомни слово!</strong> Then the frost closes and the word hides.</p></article>
         <article class="card"><div class="num">3</div><h3>Listen and type</h3><p>Only after the word hides can you press <strong>Listen</strong>, <strong>Slow</strong> or <strong>Repeat</strong>, then type it from memory on the wooden keys or your own keyboard.</p></article>
       </div>
       <p class="how-ru" style="background:transparent;padding:8px 0 0">Сначала протри иней и запомни слово, пока идёт отсчёт. Когда оно спрячется, послушай его и напиши по памяти. Все разделы открыты сразу.</p>
@@ -60,6 +60,7 @@
 colour|color ; A shade, like red or blue. ; цвет ; 🎨
 apple ; A red or green fruit. ; яблоко ; https://example.com/apple.png</pre>
         <p>После того как ученик протрёт иней, слово видно несколько секунд — по умолчанию 5. Это можно изменить в поле «Сколько секунд показывать слово». Потом слово прячется, и только тогда открываются озвучка и клавиатура.</p>
+        <p><strong>Язык слов.</strong> Слова можно писать на любом европейском языке: английский, немецкий, французский, испанский, итальянский, польский, русский, украинский, греческий и другие (всего 39). Выбери язык в поле «Язык слов» — или просто вставь слова: страница сама подберёт язык по буквам (é, ß, ñ, ą, ы, θ…), а ты всегда можешь поменять. От языка зависят деревянная клавиатура (школьная раскладка + ряд с особыми буквами), озвучка и проверка. Диакритика важна: <code>café</code> ≠ <code>cafe</code>; если подходят оба варианта, напиши <code>café|cafe</code>. Так же для немецкого <code>Straße|Strasse</code>. В русском «е» засчитывается вместо «ё».</p>
         <p>До 60 слов. Короткая ссылка делается через is.gd (до 5000 знаков в длинном адресе). Если сократить не получится, останется наша запасная ссылка.</p>
       </div>
       <p class="preset-heading">Готовые наборы — короткие ссылки #rooms, #christmas, #irregular, #days</p>
@@ -68,6 +69,11 @@ apple ; A red or green fruit. ; яблоко ; https://example.com/apple.png</pr
         <label class="fld">Название диктанта
           <input type="text" id="setTitle" maxlength="80" placeholder="Например: Unit 5, my words">
         </label>
+        <div class="fld lang-fld">
+          <label for="setLang">Язык слов</label>
+          <select id="setLang" aria-describedby="langNote"></select>
+          <p class="lang-note" id="langNote" hidden></p>
+        </div>
         <label class="fld">Список слов
           <textarea id="setText" spellcheck="false" placeholder="kitchen ; Mum cooks here. ; кухня ; 🍲&#10;colour|color ; A shade, like red or blue. ; цвет ; 🎨"></textarea>
         </label>
@@ -171,10 +177,11 @@ apple ; A red or green fruit. ; яблоко ; https://example.com/apple.png</pr
             <button type="button" class="btn-reveal" id="peekBtn" hidden>Подсмотреть ещё раз</button>
           </div>
           <form class="answer" id="answerForm" hidden autocomplete="off">
-            <label class="sr-only" for="answer">Type the English word you heard</label>
+            <label class="sr-only" for="answer" id="answerLabel">Type the English word you heard</label>
             <input id="answer" type="text" placeholder="Type the word…" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="48">
             <button class="btn-check" type="submit" id="btn-submit-word">Check ✓</button>
           </form>
+          <p class="voice-note" id="voiceNote" role="status" hidden></p>
           <div id="fb-play"></div>
           <div class="keyboard locked" id="keyboard" aria-label="Wooden keyboard"></div>
         </section>
@@ -202,6 +209,7 @@ apple ; A red or green fruit. ; яблоко ; https://example.com/apple.png</pr
 
   <script src="../_shared/watermark.js" data-mode="bar" data-position="bottom" defer></script>
   <script src="fflate-raw.js"></script>
+  <script src="langs.js"></script>
   <script src="data.js"></script>
   <script src="art.js"></script>
   <script src="app.js"></script>

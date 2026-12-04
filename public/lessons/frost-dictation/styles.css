@@ -6,8 +6,8 @@
   --red-700:#8f1414;--red-600:#b91c1c;--red-500:#d42a2a;
   --gold-600:#b8860b;--gold-500:#e0a21c;--gold-400:#f5c542;--gold-300:#ffd45c;--gold-200:#ffe9a8;
   --cream:#fff3d6;--ink:#2a1608;
-  --font-title:"Lilita One","Arial Rounded MT Bold",Georgia,serif;
-  --font-ui:"Nunito","Trebuchet MS",Verdana,system-ui,sans-serif;
+  --font-title:"Lilita One","Comfortaa","Arial Rounded MT Bold",Georgia,serif;
+  --font-ui:"Nunito","Comfortaa","Trebuchet MS",Verdana,system-ui,sans-serif;
   --font-keys:Georgia,"Times New Roman",serif;
   --grain:none;
   --pop:cubic-bezier(.3,1.4,.5,1);
@@ -786,4 +786,26 @@ body.is-student.show-teacher .teacher-only{display:block}
 #assistantDetails input[type="text"]{
   width:100%;padding:8px 10px;border:2px solid #b07a45;border-radius:8px;
   background:#fff;background-color:#fff;color:#2a1608;font:inherit;font-size:13px;
+}
+
+/* ---------- Word language (non-English sets) ---------- */
+.lang-fld{display:flex;flex-direction:column;gap:4px;font-weight:800;color:#2a1608;font-size:14px}
+.lang-fld select{font:inherit;font-weight:700;color:#2a1608;background-color:#fff;border:2px solid #b07a45;border-radius:8px;padding:8px 10px;max-width:420px}
+.lang-note{margin:4px 0 0;padding:8px 12px;border-left:4px solid #2e9e4f;background-color:#e8f6eb;color:#2a1608;font-weight:600;font-size:14px;border-radius:0 8px 8px 0}
+.lang-note.is-warn{border-left-color:#8f1414;background-color:#fdecea;font-weight:700}
+.lang-note.is-info{border-left-color:#e0a21c;background-color:#fff3d6}
+.lang-note[hidden]{display:none!important}
+.voice-note{margin:8px 0 0;padding:8px 12px;border-left:4px solid #e0a21c;background-color:#fff3d6;color:#2a1608;font-weight:700;border-radius:0 8px 8px 0}
+.voice-note[hidden]{display:none!important}
+.keyboard.kb-intl .key{font-family:var(--font-ui);font-weight:800;text-transform:none}
+.keyboard.kb-intl .krow.mid{margin-inline:3%}
+.keyboard.kb-intl .krow.wide,.keyboard.kb-intl .krow.spec{gap:clamp(4px,.8vw,8px);margin-inline:0}
+.keyboard.kb-intl .key.spec{background:linear-gradient(180deg,#f3d29c 0%,#dcae6b 55%,#bb8a4c 100%);background-color:#dcae6b;color:#3b2314}
+.mem-word.intl{letter-spacing:0}
+@media (max-width:420px){
+  .keyboard.kb-intl{gap:5px}
+  .keyboard.kb-intl .krow{gap:3px}
+  .keyboard.kb-intl .krow.mid{margin-inline:2%}
+  .keyboard.kb-intl .key{font-size:1rem;border-radius:7px}
+  .keyboard.kb-intl .key.fn,.keyboard.kb-intl .key.hint{font-size:.85rem}
 }
