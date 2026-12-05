@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2b1d55">
+  <meta name="description" content="Ice Fishing for Sentences — интерактивный урок английского: Present Simple, утверждения и отрицания (don't / doesn't). Academy Stars 2, Unit 2, Lesson 2.">
+  <title>Ice Fishing for Sentences — Unit 2 · Lesson 2</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%A3%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+  <a class="sr-only skip-link" href="#start">К содержанию</a>
+
+  <div class="page">
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="#start">
+          <span class="brand-mark" aria-hidden="true">🎣</span>
+          <span class="brand-text"><b>Ice Fishing for Sentences</b><span>Unit 2 · Lesson 2 · Grammar Time</span></span>
+        </a>
+        <nav class="nav" aria-label="Навигация урока">
+          <a href="#start">Старт</a>
+          <a href="#map">Карта</a>
+          <a href="#m4">Календарь</a>
+          <a href="#m5">Отчёт</a>
+          <a href="#ending">Код</a>
+          <a href="#homework">ДЗ</a>
+        </nav>
+        <div class="topbar-right">
+          <div class="progress-wrap">
+            <div class="progress-track" role="progressbar" aria-label="Прогресс урока" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+            <span class="progress-label" id="progressLabel">0 / 5</span>
+          </div>
+          <button class="btn btn-ice btn-sm" type="button" data-open-rules>Правила</button>
+          <button class="btn btn-red btn-sm" type="button" id="resetBtn">↺ Начать заново</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="wrap" id="start">
+      <div class="poster-frame">
+        <picture>
+          <source type="image/webp" srcset="images/hero.webp">
+          <img src="images/hero.jpg" width="1152" height="864" alt="Постер урока Ice Fishing for Sentences: деревянная заснеженная вывеска, мальчик-детектив в красном пальто и клетчатой шапке с лупой, Капитан Фрост с белой бородой в синей вязаной шапке рыбачит на табурете, белая сова Оливия, бревенчатый домик с гирляндами и ёлкой, две проруби из ледяных блоков со светящимися золотыми рыбками.">
+        </picture>
+      </div>
+
+      <div class="sign-card">
+        <p class="micro">Academy Stars 2 · Unit 2, Lesson 2 · Grammar Time · Present Simple: утверждения и отрицания</p>
+        <h1>Вечер перед Рождеством. Вьюга перемешала предложения!</h1>
+        <div class="captain-say">
+          <span class="face" aria-hidden="true">🎅</span>
+          <div>
+            <p class="who">Капитан Фрост:</p>
+            <p class="en-quote" lang="en">“<span id="introEn"></span>”</p>
+            <button class="btn btn-ice btn-sm" type="button" id="introListen">🔊 Слушать</button>
+          </div>
+        </div>
+        <p>Ты — детектив. В двух прорубях плавают рыбки-предложения: верные светятся, а ошибочные тают. Выбери нужную удочку, поймай все верные рыбки, собери снежный календарь на неделю и сам составь отчёт для Капитана Фроста и совы Оливии.</p>
+        <div class="goal"><b>Цель:</b> пройти 5 миссий на ледяной карте и получить код рыбака. Английские фразы звучат только по кнопке «🔊».</div>
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="#howto">Дальше</a>
+          <button class="btn btn-ice" type="button" data-open-rules>Книга правил</button>
+          <a class="btn btn-ice" href="#homework">Домашнее задание</a>
+        </div>
+        <div class="hero-facts">
+          <span class="fact">I / we / they + play</span>
+          <span class="fact">he / she / it + plays</span>
+          <span class="fact">don't / doesn't</span>
+          <span class="fact">5 миссий + ДЗ</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap panel" id="howto" aria-labelledby="howto-title">
+      <h2 id="howto-title">Как играть</h2>
+      <div class="how">
+        <article class="how-card"><div class="num">1</div><h3>Выбери удочку</h3><p>Голубая — для <b lang="en">I / we / they</b>, золотая — для <b lang="en">he / she / it</b>.</p></article>
+        <article class="how-card"><div class="num">2</div><h3>Лови верные рыбки</h3><p>Нажимай на верные предложения. Ошибочная рыбка растает, а сова Оливия объяснит по-русски, где ошибка.</p></article>
+        <article class="how-card"><div class="num">3</div><h3>Собери календарь и отчёт</h3><p>Разложи льдинки по дням недели, потом сам составь предложения из слов и произнеси их вслух.</p></article>
+      </div>
+      <a class="btn btn-gold" href="#map">К карте</a>
+    </section>
+
+    <section class="wrap panel" id="map" aria-labelledby="map-title">
+      <h2 id="map-title">Ледяная карта</h2>
+      <p class="hint-ru">Миссии открыты все сразу, но лучше идти по порядку. Пройденная станция загорается золотом.</p>
+      <ol class="rail" id="rail"></ol>
+    </section>
+
+    <section class="wrap mission" id="m1" aria-labelledby="m1-title"></section>
+    <figure class="wrap fig" data-fig="cabin"></figure>
+    <section class="wrap mission" id="m2" aria-labelledby="m2-title"></section>
+    <figure class="wrap fig" data-fig="kitchen"></figure>
+    <section class="wrap mission" id="m3" aria-labelledby="m3-title"></section>
+    <figure class="wrap fig" data-fig="deck"></figure>
+
+    <section class="wrap mission" id="m4" aria-labelledby="m4-title">
+      <div class="mission-head">
+        <span class="badge">Миссия 4 из 5</span>
+        <h2 id="m4-title">Снежный календарь</h2>
+        <p>Нажми на льдинку-предложение, потом на нужный день недели (или перетащи её мышкой). Смотри на день в конце фразы: <span lang="en">on Monday, on Tuesday…</span> Осторожно: среди льдинок есть ошибочные и без дня — их в календарь не кладём.</p>
+      </div>
+      <div class="cal-pool" id="calPool" aria-label="Льдинки-предложения"></div>
+      <div class="cal-board">
+        <h3 lang="en">🎄 Captain Frost's Christmas Week 🎄</h3>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+      <div class="fb" id="fb-m4" aria-live="polite"></div>
+    </section>
+    <figure class="wrap fig" data-fig="lake"></figure>
+
+    <section class="wrap mission" id="m5" aria-labelledby="m5-title">
+      <div class="mission-head">
+        <span class="badge">Миссия 5 из 5</span>
+        <h2 id="m5-title">Отчёт детектива: зажги неделю</h2>
+        <p>Составь каждое предложение сам: нажимай на слова по порядку (лишние слова — ловушки). Когда предложение верное, нажми 🔊, повтори вслух и нажми «Я сказал(а) вслух», чтобы плитка загорелась.</p>
+      </div>
+      <div class="build-list" id="buildList"></div>
+      <p class="lit-count">Зажжено плиток: <b id="litCount">0 / 7</b></p>
+    </section>
+
+    <section class="wrap panel ending" id="ending" aria-labelledby="ending-title">
+      <h2 id="ending-title">Код рыбака</h2>
+      <div id="endingBox"></div>
+      <div class="reflection" id="reflection">
+        <h3>Рефлексия</h3>
+        <label for="refl1" id="lblRefl1"></label>
+        <textarea id="refl1" rows="2"></textarea>
+        <label for="refl2" id="lblRefl2"></label>
+        <textarea id="refl2" rows="2"></textarea>
+        <p class="lbl">Оцени свою детективную рыбалку:</p>
+        <div class="stars-rate" id="starsRate" role="radiogroup" aria-label="Оценка от 1 до 5"></div>
+        <div class="can-list" id="canList"></div>
+        <p class="saved-note" id="reflSaved" hidden>Сохранено в этом браузере.</p>
+      </div>
+    </section>
+
+    <section class="wrap panel homework" id="homework" aria-labelledby="hw-title">
+      <h2 id="hw-title">Домашнее задание: Winter Detective</h2>
+      <p class="hint-ru">Три задания разного формата. Проверяй себя кнопкой «Check». Подсказки на русском появляются после ошибки.</p>
+      <div class="hw-task" id="hw1"></div>
+      <div class="hw-task" id="hw2"></div>
+      <div class="hw-task" id="hw3"></div>
+      <div class="hw-actions">
+        <button class="btn btn-gold" type="button" id="hwCopy">Скопировать результаты</button>
+        <button class="btn btn-ice" type="button" id="hwPrint">Печать / PDF</button>
+      </div>
+    </section>
+
+    <footer class="wrap foot"><p>Ice Fishing for Sentences · Academy Stars 2 · Unit 2 Lesson 2 · © @gamify_guru</p></footer>
+  </div>
+
+  <div class="modal" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rules-title" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="rules-title">📖 Книга правил</h2>
+        <button class="btn btn-ice btn-sm" type="button" data-close-rules aria-label="Закрыть">✕</button>
+      </div>
+      <div class="rule-tabs" id="ruleTabs" role="tablist"></div>
+      <div class="rule-body" id="ruleBody"></div>
+      <button class="btn btn-gold" type="button" data-close-rules>Понятно, возвращаемся к рыбалке! 🎣</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="../_shared/watermark.js" data-mode="bar" data-position="bottom" defer></script>
+</body>
+</html>
