@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf0">
+  <meta name="description" content="Mystery at the Ice Rink — детективный урок английского: Past Simple, usually vs now (Present Simple и Present Continuous), притяжательные формы.">
+  <title>Mystery at the Ice Rink | Grade 5 English Lesson</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9B%B8%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="sr-only skip-link" href="#story">К содержанию</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-logo" href="#story">Mystery at the Ice Rink</a>
+      <nav class="site-nav" aria-label="Навигация урока">
+        <a href="#story">История</a>
+        <a href="#characters">Герои</a>
+        <a href="#route">Карта</a>
+        <a href="#grammar">Грамматика</a>
+        <a href="#m1">Станции</a>
+        <a href="#m5">Обвинение</a>
+        <a href="#badge">Значок</a>
+        <a href="#homework">ДЗ</a>
+      </nav>
+      <div class="header-actions">
+        <span class="mini-progress" id="progressLabel" aria-live="polite">0 / 5</span>
+        <button class="hbtn" type="button" id="printBtn">🖨 Печать</button>
+        <button class="hbtn hbtn-red" type="button" id="resetBtn">↺ Начать заново</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="book">
+    <section class="paper-page" id="story" aria-labelledby="story-title">
+      <div class="page-meta"><span>MYSTERY AT THE ICE RINK</span><i>The story</i><span>BRIEFING</span></div>
+      <figure class="group-photo">
+        <picture><source type="image/webp" srcset="images/group.webp"><img src="images/group.jpg" width="1280" height="720" alt="Все четыре героя урока на вечернем рождественском катке: Ice Queen Ella в голубом платье, хоккеист Макс с клюшкой, Зои в очках с кружкой какао и тренер мистер Фрост со свистком и планшетом. Гирлянды, фонари, бревенчатое кафе, заснеженные ели."></picture>
+        <figcaption>Ella, Max, Zoe и Mr Frost на рождественском катке</figcaption>
+      </figure>
+      <div class="photo-strip" id="photoStrip"></div>
+      <h1 class="page-title story-title" id="story-title">The night the skates vanished</h1>
+      <div class="story-card">
+        <h2>A Christmas show, a missing pair of skates</h2>
+        <div id="storyText" lang="en"></div>
+        <button class="btn btn-gold btn-sm" type="button" id="storyListen">🔊 Слушать историю</button>
+      </div>
+      <p class="ru-lead">Сегодня ты — юный детектив. Пропали коньки чемпионки Эллы, а шоу вот-вот начнётся. Пройди три станции: <b>Alibi Room</b> (что они делали вчера — Past Simple), <b>CCTV Room</b> (что они делают обычно и прямо сейчас) и <b>Evidence Table</b> (чьи это вещи — 's, s' и his / hers / theirs). Потом назови виновника и докажи это по-английски. Английские фразы звучат только по кнопке 🔊.</p>
+      <span class="section-label">YOUR MISSION</span>
+      <div class="mission-grid" id="missionGrid"></div>
+      <a class="chapter-link" href="#characters">MEET THE CHARACTERS →</a>
+    </section>
+
+    <section class="paper-page" id="characters" aria-labelledby="char-title">
+      <div class="page-meta"><span>MYSTERY AT THE ICE RINK</span><i>The people</i><span>CHARACTERS</span></div>
+      <h2 class="page-title" id="char-title">Meet the characters</h2>
+      <p class="page-subtitle">Прочитай имена, роли и цитаты героев. Их голоса будут звучать на каждой станции — нажми 🔊.</p>
+      <div class="character-grid" id="charGrid"></div>
+    </section>
+
+    <section class="paper-page" id="route" aria-labelledby="route-title">
+      <div class="page-meta"><span>MYSTERY AT THE ICE RINK</span><i>The route</i><span>MAP</span></div>
+      <h2 class="page-title" id="route-title">Map of the ice rink</h2>
+      <p class="page-subtitle">Три станции и одно обвинение. Проходи их по порядку — трекер улик отмечается сам, когда задание выполнено. Нажми на станцию, чтобы перейти к ней.</p>
+      <div class="rink-map">
+        <div class="map-caption">CHRISTMAS ICE RINK / TONIGHT</div>
+        <div class="map-show"><span>THE SHOW STARTS HERE</span><strong>The Ice &amp; the Skate Rack</strong></div>
+        <div class="map-grid" id="mapGrid"></div>
+      </div>
+      <div class="tracker-board">
+        <div class="tracker-heading"><span>DETECTIVE CLUE TRACKER</span><strong id="trackerCount">0 / 5 filed</strong></div>
+        <div class="tracker-grid" id="tracker"></div>
+      </div>
+    </section>
+
+    <section class="paper-page" id="grammar" aria-labelledby="grammar-title">
+      <div class="page-meta"><span>MYSTERY AT THE ICE RINK</span><i>Grammar helpers</i><span>PAGES 6-7</span></div>
+      <h2 class="page-title" id="grammar-title">Grammar helpers</h2>
+      <p class="page-subtitle">Держи эти подсказки открытыми во время расследования. Возвращайся сюда, когда улика превращается в предложение.</p>
+      <div class="grammar-grid" id="grammarGrid"></div>
+    </section>
+
+    <section class="paper-page mission" id="m1" aria-labelledby="m1-title"></section>
+    <figure class="fig" id="fig-afterM1"></figure>
+    <section class="paper-page mission" id="m2" aria-labelledby="m2-title"></section>
+    <figure class="fig" id="fig-afterM2"></figure>
+    <section class="paper-page mission" id="m3" aria-labelledby="m3-title"></section>
+    <figure class="fig" id="fig-afterM3"></figure>
+    <section class="paper-page mission" id="m4" aria-labelledby="m4-title"></section>
+    <figure class="fig" id="fig-afterM4"></figure>
+    <section class="paper-page mission" id="m5" aria-labelledby="m5-title"></section>
+
+    <section class="paper-page" id="badge" aria-labelledby="badge-title">
+      <div class="page-meta"><span>MYSTERY AT THE ICE RINK</span><i>Badge</i><span>CASE CLOSED</span></div>
+      <h2 class="page-title" id="badge-title">Your detective badge</h2>
+      <div id="badgeBox"></div>
+      <div class="reflection">
+        <h3>Рефлексия</h3>
+        <label class="lbl" for="refl1" id="refl1Label"></label>
+        <textarea class="field" id="refl1" rows="2"></textarea>
+        <label class="lbl" for="refl2" id="refl2Label"></label>
+        <textarea class="field" id="refl2" rows="2"></textarea>
+        <p class="lbl">Оцени своё расследование:</p>
+        <div class="stars" id="starsRate" role="radiogroup" aria-label="Оценка урока"></div>
+        <div class="can-list" id="canList"></div>
+        <p class="saved-note" id="reflSaved" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="paper-page" id="homework" aria-labelledby="hw-title">
+      <div class="page-meta"><span>MYSTERY AT THE ICE RINK</span><i>Homework</i><span>PAGE 14</span></div>
+      <h2 class="page-title" id="hw-title">Homework</h2>
+      <p class="page-subtitle">Два задания разного формата. Проверяй себя кнопкой «Check» — подсказки по-русски появятся после ошибки.</p>
+      <div class="hw-task" id="hw1"></div>
+      <div class="hw-task" id="hw2"></div>
+      <div class="actions">
+        <button class="btn btn-ghost" type="button" id="hwCopy">📋 Скопировать отчёт для учителя</button>
+        <p class="saved-note" id="hwCopyNote" aria-live="polite"></p>
+      </div>
+    </section>
+    <footer class="foot">Mystery at the Ice Rink · Grade 5 · Past Simple · Usually vs now · Possessives · <a href="#story">Наверх ↑</a></footer>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="../_shared/watermark.js" data-mode="bar" data-position="bottom" defer></script>
+</body>
+</html>
