@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183a2d">
+  <meta name="description" content="The Frozen Library Pages — интерактивный урок письма: Mind Map (Beginning, Middle, End), was / were и sequence words. Academy Stars 3, Unit 3, Lesson 7.">
+  <title>The Frozen Library Pages — Unit 3 · Lesson 7</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="room" aria-hidden="true"></div>
+  <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+  <a class="sr-only skip-link" href="#start">К содержанию</a>
+
+  <div class="page">
+    <header class="topbar">
+      <div class="lights" aria-hidden="true"></div>
+      <div class="wrap topbar-in">
+        <a class="brand" href="#start">
+          <span class="brand-mark" aria-hidden="true">📖</span>
+          <span class="brand-text"><b>The Frozen Library Pages</b><span>Unit 3 · Lesson 7 · Writing</span></span>
+        </a>
+        <nav class="nav" aria-label="Навигация урока">
+          <a href="#start">Старт</a>
+          <a href="#map">Карта</a>
+          <a href="#m3">Was / were</a>
+          <a href="#m5">История</a>
+          <a href="#ending">Код</a>
+          <a href="#homework">ДЗ</a>
+        </nav>
+        <div class="topbar-right">
+          <div class="progress-wrap">
+            <div class="progress-track" role="progressbar" aria-label="Прогресс урока" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+            <span class="progress-label" id="progressLabel">0 / 5</span>
+          </div>
+          <button class="btn btn-frost btn-sm" type="button" data-open-rules>Правила</button>
+          <button class="btn btn-red btn-sm" type="button" id="resetBtn">↺ Начать заново</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="wrap" id="start">
+      <div class="poster-frame">
+        <picture>
+          <source type="image/webp" srcset="images/hero.webp">
+          <img src="images/hero.jpg" width="1152" height="864" alt="Постер урока The Frozen Library Pages: зелёная лента с золотыми буквами, уютная старая библиотека с книжными полками и гирляндами, высокое арочное окно с ёлкой и заснеженной деревней, часы на стене показывают шесть. Девушка с рыжеватым пучком, в зелёном шарфе и красном свитере держит латунный фонарь над замёрзшей книгой на ледяном подносе, кудрявый мальчик в сером свитере рисует ледяную карту истории, рядом сидит мышка в красной шапке Санты.">
+        </picture>
+      </div>
+
+      <div class="panel intro-card">
+        <p class="micro">Academy Stars 3 · Unit 3, Lesson 7 · Writing · Mind Map, was / were, sequence words</p>
+        <h1>Сочельник. Последние страницы примёрзли к столу!</h1>
+        <div class="say-card">
+          <span class="face" aria-hidden="true">🏮</span>
+          <div>
+            <p class="who">Мисс Айви, библиотекарь:</p>
+            <p class="en-quote" lang="en">“<span id="introEn"></span>”</p>
+            <button class="btn btn-frost btn-sm" type="button" id="introListen">🔊 Слушать</button>
+          </div>
+        </div>
+        <p>В шесть часов библиотека открывает рождественский час чтения, но последние страницы истории замёрзли. Ты — <b lang="en">Story Builder</b>, мастер историй. Вместе с мисс Айви и мышкой в красной шапке составь карту истории, выбери героя, отогрей слова <b lang="en">was / were</b>, расставь события по порядку и напиши свою историю.</p>
+        <div class="goal"><b>Цель:</b> пройти 5 миссий на карте библиотеки, написать историю из 6–8 предложений и получить код. Английские фразы звучат только по кнопке «🔊».</div>
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="#howto">Дальше</a>
+          <button class="btn btn-frost" type="button" data-open-rules>Карточки-правила</button>
+          <a class="btn btn-frost" href="#homework">Домашнее задание</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap panel" id="howto" aria-labelledby="howto-title">
+      <h2 id="howto-title">Как проходить урок</h2>
+      <ol class="how">
+        <li><b>Читай задание по-русски.</b> Английский текст — это материал урока, его можно послушать по 🔊.</li>
+        <li><b>Ошибся — не страшно.</b> После ошибки появится подсказка «почему», исправь и попробуй ещё раз.</li>
+        <li><b>Пиши сам.</b> Свои предложения ты пишешь по-английски, страница проверит длину, was / were и слова-подсказки.</li>
+        <li><b>Прогресс сохраняется</b> на этом устройстве. Кнопка «↺ Начать заново» всё очистит и перемешает задания.</li>
+      </ol>
+    </section>
+
+    <section class="wrap panel" id="map" aria-labelledby="map-title">
+      <h2 id="map-title">Карта библиотеки</h2>
+      <p>Каждая миссия растапливает иней на окне. Нажми на станцию, чтобы перейти к ней.</p>
+      <ol class="rail" id="rail"></ol>
+    </section>
+
+    <section class="wrap panel mission" id="m1" aria-labelledby="m1-title"></section>
+    <figure class="wrap fig" id="fig-afterM1"></figure>
+    <section class="wrap panel mission" id="m2" aria-labelledby="m2-title"></section>
+    <figure class="wrap fig" id="fig-afterM2"></figure>
+    <section class="wrap panel mission" id="m3" aria-labelledby="m3-title"></section>
+    <figure class="wrap fig" id="fig-afterM3"></figure>
+    <section class="wrap panel mission" id="m4" aria-labelledby="m4-title"></section>
+    <figure class="wrap fig" id="fig-afterM4"></figure>
+    <section class="wrap panel mission" id="m5" aria-labelledby="m5-title"></section>
+
+    <section class="wrap panel" id="ending" aria-labelledby="ending-title">
+      <h2 id="ending-title">Час чтения: код</h2>
+      <div id="endingBox"></div>
+      <div class="reflection" id="reflection">
+        <h3>Рефлексия</h3>
+        <label class="lbl" for="refl1" id="refl1Label"></label>
+        <textarea class="field" id="refl1" rows="2"></textarea>
+        <label class="lbl" for="refl2" id="refl2Label"></label>
+        <textarea class="field" id="refl2" rows="2"></textarea>
+        <p class="lbl">Оцени свою работу Story Builder:</p>
+        <div class="stars" id="starsRate" role="radiogroup" aria-label="Оценка урока"></div>
+        <div class="can-list" id="canList"></div>
+        <p class="saved-note" id="reflSaved" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="wrap panel" id="homework" aria-labelledby="homework-title">
+      <h2 id="homework-title">Домашнее задание: <span lang="en">Three story challenges</span></h2>
+      <p>Три задания разного формата. Проверяй себя кнопкой «Check». Подсказки по-русски появляются после ошибки.</p>
+      <div class="hw-task" id="hwA"></div>
+      <div class="hw-task" id="hwB"></div>
+      <div class="hw-task" id="hwC"></div>
+      <div class="hw-actions">
+        <button class="btn btn-frost" type="button" id="hwCopy">📋 Скопировать отчёт для учителя</button>
+        <button class="btn btn-frost" type="button" id="hwPrint">🖨 Распечатать</button>
+        <p class="saved-note" id="hwCopyNote" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <footer class="foot wrap">Academy Stars 3 · Unit 3 · Lesson 7 · Writing · <a href="#start">Наверх ↑</a></footer>
+  </div>
+
+  <div class="modal" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head"><h2 id="rulesTitle">Карточки-правила</h2><button class="btn btn-frost btn-sm" type="button" id="rulesClose" aria-label="Закрыть">✕</button></div>
+      <div class="rule-tabs" id="ruleTabs" role="tablist"></div>
+      <div class="rule-body" id="ruleBody"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="../_shared/watermark.js" data-mode="bar" data-position="bottom" defer></script>
+</body>
+</html>
