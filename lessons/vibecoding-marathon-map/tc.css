@@ -1,0 +1,18 @@
+/* TutorCall additions on top of the original arena styles (styles.css is unchanged) */
+html,body{background:#0b0820}
+body{padding-bottom:44px}
+.tc-reset{margin-left:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s}
+.tc-reset:hover,.tc-reset:focus-visible{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5)}
+.tc-done{margin-left:10px;color:#6ee7b7;font-weight:700;white-space:nowrap}
+:focus-visible{outline:2px solid #f0abfc;outline-offset:3px}
+/* The goal badge sat on top of island 5 in the original; move it to the bottom-right corner, opposite the hint */
+.tc-goal{top:auto!important;bottom:16px}
+/* Phone: the original map clipped island 1 off the left edge and the goal badge covered island 3 */
+@media (max-width:640px){
+  .tc-island{scale:.84}
+  .tc-i1{left:24%!important}
+  .tc-i3{left:50%!important}
+  .tc-i5{left:83%!important}
+  .tc-goal{bottom:58px;right:12px}
+}
+footer.text-center{color:rgba(255,255,255,.62)}
