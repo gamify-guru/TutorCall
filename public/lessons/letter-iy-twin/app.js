@@ -601,6 +601,31 @@ function Fd() {
   }, []), r
 }
 
+function TClive(r, z) {
+  const [S, x] = pt.useState(() => aa(r, z));
+  return pt.useEffect(() => {
+    const A = (T) => { if (!T || !T.detail || T.detail === r) x(aa(r, z)) };
+    return window.addEventListener("tcstore", A), () => window.removeEventListener("tcstore", A)
+  }, [r]), S
+}
+
+function TCfinalItems() {
+  const ids = Vp.map((e) => e.id), types = Vp.map((e) => e.type).join();
+  const ok = (o) => Array.isArray(o) && o.length === ids.length && ids.every((d) => o.includes(d));
+  const A = TCload();
+  let o = A.__finalOrder;
+  if (!ok(o)) {
+    let g = 0;
+    do {
+      o = ids.slice();
+      for (let k = o.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [o[k], o[j]] = [o[j], o[k]] }
+      g++
+    } while (g < 500 && (o.some((d, k) => d === ids[k]) || o.map((d) => Vp.find((e) => e.id === d).type).join() === types));
+    A.__finalOrder = o, TCsave(A)
+  }
+  return o.map((d) => Vp.find((e) => e.id === d))
+}
+
 function Np() {
   if (!window.confirm("Начать урок заново? Весь прогресс по делу «I / Y» будет удалён, карточки перемешаются, озвучка остановится.")) return;
   try {
@@ -1397,7 +1422,8 @@ function Me(r, z) {
   });
   return pt.useEffect(() => {
     const A = TCload();
-    A[r] = S, TCsave(A)
+    A[r] = S, TCsave(A);
+    try { window.dispatchEvent(new CustomEvent("tcstore", { detail: r })) } catch {}
   }, [r, S]), [S, x]
 }
 
@@ -2551,10 +2577,10 @@ const $p = [{
 }];
 
 function t1() {
-  const [r] = Me("letterIY_final", {
+  const r = TClive("letterIY_final", {
     answers: {},
     checked: !1
-  }), [z, S] = Me("letterIY_reflection", {}), x = r.checked;
+  }), [z, S] = Me("letterIY_reflection", {}), x = r.checked, TCfi = pt.useMemo(TCfinalItems, []);
   return i.jsx("section", {
     id: "final",
     className: "relative py-14 sm:py-20",
@@ -2566,7 +2592,7 @@ function t1() {
           children: [i.jsx("div", {
             children: i.jsx(tj, {
               storageKey: "letterIY_final",
-              items: Vp,
+              items: TCfi,
               stepLabel: "Этап 7 · Финальная миссия",
               title: "Открой калитку I/Y",
               subtitle: "Шпаргалки больше нет. Прочитай карточку вслух, найди слово с I или Y и назови его маску — раскрась в нужный цвет. Порядок выбираешь сам.",
