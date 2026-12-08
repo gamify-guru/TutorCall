@@ -1,0 +1,67 @@
+/* TutorCall additions on top of the original arena stylesheet (styles.css is byte-for-byte the arena <style> block) */
+/* Russian text: DM Sans and Libre Caslon have no Cyrillic, so give the browser a close sans/serif fallback */
+/* Cyrillic glyphs come from the vendored Inter / PT Serif faces declared in fonts/fonts.css */
+[hidden] { display: none !important; }
+
+/* the @gamify_guru bottom bar (36px) must not cover the fixed controls */
+.toast { bottom: 52px; }
+.site-footer { padding-bottom: 40px; }
+@media (max-width: 650px) {
+  .grammar-fab { bottom: 50px; }
+  .toast { bottom: 108px; }
+  .footer-inner { padding-bottom: 110px; }
+}
+
+.tc-hero-ru { margin-top: 10px !important; color: #e8e2cf !important; font-size: 14px !important; line-height: 1.65 !important; }
+@media (max-width: 650px) { .tc-hero-ru { font-size: 12.5px !important; } }
+
+/* audio players */
+.note-button .tc-play-icon, .tc-listen .tc-play-icon { display: inline-flex; }
+.note-button.play.is-playing { border-color: var(--gold); background: var(--gold); color: var(--night); }
+.note-button.play.is-playing svg { fill: var(--night); }
+.note-button:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+.tc-listen { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; margin-left: 6px; padding: 2px 10px; border: 1px solid rgba(228, 202, 153, .45); background: rgba(223, 183, 121, .1); color: #f2e7d0; font-size: 11px; font-weight: 700; vertical-align: middle; transition: background .2s ease, border-color .2s ease; }
+.tc-listen:hover { border-color: var(--gold); background: rgba(223, 183, 121, .2); }
+.tc-listen svg { width: 11px; height: 11px; fill: var(--gold); }
+.tc-listen.is-playing { background: var(--gold); border-color: var(--gold); color: var(--night); }
+.tc-listen.is-playing svg { fill: var(--night); }
+.tc-mini-players { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.tc-mini-players .tc-listen { margin-left: 0; min-height: 38px; }
+
+/* feedback */
+.tc-why { margin: 10px 0 0; padding: 8px 11px; border-left: 2px solid var(--red); background: rgba(151, 76, 63, .16); color: #f1c6ba; font-size: 13px; line-height: 1.55; }
+.option.is-picked { border-color: var(--gold); background: rgba(223, 183, 121, .14); color: var(--cream); }
+.question-row.is-done .answer-status { color: var(--gold); }
+.tc-ru-inline { display: block; margin-top: 4px; color: #b8c0b3; font-size: 13px; }
+.tc-ru-line { margin: -4px 0 12px; color: #b8c0b3; font-size: 13px; line-height: 1.5; }
+
+/* typing */
+.tc-input { display: block; width: 100%; margin-top: 10px; padding: 10px 12px; border: 1px solid rgba(223, 183, 121, .42); background: rgba(231, 218, 193, .06); color: var(--cream); font: inherit; font-size: 15px; line-height: 1.5; resize: vertical; }
+.tc-input::placeholder, .tc-gap::placeholder { color: #8f9d91; }
+.tc-input:focus, .tc-gap:focus, .tc-select:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
+.tc-gap { display: inline-block; width: 128px; margin: 0 4px; padding: 2px 6px; border: 0; border-bottom: 1px solid var(--gold); background: rgba(231, 218, 193, .07); color: #f7dfac; font: inherit; text-align: center; }
+.tc-bank { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.tc-bank > span { color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.tc-bank-top { margin: 0 0 22px; }
+.tc-check-row { margin-top: 20px; }
+.tc-match { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.tc-match b { color: #ffedca; font-weight: 600; }
+.tc-select { min-height: 40px; min-width: 170px; padding: 6px 10px; border: 1px solid rgba(223, 183, 121, .45); background: #1c3028; color: var(--cream); font: inherit; font-size: 14px; }
+
+/* ending code + reflection */
+.tc-code { display: flex; flex-direction: column; gap: 6px; max-width: 420px; margin: 0 0 30px; padding: 18px 20px; border: 1px solid var(--gold); background: rgba(223, 183, 121, .1); }
+.tc-code span { color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.tc-code strong { color: #fff4dc; font: 400 38px/1.05 "Libre Caslon Display", Georgia, serif; letter-spacing: .02em; }
+.tc-code small { color: #c5cbbc; font-size: 12px; }
+.tc-code.is-locked strong { color: #8f9d91; }
+.tc-reflect { margin: 0 0 30px; padding-top: 6px; }
+.tc-reflect h4 { margin: 0 0 6px !important; font-size: 34px !important; }
+.tc-reflect label { display: block; margin-top: 14px; color: #e5e4d7; font-size: 14px; }
+.tc-lbl { margin: 16px 0 6px; color: #e5e4d7; font-size: 14px; }
+.tc-stars { display: flex; gap: 6px; }
+.tc-stars button { width: 44px; height: 44px; border: 1px solid rgba(223, 183, 121, .4); background: transparent; color: #8f9d91; font-size: 22px; line-height: 1; }
+.tc-stars button.on { color: var(--gold); border-color: var(--gold); }
+@media (max-width: 650px) {
+  .tc-gap { width: 110px; }
+  .tc-code strong { font-size: 30px; }
+}
