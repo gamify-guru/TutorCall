@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14100C">
+<title>The Castle Ghost Who Forgot Christmas — Unit 9, Lesson 6</title>
+<meta name="description" content="Интерактивный урок английского языка: Past Simple to be — вопросы и короткие ответы. Уровень A1, 7–9 лет. Добрый призрак Sir Frosty забыл Рождество — помоги ему вспомнить маршрут.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%91%BB%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/nunito-latin-5.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="images/hero.webp" as="image">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tc.css">
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="37" height="37" rx="9" fill="#1D4432" stroke="#E6B45C" stroke-width="1.6"/>
+        <path d="M20 8c-4.6 0-8 3.4-8 7.7 0 2.4 1.1 4.2 2.5 5.8.7.8 1 1.4 1 2.5v4.2c0 1 .9 1.7 1.9 1.3l1.5-.6 1.3.9c.4.3 1 .3 1.4 0l1.3-.9 1.5.6c1 .4 1.9-.3 1.9-1.3v-4.2c0-1.1.3-1.7 1-2.5 1.4-1.6 2.5-3.4 2.5-5.8C28 11.4 24.6 8 20 8z" fill="#BFE0F5" opacity=".92"/>
+        <circle cx="17.2" cy="16.6" r="1.5" fill="#241A12"/><circle cx="22.8" cy="16.6" r="1.5" fill="#241A12"/>
+      </svg>
+      <div>
+        <b>The Castle Ghost</b>
+        <span>Unit 9 · Lesson 6 · A1</span>
+      </div>
+    </div>
+    <button class="tbtn" id="openRules" type="button">🕯️ Question Cards</button>
+    <a class="tbtn ghost" href="#homework">🎁 Домашняя миссия</a>
+    <button class="tbtn ghost" id="resetBtn" type="button">↺ Начать заново</button>
+    <div class="keymeter" title="Собранные ключи">
+      <span class="lbl">Keys</span>
+      <span class="keydot" data-k="1"></span><span class="keydot" data-k="2"></span>
+      <span class="keydot" data-k="3"></span><span class="keydot" data-k="4"></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO PLATE ============ -->
+<section class="hero" id="top">
+  <h1 class="sr-only">The Castle Ghost Who Forgot Christmas — Unit 9, Lesson 6: Past Simple to be — вопросы и короткие ответы</h1>
+  <div class="plate tc-plate">
+    <img id="heroImg" src="images/hero.webp" width="1152" height="864" alt="Баннер «The Castle Ghost Who Forgot Christmas»: уютный зал замка в стиле 3D-мультфильма. Пухлый голубой призрак в колпаке Санты растерянно держит подарок; на стене портреты улыбающейся королевы с розой и хмурого бородатого капитана-пирата; на подоконнике пушистый белый кот; свечи, гирлянды, подарки, карта замка на пергаменте и заснеженная деревня за готическим окном.">
+    <canvas id="snow" aria-hidden="true"></canvas>
+  </div>
+
+  <div class="hero-copy">
+    <div class="rv">
+      <div class="smallcaps">Unit 9 · Lesson 6 · Language in Use</div>
+      <div class="rule"></div>
+      <p class="hero-lead"><span class="drop">В</span>чера ночью добрый призрак <strong>Sir Frosty</strong> облетел весь замок и разложил подарки от Санты. А утром… всё забыл. Портреты на стенах всё видели, но просыпаются только от <em>правильного вопроса</em>. Кот <strong>Snowball</strong> видел следы на снегу.</p>
+      <p class="hero-lead">Твоя задача — опросить героев, собрать полный маршрут призрака с помощью вопросов <strong>Were you…? / Was he…?</strong> и коротких ответов — и помочь доставить последний подарок.</p>
+      <div class="tagline">
+        <span class="tag">Past Simple · to be</span>
+        <span class="tag">Questions &amp; Short answers</span>
+        <span class="tag">45 minutes</span>
+        <span class="tag">A1 · ages 7–9</span>
+        <span class="tag">Classroom + Homework</span>
+      </div>
+    </div>
+    <aside class="hero-note rv">
+      <h3>Как работать с уроком</h3>
+      <ul>
+        <li><strong>5 миссий</strong> в классе — от разминки до финального подарка, потом <strong>Домашняя миссия</strong>.</li>
+        <li>За миссии 1–4 — <strong>ключ</strong> и оживший портрет (0/4 → 4/4).</li>
+        <li>Кнопка <strong>Question Cards</strong> с правилами всегда вверху — открой в любой момент.</li>
+        <li>Ошибаться можно: после ошибки появится объяснение <strong>почему</strong>, а после второй — подсказка.</li>
+        <li>В конце — <strong>секретный код</strong> и рефлексия. Прогресс сохраняется сам.</li>
+      </ul>
+      <div class="row">
+        <button class="btn" id="startQuest" type="button">Начать Миссию 0 →</button>
+        <button class="btn sec" id="openRules2" type="button">Правила</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ BOARD ============ -->
+<div class="wrap board">
+  <aside class="rail">
+    <div class="rail-inner">
+      <h3>Castle Plan</h3>
+      <div class="sub">Карта урока · портреты оживают по мере сбора ключей</div>
+      <nav class="tc-map" aria-label="Карта урока">
+        <a href="#mission0" data-m="m0"><span>0</span> Wake up the words</a>
+        <a href="#mission1" data-m="m1"><span>1</span> Fix the questions</a>
+        <a href="#mission2" data-m="m2"><span>2</span> The portraits</a>
+        <a href="#mission3" data-m="m3"><span>3</span> The garden &amp; the cat</a>
+        <a href="#mission4" data-m="m4"><span>4</span> The route &amp; the gift</a>
+        <a href="#homework" data-m="hw" class="tc-map-hw"><span>🎁</span> Домашняя миссия</a>
+        <a href="#finalcode" data-m="code"><span>🔑</span> Код и рефлексия</a>
+      </nav>
+      <div class="portrait" data-p="1">
+        <div class="frame"><svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#2A1B12"/><circle cx="30" cy="24" r="12" fill="#BFE0F5"/><path d="M8 60c2-16 12-24 22-24s20 8 22 24z" fill="#BFE0F5" opacity=".8"/><circle cx="25" cy="23" r="2.4" fill="#24303F"/><circle cx="35" cy="23" r="2.4" fill="#24303F"/><path d="M25 31c3 3 7 3 10 0" stroke="#24303F" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+        <div><div class="nm">Sir Frosty</div><div class="st">Статус: спит</div></div>
+      </div>
+      <div class="portrait" data-p="2">
+        <div class="frame"><svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#3A2417"/><circle cx="30" cy="24" r="11" fill="#E8C9A8"/><path d="M22 16c2-6 14-8 17 0 2-8-16-12-17 0z" fill="#5B3A22"/><path d="M10 60c2-14 11-21 20-21s18 7 20 21z" fill="#8E2233"/><circle cx="26" cy="24" r="2.2" fill="#3B2718"/><circle cx="34" cy="24" r="2.2" fill="#3B2718"/><path d="M26 31c2 2 6 2 8 0" stroke="#8B4B3C" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+        <div><div class="nm">Lady Rose</div><div class="st">Статус: спит</div></div>
+      </div>
+      <div class="portrait" data-p="3">
+        <div class="frame"><svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#2E2016"/><circle cx="30" cy="25" r="11" fill="#E0BE9B"/><path d="M14 20c8-12 26-13 33-1l-3 4H16z" fill="#221A1C"/><path d="M11 60c2-14 11-21 19-21s17 7 19 21z" fill="#221A1C"/><path d="M20 32c4 12 16 14 20 0 2 12-4 20-10 22-6-2-12-10-10-22z" fill="#EDE2D2"/><circle cx="26" cy="25" r="2.2" fill="#2A1B12"/><circle cx="34" cy="25" r="2.2" fill="#2A1B12"/></svg></div>
+        <div><div class="nm">Old Captain Bones</div><div class="st">Статус: спит</div></div>
+      </div>
+      <div class="portrait" data-p="4">
+        <div class="frame"><svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#25303B"/><ellipse cx="30" cy="34" rx="17" ry="18" fill="#FFFDF8"/><path d="M17 22l-2-12 11 7zM43 22l2-12-11 7z" fill="#FFFDF8"/><ellipse cx="24" cy="31" rx="3" ry="4" fill="#2E7D5B"/><ellipse cx="36" cy="31" rx="3" ry="4" fill="#2E7D5B"/><path d="M28 39h4l-2 2z" fill="#D98C93"/></svg></div>
+        <div><div class="nm">Snowball the Cat</div><div class="st">Статус: спит</div></div>
+      </div>
+      <div class="rail-progress">
+        <div class="smallcaps" style="color:#F1DCB0">Quest progress</div>
+        <div class="bar"><i id="progressBar"></i></div>
+        <div style="font-size:.82rem;color:#D9C6A3" id="progressText">Ключи собраны: 0 из 4</div>
+      </div>
+    </div>
+  </aside>
+
+  <div>
+    <!-- MISSION 0 -->
+    <section class="band parch" id="mission0" style="border-radius:26px">
+      <div class="tex" style="background-image:url('images/tex-102729.webp')"></div>
+      <div class="wrap">
+        <div class="mission-head rv">
+          <div class="num">0</div>
+          <div>
+            <div class="kicker">Mission 0 · Warm-up · 5–7 min</div>
+            <h2>Wake up the words</h2>
+            <p>Найди пары: английское слово → картинка-подсказка и перевод. Нажимай по очереди — сначала слово, потом его пару.</p>
+          </div>
+        </div>
+        <div class="rv">
+          <div class="chipline" id="m0Words"></div>
+          <div class="chipline" id="m0Pairs"></div>
+          <div class="feedback" id="m0Fb" aria-live="polite"></div>
+          <div class="tc-why" id="m0Why" hidden></div>
+          <div class="row"><button class="btn sec" id="m0Reset" type="button">Перемешать ещё раз</button></div>
+        </div>
+      </div>
+    </section>
+
+    <figure class="tc-divider rv" id="scene1">
+      <img src="images/d1-mixed-words.webp" width="1280" height="720" loading="lazy" alt="Пухлый голубой призрак в колпаке Санты держит подарок и растерянно чешет голову; вокруг него кружатся пустые листки пергамента. На стене спят портреты королевы с розой и бородатого капитана-пирата, белый кот смотрит с красной подушки.">
+      <figcaption><span class="smallcaps">Scene 1</span> Morning in the castle. Sir Frosty can’t remember a thing…</figcaption>
+    </figure>
+
+    <!-- MISSION 1 -->
+    <section class="band stone" id="mission1" style="border-radius:26px">
+      <div class="tex" style="background-image:url('images/tex-34860323.webp')"></div>
+      <div class="wrap">
+        <div class="mission-head rv">
+          <div class="num">1</div>
+          <div>
+            <div class="kicker">Mission 1 · Fix the questions · Key 1</div>
+            <h2>Sir Frosty mixes up the words</h2>
+            <p>Призрак говорит неправильно: <em>You were in the hall?</em> Собери 8 правильных вопросов из слов — нажимай слова по порядку. Глагол <strong>Was / Were</strong> должен стоять <strong>перед</strong> подлежащим. Осторожно: в каждом наборе есть лишние слова!</p>
+          </div>
+        </div>
+        <div class="rv" id="m1List"></div>
+        <div class="row rv">
+          <button class="btn" id="m1CheckAll" type="button">Проверить миссию</button>
+          <button class="btn sec" id="m1Next" type="button">Дальше: Миссия 2 →</button>
+        </div>
+      </div>
+    </section>
+
+    <figure class="tc-divider rv" id="scene2">
+      <img src="images/d2-portraits.webp" width="1280" height="720" loading="lazy" alt="Портреты королевы с розой и хмурого капитана-пирата ожили и выглядывают из золотых рам в волшебных искрах; призрак в колпаке Санты с подарком внимательно их слушает.">
+      <figcaption><span class="smallcaps">Scene 2</span> The portraits wake up — ask them the right questions!</figcaption>
+    </figure>
+
+    <!-- MISSION 2 -->
+    <section class="band parch" id="mission2" style="border-radius:26px">
+      <div class="tex" style="background-image:url('images/tex-6425383.webp')"></div>
+      <div class="wrap">
+        <div class="mission-head rv">
+          <div class="num">2</div>
+          <div>
+            <div class="kicker">Mission 2 · The portraits · Key 2</div>
+            <h2>Ask Lady Rose &amp; Old Captain Bones</h2>
+            <p>Портреты отвечают только короткими ответами. Выбери правильный вариант: <strong>Yes, he was. / No, he wasn't. / Yes, we were.</strong></p>
+          </div>
+        </div>
+        <div class="rv" id="m2List"></div>
+        <div class="row rv">
+          <button class="btn" id="m2CheckAll" type="button">Закончить опрос</button>
+          <button class="btn sec" id="m2Next" type="button">Дальше: Миссия 3 →</button>
+        </div>
+      </div>
+    </section>
+
+    <figure class="tc-divider rv" id="scene3">
+      <img src="images/d3-garden-footprints.webp" width="1280" height="720" loading="lazy" alt="Ночной заснеженный сад замка: белый пушистый кот лапкой показывает на цепочку больших следов на снегу, рядом удивлённо парит голубой призрак в колпаке Санты, у ёлки лежит подарок.">
+      <figcaption><span class="smallcaps">Scene 3</span> Night in the snowy garden. Whose footprints are these?</figcaption>
+    </figure>
+
+    <!-- MISSION 3 -->
+    <section class="band stone" id="mission3" style="border-radius:26px">
+      <div class="tex" style="background-image:url('images/tex-34863775.webp')"></div>
+      <div class="wrap">
+        <div class="mission-head rv">
+          <div class="num">3</div>
+          <div>
+            <div class="kicker">Mission 3 · The garden &amp; the cat · Key 3</div>
+            <h2>Snowball saw the footprints</h2>
+            <p>Кот отвечает коротко. Будь внимателен: часть вопросов — про <strong>Were there…?</strong>, часть — про <strong>Was it…?</strong>, а в некоторых нужно решить: <strong>True</strong> или <strong>False</strong>.</p>
+          </div>
+        </div>
+        <div class="rv" id="m3List"></div>
+        <div class="row rv">
+          <button class="btn" id="m3CheckAll" type="button">Показать следы</button>
+          <button class="btn sec" id="m3Next" type="button">Дальше: Финал →</button>
+        </div>
+      </div>
+    </section>
+
+    <figure class="tc-divider rv" id="scene4">
+      <img src="images/d4-castle-map.webp" width="1280" height="720" loading="lazy" alt="Призрак в колпаке Санты и белый кот склонились над старой картой замка на пергаменте с нарисованными комнатами и золотой пунктирной дорожкой маршрута; на стене портреты королевы и капитана.">
+      <figcaption><span class="smallcaps">Scene 4</span> The castle map: where was Sir Frosty last night?</figcaption>
+    </figure>
+
+    <!-- MISSION 4 -->
+    <section class="band green" id="mission4" style="border-radius:26px">
+      <div class="tex" style="background-image:url('images/tex-6296610.webp')"></div>
+      <div class="wrap">
+        <div class="mission-head rv">
+          <div class="num">4</div>
+          <div>
+            <div class="kicker">Mission 4 · Boss · Key 4</div>
+            <h2>The whole route — and the last gift</h2>
+            <p>Собери диалог с Sir Frosty по порядку, потом по подсказкам восстанови его маршрут по комнатам — и доставь последний подарок.</p>
+          </div>
+        </div>
+
+        <div class="rv">
+          <div class="smallcaps" style="color:#FFE2B0">Step 1 · Собери диалог по порядку</div>
+          <div class="rule"></div>
+          <p style="color:#DCEBDD">Нажимай реплики в правильном порядке: вопрос → короткий ответ → следующий вопрос.</p>
+          <div class="grid2" id="m4Dialogue"></div>
+          <div class="feedback" id="m4Fb" aria-live="polite"></div>
+          <div class="tc-why" id="m4Why" hidden></div>
+        </div>
+
+        <div class="rv" style="margin-top:1.6rem">
+          <div class="smallcaps" style="color:#FFE2B0">Step 2 · Маршрут призрака</div>
+          <div class="rule"></div>
+          <p style="color:#DCEBDD">Прочитай подсказки портретов и нажимай комнаты <strong>в том порядке</strong>, в каком их посещал Sir Frosty вчера ночью. Две комнаты — лишние!</p>
+          <div class="tc-clues" id="m4Clues"></div>
+          <div class="route" id="m4Route"></div>
+          <div class="feedback" id="m4RouteFb" aria-live="polite"></div>
+          <div class="tc-why" id="m4RouteWhy" hidden></div>
+        </div>
+
+        <div class="rv" style="margin-top:1.8rem">
+          <div class="finale" id="finale">
+            <div class="bloom" id="bloom"></div>
+            <div class="smallcaps" style="color:#FFE2B0">Final step</div>
+            <h2 style="color:#FFF2D6;margin:.65rem 0 .85rem">Deliver the last gift 🎁</h2>
+            <p style="color:#E4F0E3;max-width:56ch;margin-inline:auto">Когда маршрут готов, задай вопрос соседу и ответь на его вопрос вслух: <strong>“Were you in the hall?” — “Yes, I was.”</strong> Потом нажми кнопку.</p>
+            <div class="row" style="justify-content:center">
+              <button class="btn" id="deliverBtn" type="button">Доставить подарок</button>
+            </div>
+            <div class="feedback" id="finalFb" style="text-align:center" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <figure class="tc-divider rv" id="scene5">
+      <img src="images/d5-tower-gift.webp" width="1280" height="720" loading="lazy" alt="В уютной комнате башни голубой призрак в колпаке Санты дарит красный подарок с золотым бантом маленькому серому мышонку, который радостно его обнимает; белый кот спокойно улыбается на подушке.">
+      <figcaption><span class="smallcaps">Scene 5</span> The tower room: the last gift finds its owner.</figcaption>
+    </figure>
+
+    <!-- HOMEWORK -->
+    <section class="band stone" id="homework" style="border-radius:26px">
+      <div class="tex" style="background-image:url('images/tex-34863775.webp')"></div>
+      <div class="wrap">
+        <div class="mission-head rv">
+          <div class="num">🎁</div>
+          <div>
+            <div class="kicker">Домашняя миссия · Homework Mission</div>
+            <h2>Castle Detective — at home</h2>
+            <p>Four new tasks — not the same as in class. Read each task, tap your answers and check them. Your answers save on this device.</p>
+            <p class="tc-ru-line">Четыре новых задания, не такие, как в классе. Всё сохраняется автоматически.</p>
+            <div class="tc-hwbar"><span>Solved</span><b id="hwCount">0 / 0</b><i><em id="hwBar"></em></i></div>
+          </div>
+        </div>
+
+        <div class="rv">
+          <div class="smallcaps">Task 1 · Build and answer</div>
+          <div class="rule"></div>
+          <p class="tc-task-en">Build a question about <b>yesterday</b> from the words. Then pick a short answer that is true for you.</p>
+          <p class="tc-ru-line">Собери вопрос из слов (есть лишние!), потом выбери короткий ответ, который правдив для тебя.</p>
+          <div id="hw1"></div>
+        </div>
+
+        <div class="rv" style="margin-top:1.7rem">
+          <div class="smallcaps">Task 2 · Spot the right question</div>
+          <div class="rule"></div>
+          <p class="tc-task-en">Each question has three versions. Only one is correct. Tap it.</p>
+          <p class="tc-ru-line">У каждого вопроса три варианта — верный только один.</p>
+          <div id="hw2"></div>
+        </div>
+
+        <div class="rv" style="margin-top:1.7rem">
+          <div class="smallcaps">Task 3 · Answer as Snowball</div>
+          <div class="rule"></div>
+          <p class="tc-task-en">You are Snowball the cat. Remember the story and fill each gap with <b>was, were, wasn't</b> or <b>weren't</b>.</p>
+          <p class="tc-ru-line">Ты — кот Snowball. Вспомни историю и вставь нужное слово.</p>
+          <div id="hw3"></div>
+        </div>
+
+        <div class="rv" style="margin-top:1.7rem">
+          <div class="smallcaps">Task 4 · Match the question and the answer</div>
+          <div class="rule"></div>
+          <p class="tc-task-en">Sir Frosty meets a little mouse in the tower. Choose the best answer for each question.</p>
+          <p class="tc-ru-line">Sir Frosty встречает мышонка в башне. Подбери к каждому вопросу подходящий ответ.</p>
+          <div id="hw4"></div>
+        </div>
+        <div class="feedback" id="hwFb" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <figure class="tc-divider rv" id="scene6">
+      <img src="images/d6-celebration.webp" width="1280" height="720" loading="lazy" alt="Рождественское утро в зале замка у камина: счастливый призрак в колпаке Санты машет руками, белый кот дремлет на подушке, оба портрета — королева с розой и капитан-пират — широко улыбаются; вокруг обёрточная бумага, ленты и какао.">
+      <figcaption><span class="smallcaps">Scene 6</span> Christmas is back! Everyone is smiling.</figcaption>
+    </figure>
+
+    <!-- CODE + REFLECTION -->
+    <section class="band parch" id="finalcode" style="border-radius:26px">
+      <div class="tex" style="background-image:url('images/tex-6425383.webp')"></div>
+      <div class="wrap">
+        <div class="mission-head rv">
+          <div class="num">🔑</div>
+          <div>
+            <div class="kicker">Secret code · Секретный код</div>
+            <h2>The castle remembers Christmas</h2>
+            <p>Код появится, когда собраны все 4 ключа и решена Домашняя миссия. Покажи его учителю.</p>
+          </div>
+        </div>
+        <div class="tc-code rv" id="codeBox">
+          <div class="smallcaps">Код урока</div>
+          <div class="tc-code-val" id="codeVal">🔒 ••••••</div>
+          <div class="tc-code-hint" id="codeHint">Осталось: …</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFLECTION -->
+    <section class="band parch" id="reflection" style="border-radius:26px;margin-top:1.8rem">
+      <div class="tex" style="background-image:url('images/tex-6425383.webp')"></div>
+      <div class="wrap">
+        <div class="mission-head rv">
+          <div class="num">✓</div>
+          <div>
+            <div class="kicker">Reflection · Рефлексия</div>
+            <h2>What was hard? What was fun?</h2>
+            <p>Отметь, что было сложнее, и ответь на вопрос коротким ответом. Здесь нет неправильных ответов.</p>
+          </div>
+        </div>
+        <div class="grid2 rv">
+          <div>
+            <div class="smallcaps" style="color:#7A5518">Что было сложнее?</div>
+            <div class="rule"></div>
+            <div id="reflChecks"></div>
+          </div>
+          <div>
+            <div class="smallcaps" style="color:#7A5518">Were you at home yesterday?</div>
+            <div class="rule"></div>
+            <div class="chipline" id="reflAnswer"></div>
+            <div class="feedback" id="reflFb" aria-live="polite"></div>
+            <div class="row">
+              <input class="inp" id="reflText" placeholder="Мои 3 слова об уроке: …" aria-label="Три слова об уроке">
+              <button class="btn" id="reflSave" type="button">Готово</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:space-between;align-items:center">
+    <div>
+      <div class="smallcaps">The Castle Ghost Who Forgot Christmas</div>
+      <div style="margin-top:.35rem">Unit 9 · Lesson 6 — Language in Use: Past Simple to be — questions &amp; short answers. Уровень A1, 45 минут, возраст 7–9 лет. Прогресс сохраняется на этом устройстве.</div>
+    </div>
+    <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+      <button class="tbtn" id="openRules3" type="button">🕯️ Question Cards</button>
+      <button class="tbtn ghost" id="resetBtn2" type="button">↺ Начать заново</button>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ RULES MODAL ============ -->
+<div class="overlay" id="rulesOverlay" role="dialog" aria-modal="true" aria-label="Question Cards — правила">
+  <div class="modal">
+    <button class="close" id="closeRules" type="button" aria-label="Закрыть">✕</button>
+    <div class="smallcaps">Portrait gallery · Question Cards</div>
+    <h2>Правила: вопросы и короткие ответы</h2>
+    <p style="color:#D3BE9B;max-width:70ch">Past Simple to be. Открой карточки в любой момент урока — и закрой, когда вспомнишь правило.</p>
+    <div class="cards">
+      <div class="qcard">
+        <h4>1 · Структура вопроса / Question structure</h4>
+        <div class="en">Was he / she / it …?<br>Were you / we / they …?<br>Was there …? / Were there …?</div>
+        <div class="ru">Сначала глагол, потом подлежащее. <strong>Was</strong> — для he / she / it, <strong>Were</strong> — для you / we / they.</div>
+        <div class="fix"><span class="good">Was the Queen at the ball?</span></div>
+        <div class="fix"><span class="good">Were you at the party?</span></div>
+      </div>
+      <div class="qcard">
+        <h4>2 · Короткие ответы / Short answers</h4>
+        <div class="en">Yes, I was. &nbsp;/&nbsp; No, I wasn't.<br>Yes, he was. &nbsp;/&nbsp; No, he wasn't.<br>Yes, we were. &nbsp;/&nbsp; No, we weren't.<br>Yes, there were. &nbsp;/&nbsp; No, there weren't.</div>
+        <div class="ru">Да/нет + подлежащее + глагол. Полный ответ можно добавить после: <em>Yes, she was. She was very tired!</em></div>
+      </div>
+      <div class="qcard">
+        <h4>3 · Исправляем вопрос / Fix it</h4>
+        <div class="fix"><span class="bad">You were at the party?</span> <span>→</span> <span class="good">Were you at the party?</span></div>
+        <div class="fix"><span class="bad">Was you tired?</span> <span>→</span> <span class="good">Were you tired?</span></div>
+        <div class="fix"><span class="bad">They was in the library?</span> <span>→</span> <span class="good">Were they in the library?</span></div>
+        <div class="ru">В вопросе <strong>you всегда с were</strong>. Переставь глагол вперёд — и вопрос готов.</div>
+      </div>
+      <div class="qcard">
+        <h4>4 · Примеры / Examples</h4>
+        <div class="en">Was the King in the kitchen?<br><strong>— No, he wasn't. He was in the library.</strong><br><br>Were you at the castle?<br><strong>— Yes, we were. It was beautiful!</strong><br><br>Were there candles on the table?<br><strong>— Yes, there were.</strong></div>
+        <div class="ru">Слушай вопрос: <strong>Was he…?</strong> → отвечаем <strong>he was</strong>. <strong>Were you…?</strong> → отвечаем <strong>I was</strong> (или <strong>we were</strong>, если вас много).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ RESET MODAL ============ -->
+<div class="overlay" id="resetOverlay" role="dialog" aria-modal="true" aria-label="Начать заново">
+  <div class="modal small">
+    <div class="smallcaps">↺ Начать заново</div>
+    <h2>Начать урок заново?</h2>
+    <p style="color:#D3BE9B">Все ключи, ответы, Домашняя миссия и код будут стёрты, а задания перемешаются. Это нельзя отменить.</p>
+    <div class="row" style="justify-content:center">
+      <button class="btn" id="resetYes" type="button">Да, начать заново</button>
+      <button class="btn sec" id="resetNo" type="button">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script src="../_shared/watermark.js" data-mode="bar" data-position="bottom" defer></script>
+</body>
+</html>
