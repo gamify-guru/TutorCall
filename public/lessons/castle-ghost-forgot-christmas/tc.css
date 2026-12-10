@@ -1,0 +1,99 @@
+/* TutorCall additions on top of the original arena stylesheet (styles.css is byte-for-byte the arena <style> block) */
+[hidden]{display:none !important}
+
+/* main illustration on the start screen (replaces the arena's inline SVG plate) */
+.tc-plate img{width:100%;height:auto;display:block}
+
+/* illustrated dividers between the mission sections */
+.tc-divider{margin:1.8rem 0;border-radius:26px;overflow:hidden;border:1px solid rgba(230,180,92,.42);background:#0D0A07;box-shadow:var(--shadow)}
+.tc-divider img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.tc-divider figcaption{padding:.8rem 1.15rem .9rem;color:#E7D6B6;font-size:.98rem;line-height:1.45;border-top:1px solid rgba(230,180,92,.25)}
+.tc-divider figcaption .smallcaps{margin-right:.55rem}
+
+/* lesson map in the rail */
+.tc-map{display:flex;flex-direction:column;gap:.35rem;margin:0 0 1.1rem}
+.tc-map a{display:flex;align-items:center;gap:.6rem;padding:.42rem .7rem;border-radius:12px;color:#E7D6B6;text-decoration:none;font-size:.88rem;font-weight:700;border:1px solid rgba(230,180,92,.18);background:rgba(240,226,198,.04);transition:.2s ease}
+.tc-map a span{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;background:rgba(230,180,92,.16);color:var(--gold-l);font-family:'Cinzel',serif;font-size:.8rem}
+.tc-map a:hover,.tc-map a:focus-visible{border-color:var(--gold);background:rgba(230,180,92,.14);outline:none}
+.tc-map a.done{border-color:rgba(230,180,92,.55)}
+.tc-map a.done::after{content:"✓";margin-left:auto;color:var(--gold)}
+.tc-map a.tc-map-hw{border-style:dashed}
+@media (max-width:1080px){.tc-map{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.tc-map{grid-template-columns:1fr}}
+
+/* contrast fixes (>= 4.5:1) */
+.portrait .st{color:#B9A07A}
+.rail .sub{color:#C2AA82}
+footer{color:#C2AA82}
+.band.parch .smallcaps{color:#7A5518}
+.band.parch .btn.sec{color:#6A4C18}
+.feedback.ok{color:#22603D}
+.feedback.no{color:#8A2222}
+.band.parch .kicker{color:#7A5518}
+
+/* russian "why" after a mistake */
+.tc-why{margin:.6rem 0 0;padding:.5rem .8rem;border-left:3px solid var(--crimson);border-radius:0 10px 10px 0;background:rgba(163,35,52,.09);color:#6E1C24;font-size:.92rem;line-height:1.5}
+.band.stone .tc-why,.band.green .tc-why{background:rgba(163,35,52,.22);color:#FFD2D2}
+
+/* word builder */
+.tc-built{display:flex;flex-wrap:wrap;gap:.45rem;min-height:52px;margin-top:.7rem;padding:.55rem .65rem;border:1.6px dashed rgba(169,122,46,.55);border-radius:12px;align-items:center}
+.band.stone .tc-built,.band.green .tc-built{border-color:rgba(230,180,92,.45);background:rgba(12,9,6,.3)}
+.tc-built:empty::before{content:attr(data-ph);font-size:.88rem;opacity:.85}
+.band.stone .tc-built:empty::before{color:#CDB995}
+.tc-built .chip{background:var(--gold);color:#2A1D12;border-color:var(--gold)}
+.tc-bank{margin-top:.55rem}
+.tc-bank .chip.used{visibility:hidden}
+.task.done .tc-bank{display:none}
+.tc-ans{margin-top:.75rem}
+.tc-ans .lbl{font-size:.88rem;font-weight:700;margin-bottom:.35rem}
+.band.stone .tc-ans .lbl{color:#E7D6B6}
+
+/* route clues */
+.tc-clues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.8rem 0 .4rem}
+.tc-clues .stackline{font-size:.95rem;color:#EAF2E7}
+.tc-clues .stackline b{color:#FFE2B0}
+@media (max-width:760px){.tc-clues{grid-template-columns:1fr}}
+.stackline.tc-done{opacity:.6;pointer-events:none}
+
+/* gap fill */
+.tc-gapq{font-weight:700}
+.tc-gap{display:inline-block;min-width:70px;padding:0 .4rem;border-bottom:2px solid var(--gold);color:#FFE2B0;text-align:center}
+.tc-sel{min-height:44px;width:100%;max-width:520px;padding:.45rem .7rem;border-radius:12px;border:1.4px solid rgba(230,180,92,.45);background:#1F1710;color:#F7ECD6;font:inherit;font-size:.95rem}
+.tc-sel:focus{outline:none;border-color:var(--gold);box-shadow:var(--ring)}
+
+/* homework progress */
+.tc-task-en{color:#F0E2C6;margin:0 0 .25rem;font-weight:600}
+.tc-ru-line{color:#CDB995;font-size:.9rem;margin:0 0 .6rem}
+.band.parch .tc-ru-line{color:#5C4630}
+.tc-hwbar{display:flex;align-items:center;gap:.7rem;margin-top:.4rem;font-size:.85rem;color:#E7D6B6}
+.tc-hwbar b{color:var(--gold-l)}
+.tc-hwbar i{flex:1;max-width:240px;height:8px;border-radius:99px;background:rgba(240,226,198,.12);overflow:hidden}
+.tc-hwbar em{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-d),var(--gold));transition:width .4s ease}
+
+/* ending code */
+.tc-code{display:flex;flex-direction:column;gap:.35rem;max-width:460px;padding:1.1rem 1.3rem;border:2px solid rgba(169,122,46,.6);border-radius:16px;background:rgba(255,255,255,.4)}
+.tc-code-val{font-family:'Cinzel',serif;font-size:1.7rem;font-weight:700;letter-spacing:.12em;color:#2A1D12}
+.tc-code.open{border-color:#2C6046;background:rgba(44,96,70,.12)}
+.tc-code.open .tc-code-val{color:#1D4432}
+.tc-code-hint{font-size:.9rem;color:#5C4630}
+
+/* the @gamify_guru bottom bar (36px) must not cover controls */
+footer{padding-bottom:calc(3rem + 44px)}
+
+/* arena bug fix: the mission column was forced to the full 92vw .wrap width and the right ~280px of every mission was clipped on desktop */
+.board>div{min-width:0}
+.board .band>.wrap{width:auto;padding-inline:clamp(1.1rem,3.2vw,2.6rem)}
+.board .band{padding-left:0;padding-right:0}
+
+/* contrast: crimson question text on the dark stone bands */
+.band.stone .q em,.band.green .q em{color:#FFB4A6}
+
+/* the longer rail (lesson map + portraits) must stay reachable on short laptop screens */
+@media (min-width:1081px){.rail{max-height:calc(100vh - 100px);overflow:auto;scrollbar-width:thin}}
+/* phones: a slimmer sticky top bar (logo only, compact buttons) */
+@media (max-width:560px){
+  .brand>div{display:none}
+  .topbar-in{gap:.4rem;padding:.45rem 0}
+  .tbtn{padding:.4rem .62rem;font-size:.74rem}
+  .keymeter{padding:.3rem .5rem}
+}
