@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гирлянда Mr Ginger — Present Simple: I / we / they и he / she / it · TutorCall</title>
+<meta name="description" content="Интерактивный урок Academy Stars 2, Unit 2 Lesson 3: Present Simple — утверждения и отрицания для I / you / we / they (don’t) и he / she / it (-s, has, doesn’t). Уютная рождественская пекарня Mr Ginger и белочка Nutmeg.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tc.css">
+</head>
+<body>
+<header class="topbar" role="banner">
+  <div class="topbar-inner">
+    <div class="topbar-row">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">★</div>
+        <div>
+          <small>Academy Stars 2 • Unit 2 • Lesson 3</small>
+          <strong>Present Simple: don’t и doesn’t</strong>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="pill">Огоньков: <strong id="lightsCount">0 / 16</strong></span>
+        <button class="btn btn-top" type="button" data-open-rules>📜 Правила</button>
+        <button class="btn btn-top" type="button" id="resetBtn">↺ Начать заново</button>
+      </div>
+    </div>
+    <div class="garland-wrap" aria-label="Прогресс гирлянды">
+      <svg viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,18 C150,48 300,8 500,28 C700,48 850,10 1000,22" fill="none" stroke="#8A6A3A" stroke-width="3" stroke-linecap="round"/>
+        <g id="bulbs"></g>
+      </svg>
+      <div class="progress-line">
+        <span id="progressLabel">Гирлянда ещё тёмная — собери первое предложение</span>
+        <div class="progress-track" role="progressbar" aria-label="Прогресс урока" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarWrap"><div class="progress-fill" id="progressFill"></div></div>
+        <span id="progressPct">0%</span>
+      </div>
+    </div>
+    <nav class="stage-nav" id="lessonMap" aria-label="Карта урока">
+      <a href="#start" data-map="start">Старт</a>
+      <a href="#stage1" data-map="s1">1 • Утверждения</a>
+      <a href="#stage2" data-map="s2">2 • Отрицания</a>
+      <a href="#stage3" data-map="s3">3 • По дням</a>
+      <a href="#stage4" data-map="s4">4 • Отчёт</a>
+      <a href="#homework" data-map="hw" class="hw-link">🏠 Домашняя миссия</a>
+      <a href="#reflection" data-map="ref">Код и рефлексия</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<section id="start" aria-labelledby="heroTitle">
+  <div class="hero">
+    <div class="card hero-text">
+      <div class="card-inner">
+        <span class="kicker">Главная миссия • Зажечь гирлянду</span>
+        <h1 id="heroTitle">Уютная пекарня <em>Mr Ginger</em> ждёт расписание недели</h1>
+        <p class="hero-lead">К празднику испекли пряничную гирлянду-календарь на всю неделю. Снежный вихрь ворвался в окно и рассыпал пряничные слова по столу. Собери каждое предложение — пряник нанижется на ленту, и огонёк зажжётся.</p>
+        <div class="mission">
+          <div class="mission-icon" aria-hidden="true">★</div>
+          <div>
+            <strong>Ты — сборщик гирлянды</strong>
+            <span>Говорим о себе и друзьях (<b>I / you / we / they</b>) и о других: <b>he</b> — Mr Ginger, <b>she</b> — белочка Nutmeg, <b>it</b> — пекарня и печь. Nutmeg приносит пряники-звёздочки <b>don’t</b> и <b>doesn’t</b>.</span>
+          </div>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#stage1">Начать собирать →</a>
+          <button class="btn btn-ghost" type="button" data-open-rules>Карточки с правилами</button>
+        </div>
+        <div class="hero-meta">
+          <span>◷ 45 минут</span>
+          <span>★ 4 этапа + Домашняя миссия</span>
+          <span>♪ Слушай и повторяй вслух</span>
+        </div>
+        <div class="steps-preview" aria-label="Этапы урока">
+          <a class="step-mini" href="#stage1"><div class="num">1</div><strong>Утверждения</strong><span>Собери 8 фраз: play или plays? have или has?</span></a>
+          <a class="step-mini" href="#stage2"><div class="num">2</div><strong>Отрицания</strong><span>Звёздочка don’t или doesn’t — и верная форма глагола.</span></a>
+          <a class="step-mini" href="#stage3"><div class="num">3</div><strong>По дням</strong><span>Развесь ленты MON–SUN и проверь расписание.</span></a>
+          <a class="step-mini" href="#stage4"><div class="num">4</div><strong>Отчёт пекарю</strong><span>Заполни письмо про Nutmeg и себя — и гирлянда загорится.</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="card photo-card">
+      <div class="photo-frame">
+        <img id="heroImg" src="images/hero.webp" width="1600" height="1067" fetchpriority="high" alt="Иллюстрация урока: весёлый бородатый пекарь Mr Ginger в белом колпаке и фартуке «Ginger’s Bakery» стоит, скрестив руки, в уютной рождественской пекарне — кирпичная печь, пряничные домики, печенье под стеклянным колпаком, еловые гирлянды с огоньками и заснеженное окно.">
+      </div>
+      <div class="photo-caption">
+        <div><strong>Mr Ginger • Ginger’s Bakery</strong><small>«Fresh gingerbread daily!» — ждёт расписание недели</small></div>
+        <span class="badge-bakery">★ Пекарь</span>
+      </div>
+      <div class="card-inner" style="padding-top:14px">
+        <div class="nutmeg" style="margin:0">
+          <div class="nutmeg-avatar" aria-hidden="true">N</div>
+          <p><strong>Белочка Nutmeg:</strong> «Я подскажу, если что-то не получится. Кнопка “📜 Правила” всегда наверху — там и про he / she / it!»</p>
+        </div>
+        <p style="margin-top:10px; font-size:13.5px; color:#6B4A2A"><b>Как играть:</b> нажимай на пряничные слова и звёздочки. Ошибся — не страшно: под заданием появится объяснение «Почему?», и ты попробуешь ещё раз.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<figure class="tc-divider" id="scene1">
+  <img src="images/s1-cookie-line.webp" width="1280" height="720" loading="lazy" alt="Mr Ginger за деревянным прилавком выкладывает в ряд большие пряничные печенья, будто собирает из них предложение; над прилавком висит гирлянда с ещё не горящими лампочками, за спиной светится кирпичная печь.">
+  <figcaption><span class="caps">Scene 1</span><i>Mr Ginger puts the gingerbread words in a line.</i></figcaption>
+</figure>
+
+<section id="stage1" class="reveal" style="margin-top:22px" aria-labelledby="s1Title">
+  <div class="card"><div class="card-inner">
+    <div class="stage-head">
+      <div>
+        <span class="kicker">Этап 1 • Утверждения • Word order</span>
+        <h2 id="s1Title">Собери фразы из рассыпанных пряников</h2>
+        <p class="sub">Нажимай на слова — они встанут в ленту. Осторожно: среди пряников есть <b>лишний</b> — неверная форма глагола. Формула: <b>Subject + verb (+ on + day)</b>. С <b>he / she / it</b> глагол получает <b>-s</b>.</p>
+      </div>
+      <div class="stage-progress" aria-live="polite"><small>Собрано</small><strong id="s1Count">0 / 8</strong><div class="mini-track"><div class="mini-fill" id="s1Fill"></div></div></div>
+    </div>
+    <div class="nutmeg">
+      <div class="nutmeg-avatar" aria-hidden="true">N</div>
+      <p><strong>Nutmeg:</strong> «Сначала посмотри, <b>кто</b> действует. I / you / we / they — глагол как в словаре. He / she / it (Mr Ginger, я — Nutmeg, пекарня) — глагол с <b>-s</b>, а have превращается в <b>has</b>.»</p>
+    </div>
+    <div id="stage1List"></div>
+  </div></div>
+</section>
+
+<figure class="tc-divider reveal" id="scene2">
+  <img src="images/s2-star-cookie.webp" width="1280" height="720" loading="lazy" alt="Белочка Nutmeg в зелёном шарфике стоит на прилавке и протягивает Mr Ginger большое пряничное печенье-звёздочку с глазурью; пекарь наклонился к ней и радостно удивлён, на подносе лежит ещё одна звёздочка.">
+  <figcaption><span class="caps">Scene 2</span><i>Nutmeg brings the stars: don’t and doesn’t.</i></figcaption>
+</figure>
+
+<section id="stage2" class="reveal" style="margin-top:22px" aria-labelledby="s2Title">
+  <div class="card"><div class="card-inner">
+    <div class="stage-head">
+      <div>
+        <span class="kicker">Этап 2 • Отрицания • don’t / doesn’t + verb</span>
+        <h2 id="s2Title">Поставь пряник-звёздочку</h2>
+        <p class="sub">1) Выбери звёздочку: <b>don’t</b>, <b>doesn’t</b> или <b>not</b>. 2) Нажми на место в предложении, куда она встанет. 3) Выбери верную форму глагола. Правило: <b>I / you / we / they + don’t + verb</b>, <b>he / she / it + doesn’t + verb</b> — после doesn’t глагол без -s.</p>
+      </div>
+      <div class="stage-progress" aria-live="polite"><small>Готово</small><strong id="s2Count">0 / 8</strong><div class="mini-track"><div class="mini-fill" id="s2Fill"></div></div></div>
+    </div>
+    <div class="nutmeg">
+      <div class="nutmeg-avatar" aria-hidden="true">N</div>
+      <p><strong>Nutmeg:</strong> «Звёздочку ставим сразу после того, <b>кто</b> действует, перед глаголом. В <b>doesn’t</b> уже спряталось -s (does), поэтому глагол после него — без -s.»</p>
+    </div>
+    <div id="stage2List"></div>
+  </div></div>
+</section>
+
+<figure class="tc-divider reveal" id="scene3">
+  <img src="images/s3-ribbons.webp" width="1280" height="720" loading="lazy" alt="Mr Ginger развешивает красные и зелёные атласные ленты с пряничными человечками на семь латунных крючков вдоль деревянной балки с еловой гирляндой; белочка Nutmeg сидит на полке рядом и помогает.">
+  <figcaption><span class="caps">Scene 3</span><i>Seven ribbons for seven days.</i></figcaption>
+</figure>
+
+<section id="stage3" class="reveal" style="margin-top:22px" aria-labelledby="s3Title">
+  <div class="card"><div class="card-inner">
+    <div class="stage-head">
+      <div>
+        <span class="kicker">Этап 3 • Развешиваем по дням • Matching</span>
+        <h2 id="s3Title">Развесь ленты по крючкам MON–SUN</h2>
+        <p class="sub">Нажми на ленту, потом на крючок нужного дня. Потом проверь расписание: <b>True</b>, <b>False</b> или <b>Not in the schedule</b> (об этом в расписании ничего нет).</p>
+      </div>
+      <div class="stage-progress" aria-live="polite"><small>Развешено</small><strong id="s3Count">0 / 7</strong><div class="mini-track"><div class="mini-fill" id="s3Fill"></div></div></div>
+    </div>
+    <div class="nutmeg">
+      <div class="nutmeg-avatar" aria-hidden="true">N</div>
+      <p><strong>Nutmeg:</strong> «Ищи в предложении день: on Monday, on Tuesday… И смотри, кто действует: <b>Mr Ginger bakes</b> (he), <b>they play</b> (they).»</p>
+    </div>
+    <h3 style="margin-top:6px; font-size:18px">Ленты с фразами</h3>
+    <div class="ribbon-pool" id="ribbonPool" aria-label="Ленты для развешивания"></div>
+    <div class="why" id="s3Why" aria-live="polite"></div>
+    <h3 style="margin-top:18px; font-size:18px">Крючки недели</h3>
+    <div class="hooks-grid" id="hooksGrid" aria-label="Крючки дней недели"></div>
+    <div class="task" id="tfTask" style="margin-top:16px">
+      <div class="task-top"><div style="display:flex; gap:10px; align-items:flex-start"><div class="task-num">✓</div><div>
+        <div class="task-title">Проверь расписание</div>
+        <div class="task-ru">Прочитай фразу и сравни с крючками. Выбери True, False или Not in the schedule.</div>
+      </div></div><span class="pill" style="background:#FFF8EC; color:var(--brown-dark); border-color:#EAD9B8">7 утверждений</span></div>
+      <div class="tf-grid" id="tfGrid"></div>
+    </div>
+    <div class="task" id="speakTask">
+      <div class="task-top"><div style="display:flex; gap:10px; align-items:flex-start"><div class="task-num">♪</div><div>
+        <div class="task-title">Произнеси каждую фразу <span class="optional">по желанию</span></div>
+        <div class="task-ru">Нажми «▶ Слушать», повтори вслух и отметь «Прочитал». Звук включается только по кнопке.</div>
+      </div></div></div>
+      <div id="speakList" style="display:grid; gap:8px; margin-top:10px"></div>
+    </div>
+  </div></div>
+</section>
+
+<figure class="tc-divider reveal" id="scene4">
+  <img src="images/s4-listening.webp" width="1280" height="720" loading="lazy" alt="Mr Ginger сидит за круглым столиком с красной кружкой какао и внимательно слушает мальчика в рождественском свитере, который рассказывает о своей неделе и загибает пальцы; у пекаря на плече сидит белочка Nutmeg, на столе тарелка с пряниками.">
+  <figcaption><span class="caps">Scene 4</span><i>“Tell me about your week, please!”</i></figcaption>
+</figure>
+
+<section id="stage4" class="reveal" style="margin-top:22px" aria-labelledby="s4Title">
+  <div class="card"><div class="card-inner">
+    <div class="stage-head">
+      <div>
+        <span class="kicker">Этап 4 • Отчёт пекарю • Writing + speaking</span>
+        <h2 id="s4Title">Письмо для Mr Ginger</h2>
+        <p class="sub">В письме 8 пропусков. В каждом выбери верное слово: подумай, <b>кто</b> действует — I / we / they или he / she / it? Когда всё письмо верное, прочитай его вслух и нажми «Рассказать Mr Ginger».</p>
+      </div>
+      <div class="stage-progress" aria-live="polite"><small>Пропуски</small><strong id="s4Count">0 / 8</strong><div class="mini-track"><div class="mini-fill" id="s4Fill"></div></div></div>
+    </div>
+    <div class="report-text" id="reportText"></div>
+    <div class="why" id="s4Why" aria-live="polite"></div>
+    <div class="garland-mini" id="miniGarland" aria-hidden="true"></div>
+    <div class="task-actions">
+      <button class="btn btn-primary" type="button" id="reportBtn" disabled>Рассказать Mr Ginger ★</button>
+      <button class="speak-btn" type="button" id="reportListen">▶ Послушать письмо</button>
+      <span class="feedback" id="reportFeedback" aria-live="polite"></span>
+    </div>
+  </div></div>
+</section>
+
+<figure class="tc-divider reveal" id="scene5">
+  <img src="images/s5-evening.webp" width="1280" height="720" loading="lazy" alt="Вечер: гирлянда из красных, золотых и зелёных лампочек горит по всей пекарне; счастливый Mr Ginger машет рукой у открытой двери, в руках корзинка с пряничными подарками, на корзинке сидит Nutmeg; за дверью падает снег на улицу с фонарями.">
+  <figcaption><span class="caps">Scene 5</span><i>The garland is lit. See you tomorrow!</i></figcaption>
+</figure>
+
+<section id="homework" class="reveal" aria-labelledby="hwTitle">
+  <div class="homework-section">
+    <span class="kicker" style="background:rgba(255,243,214,.15); color:#FFF3D6; border-color:rgba(255,243,214,.3)">🏠 Домашняя миссия • Home mission</span>
+    <h2 id="hwTitle" style="margin-top:10px; font-size:clamp(24px,3vw,32px)">Home Mission: Mr Ginger’s new orders</h2>
+    <p class="sub" style="margin-top:6px; font-size:15px">Three new tasks with new sentences. Do them at home. <span style="opacity:.85">Три новых задания с новыми фразами — сделай дома.</span></p>
+    <div class="hw-grid">
+      <div class="hw-card" id="hw1">
+        <h3>Task 1 • Find and fix the mistake</h3>
+        <p class="hw-en">Each sentence has one wrong word. Tap the wrong word, then choose the correct word.</p>
+        <p class="hw-ru">В каждом предложении одно неверное слово: нажми на него и выбери правильное.</p>
+        <div id="hw1List"></div>
+        <div class="stage-progress" style="margin-top:12px; text-align:left"><small>Fixed</small><strong id="hw1Count">0 / 7</strong><div class="mini-track"><div class="mini-fill" id="hw1Fill"></div></div></div>
+      </div>
+      <div class="hw-card" id="hw2">
+        <h3>Task 2 • Sort the gingerbread</h3>
+        <p class="hw-en">Who can say it? Tap a card, then tap the right tray: I / you / we / they or he / she / it.</p>
+        <p class="hw-ru">Нажми на пряник, потом на нужный поднос.</p>
+        <div class="sort-pool" id="sortPool" aria-label="Пряники для сортировки"></div>
+        <div class="baskets">
+          <button class="basket" type="button" data-basket="iwy"><h4>I / you / we / they</h4><div class="in"></div></button>
+          <button class="basket" type="button" data-basket="hsi"><h4>he / she / it</h4><div class="in"></div></button>
+        </div>
+        <div class="why" id="hw2Why" aria-live="polite"></div>
+        <div class="stage-progress" style="margin-top:12px; text-align:left"><small>Sorted</small><strong id="hw2Count">0 / 8</strong><div class="mini-track"><div class="mini-fill" id="hw2Fill"></div></div></div>
+      </div>
+      <div class="hw-card hw-wide" id="hw3">
+        <h3>Task 3 • Mia’s planner and her email</h3>
+        <p class="hw-en">Read Mia’s planner. Complete her email with words from the bank: tap a gap, then tap a word. You can use a word more than once.</p>
+        <p class="hw-ru">Прочитай планер Мии и заполни её письмо словами из банка: нажми на пропуск, потом на слово. Слово можно брать несколько раз.</p>
+        <table class="planner">
+          <caption class="sr-only">Mia’s planner</caption>
+          <thead><tr><th>Day</th><th>Mia</th><th>Tom (her brother)</th></tr></thead>
+          <tbody>
+            <tr><td>Monday</td><td>piano <span class="y">✓</span></td><td>football <span class="y">✓</span></td></tr>
+            <tr><td>Wednesday</td><td>swimming <span class="n">✗</span></td><td>swimming <span class="y">✓</span> (new swimsuit!)</td></tr>
+            <tr><td>Saturday</td><td colspan="2">school <span class="n">✗</span> · bake gingerbread with Grandma <span class="y">✓</span></td></tr>
+          </tbody>
+        </table>
+        <div class="email" id="hw3Email"></div>
+        <div class="bank" id="hw3Bank" aria-label="Word bank"></div>
+        <div class="why" id="hw3Why" aria-live="polite"></div>
+        <div class="stage-progress" style="margin-top:12px; text-align:left"><small>Correct</small><strong id="hw3Count">0 / 8</strong><div class="mini-track"><div class="mini-fill" id="hw3Fill"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reflection" class="reveal" style="margin-top:22px" aria-labelledby="refTitle">
+  <div class="card"><div class="card-inner">
+    <span class="kicker">Код и рефлексия</span>
+    <h2 id="refTitle" style="margin-top:8px">Что ты понял сегодня?</h2>
+    <div class="code-box" id="codeBox"><span>Код урока:</span><span class="code" id="codeVal">🔒 ••••••</span><span id="codeNote" style="font-size:13.5px">Код откроется, когда гирлянда загорится (этапы 1–4).</span></div>
+    <div class="reflection-grid">
+      <div class="ref-card">
+        <h4>1. Что было самым лёгким?</h4>
+        <div class="ref-opts" role="radiogroup" aria-label="Самое лёгкое">
+          <label class="ref-opt"><input type="radio" name="easy" value="affirmative"> Собирать утверждения</label>
+          <label class="ref-opt"><input type="radio" name="easy" value="dont"> Ставить don’t / doesn’t</label>
+          <label class="ref-opt"><input type="radio" name="easy" value="days"> Развешивать по дням</label>
+          <label class="ref-opt"><input type="radio" name="easy" value="letter"> Письмо для Mr Ginger</label>
+        </div>
+      </div>
+      <div class="ref-card">
+        <h4>2. Что было самым сложным?</h4>
+        <div class="ref-opts" role="radiogroup" aria-label="Самое сложное">
+          <label class="ref-opt"><input type="radio" name="hard" value="s"> Когда добавлять -s</label>
+          <label class="ref-opt"><input type="radio" name="hard" value="doesnt"> don’t или doesn’t</label>
+          <label class="ref-opt"><input type="radio" name="hard" value="has"> have или has</label>
+          <label class="ref-opt"><input type="radio" name="hard" value="order"> Порядок слов</label>
+        </div>
+      </div>
+      <div class="ref-card">
+        <h4>3. Что я теперь умею? (отметь)</h4>
+        <div class="ref-opts">
+          <label class="ref-opt"><input type="checkbox" name="can" value="s"> I can say: <b>Nutmeg plays…</b></label>
+          <label class="ref-opt"><input type="checkbox" name="can" value="has"> I can say: <b>He has…</b></label>
+          <label class="ref-opt"><input type="checkbox" name="can" value="doesnt"> I can say: <b>She doesn’t…</b></label>
+          <label class="ref-opt"><input type="checkbox" name="can" value="dont"> I can say: <b>We don’t…</b></label>
+        </div>
+      </div>
+    </div>
+    <div class="task-actions" style="margin-top:14px">
+      <button class="btn btn-primary" type="button" id="finishBtn">Завершить урок ★</button>
+      <span class="feedback" id="refFeedback" aria-live="polite"></span>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer>
+  <strong>Academy Stars 2 • Unit 2 Lesson 3</strong> — Present Simple: I / you / we / they + don’t, he / she / it + -s и doesn’t.<br>
+  Уютная пекарня Mr Ginger • Белочка Nutmeg • Пряничная гирлянда-календарь.
+</footer>
+
+<div class="modal-overlay" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div><h3 id="rulesTitle">Карточки с правилами</h3><p style="font-size:13px; opacity:.9; margin-top:2px">Nutmeg принесла таблички</p></div>
+      <button class="modal-close" type="button" data-close-rules aria-label="Закрыть">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="rules-grid">
+        <article class="rule-card rule-wide">
+          <h4>★ Шпаргалка: кто действует?</h4>
+          <table class="pron-table">
+            <thead><tr><th></th><th>I / you / we / they</th><th class="hsi">he / she / it</th></tr></thead>
+            <tbody>
+              <tr><td>➕ Утверждение</td><td>I <b>ride</b> a bike. They <b>sing</b>.</td><td>She <b class="hsi">rides</b> a bike. He <b class="hsi">sings</b>.</td></tr>
+              <tr><td>➖ Отрицание</td><td>We <b>don’t ride</b> a bike.</td><td>It <b class="hsi">doesn’t ride</b> a bike.</td></tr>
+              <tr><td>have</td><td>You <b>have</b> a kite.</td><td>He <b class="hsi">has</b> a kite.</td></tr>
+            </tbody>
+          </table>
+          <p class="tip">he = он (Mr Ginger, my dad, Tom) · she = она (Nutmeg, my mum, Mia) · it = оно / это (пекарня, печь, кот, город). Несколько людей (my brothers, Tom and Mia) = they.</p>
+        </article>
+        <article class="rule-card">
+          <h4>★ Утверждение: I / you / we / they</h4>
+          <div class="formula">Subject + verb (+ on + day)</div>
+          <p class="ex"><strong>I draw pictures on Monday.</strong></p>
+          <p class="ex"><strong>They ride bikes on Sunday.</strong></p>
+          <p>Глагол как в словаре — без окончания.</p>
+        </article>
+        <article class="rule-card">
+          <h4>★ Утверждение: he / she / it <span class="pron-chip hsi">+ s</span></h4>
+          <div class="formula">he / she / it + verb<b>-s</b> (+ on + day)</div>
+          <p class="ex"><strong>He sings songs on Friday.</strong></p>
+          <p class="ex"><strong>She rides a bike. It snows in winter.</strong></p>
+          <p>Один человек, животное или предмет — к глаголу добавляем <b>-s</b>. <b>have → has</b>.</p>
+        </article>
+        <article class="rule-card">
+          <h4>★ Как добавить -s</h4>
+          <p>• Обычно <b>+s</b>: ride → rides, sing → sings, stay → stays.<br>
+          • После <b>-s, -sh, -ch, -x, -o</b> → <b>+es</b>: kiss → kisses, fix → fixes, catch → catches, go → goes, do → does.<br>
+          • Согласная + <b>y</b> → <b>ies</b>: cry → cries, fly → flies.<br>
+          • Особый глагол: <b>have → has</b>.</p>
+        </article>
+        <article class="rule-card">
+          <h4>★ Отрицание: don’t и doesn’t</h4>
+          <div class="formula">I / you / we / they + don’t + verb</div>
+          <div class="formula">he / she / it + doesn’t + verb</div>
+          <p class="ex"><strong>We don’t like rain.</strong> &nbsp; <strong>He doesn’t like rain.</strong></p>
+          <p>don’t = do not, doesn’t = does not. После <b>doesn’t</b> глагол <b>без -s</b>: -s уже «спряталось» в does. Не «He doesn’t likes».</p>
+        </article>
+        <article class="rule-card">
+          <h4>★ Как ставить don’t / doesn’t</h4>
+          <p>1) Найди, <b>кто</b> действует.<br>2) I / you / we / they → <b>don’t</b>; he / she / it → <b>doesn’t</b>.<br>3) Поставь звёздочку сразу после подлежащего.<br>4) Дальше — глагол без -s и без to.<br>5) В конце — <b>on + day</b>.</p>
+          <div class="formula">She + doesn’t + sing + on Monday</div>
+        </article>
+        <article class="rule-card">
+          <h4>★ Порядок слов и дни</h4>
+          <p class="ex"><strong>On Friday my dog runs in the park.</strong></p>
+          <p class="ex"><strong>My dog runs in the park on Friday.</strong></p>
+          <p>День можно поставить в начало или в конец. <b>from Monday to Friday</b> — с понедельника по пятницу.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="finaleModal" role="dialog" aria-modal="true" aria-labelledby="finaleTitle">
+  <div class="modal" style="max-width:640px">
+    <div class="modal-head">
+      <div><h3 id="finaleTitle">Гирлянда горит целиком! ★</h3><p style="font-size:13px; opacity:.9">Mr Ginger в восторге</p></div>
+      <button class="modal-close" type="button" data-close-finale aria-label="Закрыть">✕</button>
+    </div>
+    <div class="modal-body" style="text-align:center">
+      <img class="finale-photo" src="images/s5-evening.webp" width="1280" height="720" loading="lazy" alt="Mr Ginger машет рукой у двери пекарни, гирлянда горит целиком">
+      <div class="garland-full" id="finaleGarland" aria-hidden="true"></div>
+      <h4 style="font-size:22px; margin:6px 0">Thank you, garland maker!</h4>
+      <p style="color:#5A3A1E; font-size:15px; max-width:52ch; margin:0 auto">«Теперь я знаю твою неделю и неделю Nutmeg. Ты отлично справился: <b>I play / he plays</b>, <b>don’t / doesn’t</b>, <b>have / has</b>!»</p>
+      <p style="margin-top:10px; font-size:14px; background:#FFF3D6; border:2px solid #EAD9B8; border-radius:12px; padding:10px 12px; display:inline-block"><b>Код урока:</b> <span id="finaleCode"></span></p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px">
+        <a class="btn btn-green" href="#homework" data-close-finale>К домашней миссии →</a>
+        <a class="btn btn-ghost" href="#reflection" data-close-finale>К рефлексии</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../_shared/watermark.js" data-mode="bar" data-position="bottom" defer></script>
+</body>
+</html>
