@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The Christmas Recipe Rules — интерактивный детективный квест по английскому языку: Zero Conditional, 6 класс, 45–60 минут.">
+<title>The Christmas Recipe Rules · Zero Conditional Quest</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <a class="brand" href="#start" aria-label="The Christmas Recipe Rules — к началу">
+        <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#B3232C" stroke="#8A4B24" stroke-width="2"/><circle cx="32" cy="32" r="25.5" fill="none" stroke="#F7F0E3" stroke-opacity=".5" stroke-dasharray="2 3"/><g stroke="#FFFDF8" stroke-width="3" stroke-linecap="round"><path d="M32 14v36M16.4 23l31.2 18M16.4 41l31.2-18"/><path d="M27 17l5 4 5-4M27 47l5-4 5 4" fill="none" stroke-width="2.4"/></g></svg>
+        <span><b>The Christmas Recipe Rules</b><small>Zero Conditional · 6 класс</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="pill"><span id="mDone">0/6</span> миссий <span class="bar"><i id="mBar"></i></span></span>
+        <button class="btn-top" type="button" data-open-grammar>📜 Шпаргалка</button>
+        <button class="btn-top btn-reset" type="button" id="resetBtn">↺ Начать заново</button>
+      </div>
+    </div>
+    <nav class="map" id="lessonMap" aria-label="Карта урока">
+      <a href="#start" data-map="start">Старт</a>
+      <a href="#team" data-map="team">Команда</a>
+      <a href="#m1" data-map="m1">1 · Чердак</a>
+      <a href="#m2" data-map="m2">2 · Карточка</a>
+      <a href="#m3" data-map="m3">3 · Пруд</a>
+      <a href="#m4" data-map="m4">4 · Пекарня</a>
+      <a href="#m5" data-map="m5">5 · Библиотека</a>
+      <a href="#m6" data-map="m6">6 · Секрет бабушки</a>
+      <a href="#homework" data-map="hw" class="hw">🏠 Домашняя миссия</a>
+      <a href="#final" data-map="final">Финал и рефлексия</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="start" class="wrap" aria-labelledby="startTitle">
+  <div class="hero">
+    <div class="hero-text">
+      <p class="eyebrow c-cran">Урок-квест · English · 6 класс · A2+ / B1</p>
+      <h1 id="startTitle" style="margin-top:16px">The Christmas <em>Recipe Rules</em></h1>
+      <div class="divider" aria-hidden="true">♥</div>
+      <p class="hero-lead">Зимние каникулы. Alex и Nora в доме бабушки Clara и в этом году пекут семейный рождественский пирог сами. У бабушки одно правило: <i>«If you follow the rules, the pie is perfect. If you don't, it burns»</i>. На чердаке ждёт карта с шестью дверцами — и время до ужина идёт.</p>
+      <div class="tags"><span>45–60 минут</span><span>6 миссий + Домашняя миссия</span><span>Zero Conditional</span><span>Индивидуально</span></div>
+      <div class="card-paper name-card">
+        <label class="eyebrow" for="nameInput">Как тебя зовут? (по желанию)</label>
+        <input id="nameInput" type="text" maxlength="24" autocomplete="off" placeholder="Например, Маша">
+        <a class="btn btn-cran" href="#team" id="startBtn">Начать квест →</a>
+        <small>Прогресс сохраняется автоматически — можно вернуться в любой момент. После ошибки появится подсказка «Почему?», и можно попробовать ещё раз.</small>
+      </div>
+    </div>
+    <figure class="hero-art" style="margin-top:0">
+      <img id="heroImg" src="images/start.webp" width="1600" height="900" fetchpriority="high" alt="Alex, Nora и пёс Biscuit у заснеженного дома бабушки, рядом старая карта с деревянными дверцами">
+    </figure>
+  </div>
+</section>
+
+<section id="team" class="block wrap" aria-labelledby="teamTitle">
+  <div class="sec-head">
+    <p class="eyebrow c-cran">Команда · The team</p>
+    <h2 id="teamTitle">Четверо, один пирог <em>и шесть закрытых дверей</em></h2>
+    <p class="sub">Знакомься — именно эта четвёрка будет искать правила дедушки. Каждый отвечает за своё: скорость, внимательность, нюх и мудрость.</p>
+  </div>
+  <figure class="team-art">
+    <img src="images/team.webp" width="1536" height="1024" loading="lazy" alt="Портреты героев: Alex, Nora, пёс Biscuit и Grandma Clara">
+    <figcaption>Alex · Nora · Biscuit · Grandma Clara — зима, дом в лесу, 24 декабря</figcaption>
+  </figure>
+  <div class="team-grid" id="teamGrid"></div>
+
+  <div class="sec-head" style="margin-top:44px">
+    <p class="eyebrow c-cran">Карта чердака</p>
+    <h2 style="font-size:clamp(1.8rem,4vw,2.6rem)">Шесть дверец и Домашняя миссия</h2>
+    <p class="sub">Дверца открывается, когда выполнены все фразы миссии. К любой дверце можно вернуться в любой момент.</p>
+  </div>
+  <div class="doors" id="doors"></div>
+</section>
+
+<div id="missions"></div>
+
+<section id="homework" class="block wrap" aria-labelledby="hwTitle">
+  <div class="hw-section">
+    <p class="eyebrow">🏠 Домашняя миссия · Home mission</p>
+    <h2 id="hwTitle">Grandma's kitchen notebook</h2>
+    <p class="sub">Three new tasks with new sentences. Do them at home. <span style="opacity:.9">Три новых задания в других форматах — сделай дома.</span></p>
+    <div class="hw-grid">
+      <div class="hw-card" id="hw1">
+        <h3>Task 1 · Find and fix the mistake</h3>
+        <p class="hw-en">Each sentence has one wrong word. Tap the wrong word, then choose the correct word.</p>
+        <p class="hw-ru">В каждом предложении одно неверное слово: нажми на него и выбери правильное.</p>
+        <div id="hw1List" class="items"></div>
+        <p class="progress-line">Fixed: <span id="hw1Count">0 / 7</span></p>
+      </div>
+      <div class="hw-card" id="hw2">
+        <h3>Task 2 · Always true or tomorrow?</h3>
+        <p class="hw-en">Tap a sentence, then tap the right box: Zero Conditional (always true) or First Conditional (the future).</p>
+        <p class="hw-ru">Нажми на предложение, потом на нужную коробку.</p>
+        <div class="sort-pool" id="sortPool" aria-label="Предложения для сортировки"></div>
+        <div class="baskets">
+          <button class="basket" type="button" data-basket="zero"><h4>Zero Conditional</h4><small>always true · Present Simple + Present Simple</small><div class="in"></div></button>
+          <button class="basket" type="button" data-basket="first"><h4>First Conditional</h4><small>the future · Present Simple + will</small><div class="in"></div></button>
+        </div>
+        <div class="why" id="hw2Why" aria-live="polite"></div>
+        <p class="progress-line">Sorted: <span id="hw2Count">0 / 8</span></p>
+      </div>
+      <div class="hw-card" id="hw3">
+        <h3>Task 3 · Grandma's note</h3>
+        <p class="hw-en">Complete Grandma's note with words from the bank: tap a gap, then tap a word. Some words are extra.</p>
+        <p class="hw-ru">Заполни записку бабушки: нажми на пропуск, потом на слово. Есть лишние слова.</p>
+        <div class="letter" id="hw3Letter"></div>
+        <div class="bank" id="hw3Bank" aria-label="Word bank"></div>
+        <div class="why" id="hw3Why" aria-live="polite"></div>
+        <p class="progress-line">Correct: <span id="hw3Count">0 / 8</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="final" class="block wrap" aria-labelledby="finalTitle">
+  <div class="sec-head">
+    <p class="eyebrow c-cran">Финал · The pie is ready</p>
+    <h2 id="finalTitle"><span id="finalName"></span>пирог готов. <em style="color:var(--cranberry)">The pie is perfect.</em></h2>
+  </div>
+  <figure class="final-fig">
+    <img src="images/final-pie.webp" width="1600" height="800" loading="lazy" alt="Alex, Nora, Grandma Clara и Biscuit за столом с большим рождественским пирогом">
+    <div class="stamp" aria-hidden="true">Perfect<br>pie ★</div>
+  </figure>
+  <div class="final-grid">
+    <div>
+      <div class="code-box" id="codeBox"><span class="eyebrow c-ginger">Код урока</span><span class="code" id="codeVal">🔒 ••••••</span><small id="codeNote">Код откроется, когда будут открыты все шесть дверец (миссии 1–6).</small></div>
+      <div class="card-paper" style="padding:24px; margin-top:18px">
+        <p class="eyebrow c-ginger">Рефлексия</p>
+        <h3 style="font-size:28px; margin-top:6px">Как прошёл квест?</h3>
+        <p style="margin-top:6px; font-size:14px; color:var(--taupe)">Отметь всё, что подходит.</p>
+        <div class="chips" id="refChips" style="gap:10px"></div>
+        <p class="eyebrow c-ginger" style="margin-top:20px">Какая дверца была самой трудной?</p>
+        <div class="ref-opts" role="radiogroup" aria-label="Самая трудная дверца" id="refHard"></div>
+        <div class="code-box" style="margin-top:20px; background:#fbf3e1">
+          <div><p class="eyebrow c-ginger">Результат квеста</p><p class="stars" id="starsLine">0 / 12 звёзд</p><p style="font-size:12px; color:var(--taupe); margin-top:4px">2 звезды — если миссия пройдена без ошибок, 1 — если были ошибки.</p></div>
+        </div>
+        <div class="actions" style="margin-top:16px"><button class="btn btn-cran" type="button" id="finishBtn">Завершить урок ★</button></div>
+        <p id="refFeedback" aria-live="polite" style="margin-top:10px; font-weight:700"></p>
+      </div>
+    </div>
+    <aside class="card-paper dict" style="padding:24px; align-self:start">
+      <p class="eyebrow c-ginger">Мини-словарь</p>
+      <h3 style="font-size:23px; margin-top:6px">Words from the kitchen</h3>
+      <ul id="dictList"></ul>
+      <div style="margin-top:18px; border:1px solid rgba(179,35,44,.25); background:#f9e7e4; border-radius:18px; padding:16px">
+        <p style="font-family:var(--display); font-weight:700; font-size:18px">«If you follow the rules, the pie is perfect.»</p>
+        <p style="font-size:12.5px; color:var(--taupe); margin-top:6px">Правило работает и вне кухни: If you read the rules twice, you remember them.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="divider" style="justify-content:center" aria-hidden="true">♥</div>
+  <h4>The Christmas Recipe Rules · Zero Conditional Quest</h4>
+  <p>Урок-квест для 6 класса (A2+ / B1), индивидуальное занятие 45–60 минут. Прогресс сохраняется в браузере автоматически.</p>
+</footer>
+
+<div class="drawer-bg" id="drawerBg" aria-hidden="true"></div>
+<aside class="drawer" id="grammar" role="dialog" aria-modal="true" aria-labelledby="gTitle" aria-hidden="true">
+  <header>
+    <div><p class="eyebrow c-ginger">Шпаргалка · Grammar kit</p><h2 id="gTitle">Zero Conditional</h2></div>
+    <button class="btn-top" type="button" data-close-grammar>Закрыть ✕</button>
+  </header>
+  <div class="body">
+    <div class="formula"><p class="eyebrow c-cran">Формула</p><p class="f">If / When + <span>Present Simple</span>,<br><span>Present Simple</span></p><small>Will здесь не появляется — правило всегда верно.</small></div>
+    <article class="card-paper gcard"><p class="eyebrow c-ginger">Use</p><h3>Когда используем</h3><p class="b">Факты, правила, инструкции и то, что всегда происходит.</p><p class="n">Ещё называют Zero Conditional / «нулевое условное».</p>
+      <ul><li><i>If you follow the rules, the pie is perfect.</i><span>Если соблюдаешь правила, пирог получается идеальным.</span></li><li><i>If it rains, the streets get wet.</i><span>Если идёт дождь, улицы становятся мокрыми.</span></li></ul></article>
+    <article class="card-paper gcard"><p class="eyebrow c-ginger">I / you / we / they · he / she / it</p><h3>Лицо и -s</h3><p class="b">I / you / we / they + глагол; he / she / it + глагол-s.</p><p class="n">have → has; is (he / she / it) — are (we / you / they); don't — doesn't.</p>
+      <ul><li><i>If you press the button, the light goes on.</i><span>Если нажать кнопку, свет включается.</span></li><li><i>When my cat is hungry, she meows.</i><span>Когда моя кошка голодна, она мяукает.</span></li></ul></article>
+    <article class="card-paper gcard"><p class="eyebrow c-ginger">Word order</p><h3>Порядок слов</h3><p class="b">If-clause можно поставить в начало или в конец.</p><p class="n">В начале — ставим запятую. В конце — запятая не нужна.</p>
+      <ul><li><i>If you drop a glass, it breaks.</i><span>Если уронить стакан, он разбивается.</span></li><li><i>Flowers open when the sun shines.</i><span>Цветы раскрываются, когда светит солнце.</span></li></ul></article>
+    <article class="card-paper gcard"><p class="eyebrow c-ginger">Negative &amp; question</p><h3>Отрицание и вопрос</h3><p class="b">don't / doesn't + глагол; What happens if…?</p><p class="n">В вопросе и в ответе тоже Present Simple.</p>
+      <ul><li><i>If you don't charge your phone, it stops working.</i><span>Если не заряжать телефон, он перестаёт работать.</span></li><li><i>What happens if you drop an egg? — It breaks.</i><span>Что будет, если уронить яйцо? — Оно разобьётся.</span></li></ul></article>
+    <article class="card-paper gcard"><p class="eyebrow c-ginger">Zero vs First</p><h3>Zero или First?</h3><p class="b">Zero = всегда верно. First = реальная возможность в будущем.</p><p class="n">First Conditional: If + Present Simple, will + глагол. В части с if will не ставим никогда.</p>
+      <ul><li><i>If you freeze juice, it becomes hard.</i><span>Если заморозить сок, он становится твёрдым. (факт)</span></li><li><i>If it is sunny on Sunday, we will go to the beach.</i><span>Если в воскресенье будет солнечно, мы поедем на пляж. (будущее)</span></li></ul></article>
+    <div style="margin-top:22px"><p class="eyebrow c-ginger">Мини-словарь</p><div id="gDict" style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px"></div></div>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../_shared/watermark.js" data-mode="bar" data-position="bottom" defer></script>
+</body>
+</html>
