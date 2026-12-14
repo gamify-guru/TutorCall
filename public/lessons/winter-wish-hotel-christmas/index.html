@@ -4,24 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Winter Wish Hotel · A Christmas Complex Object Lesson — A2+/B1</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./fonts/fonts.css">
   <link rel="stylesheet" href="./arena.css">
   <link rel="stylesheet" href="./overrides.css">
 </head>
 <body class="bg-navy-950 text-paper">
   <a class="skip" href="#main">К содержанию</a>
-  <header class="site-bar no-print fixed inset-x-0 top-0 z-50 border-b border-gold-500/25 bg-navy-950 shadow-[0_10px_40px_rgba(0,0,0,.35)]">
+  <header class="site-bar no-print fixed inset-x-0 top-0 z-50 transition-all duration-500 bg-transparent" id="siteBar">
     <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:h-[72px]">
       <a href="#top" class="group flex items-center gap-3">
-        <span class="grid h-10 w-10 place-items-center rounded-full border border-gold-400/60 bg-gradient-to-br from-navy-800 to-navy-950 text-gold-300" aria-hidden="true">❄</span>
+        <span class="logo-badge grid h-10 w-10 place-items-center rounded-full border border-gold-400/60 bg-gradient-to-br from-navy-800 to-navy-950 shadow-[inset_0_1px_0_rgba(255,255,255,.15),0_4px_14px_rgba(0,0,0,.5)] transition-transform duration-300 group-hover:rotate-[18deg]" aria-hidden="true"><svg class="h-5 w-5 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg></span>
         <span class="leading-tight">
           <span class="block font-sans text-[11px] font-extrabold uppercase tracking-[0.3em] text-paper">Winter Wish</span>
           <span class="block font-sans text-[8.5px] font-semibold uppercase tracking-[0.42em] text-gold-400">Hotel · Complex Object</span>
         </span>
       </a>
-      <nav class="site-nav hidden items-center gap-5 lg:flex" aria-label="Разделы урока">
+      <nav class="site-nav hidden items-center gap-6 lg:flex" aria-label="Разделы урока">
         <a href="#story">The Story</a>
         <a href="#guests">Guests</a>
         <a href="#grammar">Grammar</a>
@@ -29,13 +28,40 @@
         <a href="#homework">Homework</a>
         <a href="#ending">Финал</a>
       </nav>
-      <div class="header-actions flex items-center gap-2">
-        <span class="progress-chip font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-gold-300" id="prog">0/8</span>
+      <div class="header-actions flex items-center gap-2 sm:gap-3">
+        <a href="#lesson" class="progress-pill flex items-center gap-2 rounded-full border border-gold-400/30 bg-navy-900/60 py-1.5 pl-1.5 pr-3 backdrop-blur transition-colors hover:border-gold-400/60" title="Прогресс урока">
+          <span class="relative grid place-items-center">
+            <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" class="-rotate-90"><circle cx="15" cy="15" r="13.7" fill="none" stroke="rgba(236,216,150,.22)" stroke-width="2.6"/><circle id="progRing" cx="15" cy="15" r="13.7" fill="none" stroke="#d9bc6e" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="86.08" stroke-dashoffset="86.08"/></svg>
+            <span class="progress-chip absolute font-sans text-[8px] font-bold text-gold-300" id="prog">0</span>
+          </span>
+          <span class="hidden font-sans text-[9.5px] font-bold uppercase tracking-[0.18em] text-gold-300 sm:block"><span id="progTxt">0/8</span> stages</span>
+        </a>
         <button type="button" class="btn-sound" id="btnSound" aria-label="Озвучка" title="Озвучка">🔊</button>
         <button type="button" class="btn-reset" id="btnReset">↺ Начать заново</button>
+        <button type="button" class="menu-btn grid h-10 w-10 place-items-center rounded border border-paper/15 text-paper lg:hidden" id="menuBtn" aria-label="Меню разделов" aria-expanded="false" aria-controls="mobileNav"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       </div>
     </div>
+    <div class="mobile-nav border-t border-gold-500/20 bg-navy-950/95 backdrop-blur-xl lg:hidden" id="mobileNav" hidden>
+      <nav class="mx-auto grid max-w-7xl gap-1 px-5 py-4" aria-label="Разделы урока (мобильное меню)">
+      <a href="#story">The Story</a>
+      <a href="#guests">Guests</a>
+      <a href="#grammar">Grammar</a>
+      <a href="#lesson">The Lesson</a>
+      <a href="#homework">Homework</a>
+      <a href="#ending">Финал</a>
+      </nav>
+    </div>
   </header>
+  <div class="modal reset-modal" id="resetConfirm" hidden role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <div class="reset-box dark-card">
+      <h2 id="resetTitle" class="script text-3xl text-gold-300">Начать урок заново?</h2>
+      <p class="mt-2 font-serif text-paper/90">Все ответы и прогресс урока будут стёрты на этом устройстве.</p>
+      <div class="mt-5 flex flex-wrap justify-end gap-3">
+        <button type="button" class="btn-ghost" id="resetNo">Отмена</button>
+        <button type="button" class="btn-gold" id="resetYes">Да, начать заново</button>
+      </div>
+    </div>
+  </div>
   <main id="main" class="lesson-book" tabindex="-1"></main>
   <script src="./app.js"></script>
   <script src="../_shared/watermark.js" data-mode="bar" data-position="bottom" defer></script>

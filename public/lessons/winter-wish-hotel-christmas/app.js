@@ -510,15 +510,20 @@ function stageWrap(id, n, time, title, skills, grammar, inner) {
   </section>`;
 }
 
+const TICKER = ["“I expect the maids to clean my room before 8!” — Room 7", "“The manager never lets me use the sauna after nine!” — Room 12", "“I heard someone singing in the corridor at midnight.” — Room 3", "“I want Santa to visit our hotel this Christmas.” — Room 5", "“I’ll make you work hard — but I’ll let you have hot chocolate.” — Reception"];
+
 function renderHero() {
+  const tick = TICKER.concat(TICKER).map((t) => `<span class="flex items-center gap-4 font-serif text-[12.5px] italic text-paper/75"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" class="text-gold-500" aria-hidden="true"><path d="M12 0l2.6 7.4L22 9l-6 4.6L18.5 22 12 17l-6.5 5L8 13.6 2 9l7.4-1.6L12 0z" opacity=".9"/></svg>${esc(t)}</span>`).join("");
   return `<section id="top" class="relative overflow-hidden">
     ${pic("hero-lobby", "The grand lobby of Winter Wish Hotel at night — fireplace, Christmas tree and snow beyond the windows", 'class="absolute inset-0 h-full w-full object-cover object-[62%_center]"')}
     <div class="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-950/65 to-navy-950/5"></div>
     <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/20 to-navy-950/70"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(120%_90%_at_80%_20%,transparent_40%,rgba(11,24,38,.55)_100%)]"></div>
     <canvas id="snow" class="pointer-events-none absolute inset-0" aria-hidden="true"></canvas>
     <div class="relative mx-auto grid min-h-[100svh] max-w-7xl grid-cols-1 items-center gap-10 px-5 pb-28 pt-24 sm:px-8 sm:pt-28 lg:grid-cols-12 lg:gap-6 lg:pb-32 lg:pt-20">
       <div class="lg:col-span-7">
         <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-gold-400/35 bg-navy-950/60 px-4 py-1.5 backdrop-blur">
+          <svg class="h-3.5 w-3.5 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
           <span class="font-sans text-[9.5px] font-bold uppercase tracking-[0.28em] text-gold-300">A 45-minute Christmas detective · A2+/B1 · Grade 7</span>
         </div>
         <h1 class="select-none">
@@ -528,48 +533,114 @@ function renderHero() {
         <p class="mt-6 max-w-md font-serif text-base italic leading-relaxed text-paper/90 sm:text-lg">The Christmas banquet cake has vanished, every guest wants you to do something about it — and your shift has only just begun.</p>
         <div class="goal-box !bg-navy-900/80 !text-paper !border-l-gold-400" style="background:#12233a;color:#fbf7ec;border-left:3px solid #d9bc6e">Цель урока: научиться строить <b>Complex Object</b> — want / expect / would like somebody <i>to do</i>, make / let somebody <i>do</i> и see / hear somebody <i>do / doing</i>. Ты новая смена в Winter Wish Hotel: слушай мистера Близзарда, помогай гостям и найди, кто взял рождественский торт.</div>
         <div class="mt-8 flex flex-wrap items-center gap-4">
-          <a href="#story" class="btn-gold">Begin the lesson</a>
+          <a href="#story" class="btn-gold">Begin the lesson<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
           <a href="#guests" class="btn-ghost">Meet the guests</a>
         </div>
         <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-paper/15 pt-6 text-paper/80">
-          <span class="font-sans text-[10px] font-semibold uppercase tracking-[0.18em]">45 minutes</span>
-          <span class="font-sans text-[10px] font-semibold uppercase tracking-[0.18em]">7th grade</span>
-          <span class="font-sans text-[10px] font-semibold uppercase tracking-[0.18em]">Complex Object</span>
+          <span class="flex items-center gap-2 font-sans text-[10px] font-semibold uppercase tracking-[0.18em]"><svg class="h-4 w-4 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 45 minutes</span>
+          <span class="flex items-center gap-2 font-sans text-[10px] font-semibold uppercase tracking-[0.18em]"><svg class="h-4 w-4 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> 7th grade · pairs</span>
+          <span class="flex items-center gap-2 font-sans text-[10px] font-semibold uppercase tracking-[0.18em]"><svg class="h-4 w-4 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Complex Object</span>
         </div>
       </div>
       <div class="relative hidden justify-center lg:col-span-5 lg:flex">
-        <div class="relative w-[21rem] xl:w-[23.5rem]">
-          <div class="overflow-hidden rounded-b-xl rounded-t-[999px] border-[3px] border-gold-500/70 bg-navy-900 shadow-[0_0_0_1px_rgba(0,0,0,.6),0_40px_80px_rgba(0,0,0,.6)]">
-            ${pic("blizzard", "Mr Blizzard — the strict, secretly kind manager of Winter Wish Hotel, holding hot chocolate", 'class="aspect-[3/4.15] w-full object-cover object-top"')}
+        <div class="animate-floaty relative">
+          <div class="seal absolute -left-24 top-6 z-10 h-36 w-36" aria-hidden="true">
+            <svg viewBox="0 0 100 100" class="animate-spin-slow h-full w-full">
+              <defs><path id="circlePath" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" fill="none"></path></defs>
+              <circle cx="50" cy="50" r="48" fill="#0b1826" fill-opacity="0.82" stroke="#d9bc6e" stroke-width="0.8" stroke-dasharray="2.5 3"></circle>
+              <text class="fill-gold-300" style="font-size:8.2px;letter-spacing:1.6px;font-family:Inter, sans-serif;font-weight:700"><textPath href="#circlePath">WINTER WISH HOTEL · EST. 1897 · SIX STAGES · ONE CAKE · </textPath></text>
+            </svg>
+            <div class="absolute inset-0 grid place-items-center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" class="text-gold-300"><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M12 2v20M4 6l16 12M20 6L4 18"></path></svg></div>
           </div>
-          <div class="absolute -bottom-5 left-1/2 w-max -translate-x-1/2 border border-gold-500/70 bg-navy-950/95 px-6 py-2 text-center shadow-[0_10px_30px_rgba(0,0,0,.6)] backdrop-blur">
-            <p class="font-display text-base font-bold text-gold-300">Mr Blizzard</p>
-            <p class="font-sans text-[8px] font-semibold uppercase tracking-[0.3em] text-paper/60">Manager · Reception</p>
+          <div class="relative w-[21rem] xl:w-[23.5rem]">
+            <div class="arch relative overflow-hidden rounded-b-xl rounded-t-[999px] border-[3px] border-gold-500/70 bg-navy-900 shadow-[0_0_0_1px_rgba(0,0,0,.6),0_40px_80px_rgba(0,0,0,.6),0_0_90px_rgba(217,188,110,.22)]">
+              ${pic("blizzard", "Mr Blizzard — the strict, secretly kind manager of Winter Wish Hotel, holding hot chocolate", 'class="aspect-[3/4.15] w-full object-cover object-top"')}
+              <div class="pointer-events-none absolute inset-0 rounded-b-xl rounded-t-[999px] bg-gradient-to-t from-navy-950/80 via-transparent to-transparent"></div>
+            </div>
+            <div class="absolute -bottom-5 left-1/2 w-max -translate-x-1/2 border border-gold-500/70 bg-navy-950/95 px-6 py-2 text-center shadow-[0_10px_30px_rgba(0,0,0,.6)] backdrop-blur">
+              <p class="font-display text-base font-bold text-gold-300">Mr Blizzard</p>
+              <p class="font-sans text-[8px] font-semibold uppercase tracking-[0.3em] text-paper/60">Manager · Reception</p>
+            </div>
           </div>
+          <figure class="dark-card animate-rise absolute -right-10 top-1/2 max-w-[15.5rem] p-4" style="animation-delay:.35s">
+            <div class="flex items-start justify-between gap-2">
+              <blockquote class="font-serif text-[11.5px] italic leading-snug text-gold-300">“I’ll make you work hard — but I’ll also let you have hot chocolate.”</blockquote>
+              <button type="button" data-say="I'll make you work hard — but I'll also let you have hot chocolate." class="mt-0.5 shrink-0 rounded-full border border-gold-400/40 p-1.5 text-gold-300 transition-all hover:scale-110 hover:border-gold-300 hover:text-gold-200" aria-label="Hear Mr Blizzard"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/></svg></button>
+            </div>
+          </figure>
         </div>
       </div>
+    </div>
+    <div class="marquee-mask absolute inset-x-0 bottom-0 border-t border-gold-500/20 bg-navy-950/75 py-3 backdrop-blur-md" aria-label="Цитаты гостей">
+      <div class="animate-marquee flex items-center gap-10 whitespace-nowrap">${tick}</div>
     </div>
   </section>`;
 }
 
+function divider(name, alt) {
+  return `<figure class="divider wrap-divider" aria-label="${esc(alt)}">
+    <div class="divider-frame">${pic(name, alt, 'loading="lazy" width="1280" height="720" class="divider-img"')}</div>
+  </figure>`;
+}
+
+function storyHTML() {
+  const hl = (t) => `<span class="hl-gold">${t}</span>`;
+  const nm = (t) => `<span class="name-hl">${t}</span>`;
+  const st = (t) => `<strong class="text-navy-800">${t}</strong>`;
+  return [
+    `High in the snowy mountains, far from busy towns, there is a warm light in the dark. That light belongs to ${st("Winter Wish Hotel")}. The hotel is old and beautiful. There is a fireplace in the lobby, a tall Christmas tree by the stairs, and wide windows that look out onto the pine forest. Every December, unusual guests arrive with suitcases, secrets and wishes. Some of them ${hl("want the staff to work")} miracles. Some of them never ${hl("let anyone rest")}. And some of them ${hl("hear very strange")} things at night.`,
+    `This year the hotel is full. In ${st("Room 7")}, ${nm("Granny Frost")} is already writing a list of things she ${hl("expects the staff to do")}. In ${st("Room 12")}, ${nm("Grumpy Elf Norbert")} is crossing his arms: the manager never ${hl("lets him use")} the sauna after nine. In ${st("Room 3")}, ${nm("Polar Bear Bob")} is almost asleep in his striped pyjamas — but he still ${hl("hears every sound")} in the corridor. In ${st("Room 5")}, ${nm("Little Penguin Pip")} is writing a letter: he ${hl("wants Santa to visit")} the hotel.`,
+    `And at the reception desk stands ${nm("Mr Blizzard")}, the manager, with a steaming mug of hot chocolate. He will ${hl("make you work")} hard today. He will also ${hl("let you have")} a cup of cocoa when the shift is over.`,
+    `Something strange is going to happen tonight. Guests will ${hl("hear footsteps")}. Someone will ${hl("see a shadow")} near the kitchen. And in the morning, the ${st("Christmas banquet cake")} will be gone.`
+  ].map((p) => `<p>${p}</p>`).join("");
+}
+
 function renderStory() {
-  const paras = STORY.split(/(?<=\.)\s+(?=[A-Z“])/).reduce((acc, s) => {
-    if (!acc.length || acc[acc.length-1].length > 360) acc.push(s);
-    else acc[acc.length-1] += " " + s;
-    return acc;
-  }, []);
+  const tl = TIMELINE.map((t) => `<li class="relative">
+            <span class="absolute -left-[31px] top-1 grid h-5 w-5 place-items-center rounded-full border border-gold-600 bg-paper text-[10px] text-gold-700" aria-hidden="true">✦</span>
+            <p class="font-sans text-[9px] font-bold uppercase tracking-[0.28em] text-gold-700">${esc(t.time)}</p>
+            <p class="mt-0.5 font-serif text-[12.5px] leading-snug text-ink-soft">${esc(t.text)}</p>
+          </li>`).join("");
   return `<section id="story" class="relative bg-paper py-16 text-ink sm:py-24" tabindex="-1">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_15%,rgba(192,160,98,.14),transparent_45%),radial-gradient(circle_at_85%_85%,rgba(39,64,96,.1),transparent_45%)]"></div>
     <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
       <p class="kicker text-center text-gold-700">The Setting · The Hotel Story</p>
       <h2 class="script mt-3 text-center text-4xl text-navy-800 sm:text-6xl">Welcome to Winter Wish Hotel</h2>
       <p class="mt-4 text-center font-serif text-base italic text-ink-soft">Read the story. Then close the page and tell yourself three things you remember.</p>
-      <p class="mt-4 text-center"><button type="button" class="btn-gold" id="btnStoryTts">🔊 Listen to the story</button></p>
-      <article class="paper-card relative mt-10 p-6 sm:p-10">
-        ${paras.map((p) => `<p class="font-serif text-base leading-relaxed text-ink mb-4 last:mb-0">${esc(p)}</p>`).join("")}
-        <ol class="mt-8 grid gap-3 sm:grid-cols-2">
-          ${TIMELINE.map((t) => `<li class="border-l-2 border-gold-500 pl-3"><span class="kicker text-gold-700">${esc(t.time)}</span><p class="font-serif text-sm text-ink">${esc(t.text)}</p></li>`).join("")}
-        </ol>
-      </article>
+      <div class="mt-10 grid gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <article class="paper-card relative h-full p-6 sm:p-10">
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-gold-600/30 pb-4">
+              <span class="kicker text-ink-soft">Chapter One · The Warm Light in the Dark</span>
+              <button type="button" id="btnStoryTts" class="flex shrink-0 items-center gap-2 rounded-sm border border-navy-700 bg-navy-800 px-3 py-2 font-sans text-[9.5px] font-bold uppercase tracking-[0.2em] text-paper transition-all hover:bg-navy-700">🔊 Read aloud</button>
+            </div>
+            <div class="space-y-4 font-serif text-[15px] leading-[1.78] text-ink">${storyHTML()}</div>
+            <div class="mt-6 border-l-4 border-gold-600 bg-[#fdf6dc] p-4 shadow-[0_2px_10px_rgba(125,92,30,.15)] sm:p-5">
+              <p class="font-serif text-[15px] leading-relaxed text-navy-800"><span class="mr-2 font-display text-lg font-black text-gold-700">¶</span>You are the <strong>new staff</strong> of Winter Wish Hotel. Be polite. Listen carefully. And remember: <strong>every guest wants you to do something!</strong></p>
+            </div>
+          </article>
+        </div>
+        <div class="flex flex-col gap-6 lg:col-span-5">
+          <figure class="relative overflow-hidden rounded-md border border-gold-600/50 shadow-[0_18px_45px_rgba(4,12,24,.45)]">
+            ${pic("hero-lobby", "Большой холл отеля Winter Wish — камин, ёлка и стойка регистрации", 'loading="lazy" class="h-44 w-full object-cover object-[62%_18%] sm:h-52"')}
+            <figcaption class="absolute inset-0 flex items-end bg-gradient-to-t from-navy-950/85 to-transparent p-4"><span class="font-serif text-xs italic text-paper/90">The grand lobby — piano plays Jingle Bells at 19:00 sharp, and the fireplace never really goes out.</span></figcaption>
+          </figure>
+          <div class="relative overflow-hidden rounded-md border border-gold-500/40 bg-navy-900 p-5 text-paper shadow-[0_18px_45px_rgba(4,12,24,.5)]">
+            <div class="pointer-events-none absolute -right-3 -top-4 rotate-12 select-none rounded-sm border-[3px] border-brick-500 px-3 py-1 font-sans text-sm font-extrabold uppercase tracking-[0.3em] text-brick-400/90 opacity-90" style="box-shadow:inset 0 0 0 1px rgba(168,80,60,.4)" aria-hidden="true">Unsolved</div>
+            <div class="flex items-center gap-3 border-b border-paper/10 pb-3">
+              <span class="text-xl" aria-hidden="true">🔎</span>
+              <div><p class="kicker text-gold-400">Case File Nº 1897-A</p><p class="font-display text-lg font-bold text-paper">The Case of the Vanishing Cake</p></div>
+            </div>
+            <dl class="mt-3 grid grid-cols-2 gap-3 font-sans text-[10.5px] text-paper/80">
+              <div><dt class="text-[8px] uppercase tracking-[0.2em] text-paper/70">Victim</dt><dd class="mt-0.5 font-semibold text-paper">The Christmas banquet cake</dd></div>
+              <div><dt class="text-[8px] uppercase tracking-[0.2em] text-paper/70">Last seen</dt><dd class="mt-0.5 font-semibold text-paper">Kitchen table · 18:00</dd></div>
+              <div><dt class="text-[8px] uppercase tracking-[0.2em] text-paper/70">Prime clue</dt><dd class="mt-0.5 font-semibold text-gold-300">Blue-and-white striped thread</dd></div>
+              <div><dt class="text-[8px] uppercase tracking-[0.2em] text-paper/70">Witnesses</dt><dd class="mt-0.5 font-semibold text-paper">Granny · Norbert · Bob · Pip</dd></div>
+            </dl>
+          </div>
+          <ol class="relative ml-3 flex flex-1 flex-col justify-between gap-3 border-l-2 border-dashed border-gold-600/50 pl-6">${tl}</ol>
+        </div>
+      </div>
       ${nextLink("#guests", "Дальше → гости")}
     </div>
   </section>`;
@@ -625,29 +696,44 @@ function renderGuests() {
 }
 
 function renderGrammar() {
-  const cards = GRAMMAR.map((g) => `
+  const spk = `<svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/></svg>`;
+  const cards = GRAMMAR.map((g, h) => `
     <div class="flex h-full flex-col overflow-hidden rounded-md border border-gold-600/40 bg-paper2 shadow-[0_20px_50px_rgba(20,30,45,.35)]" style="background-color:var(--color-paper2)">
       <div class="flex items-center justify-between gap-3 ${g.header} px-5 py-3.5 text-paper">
         <div>
           <p class="font-sans text-[8px] font-bold uppercase tracking-[0.32em] opacity-75">${esc(g.n)}</p>
-          <p class="font-display text-lg font-bold">${esc(g.label)}</p>
+          <p class="font-display text-[15px] font-bold leading-tight">${esc(g.label)}</p>
         </div>
+        <span class="font-display text-3xl font-black opacity-25" aria-hidden="true">${h + 1}</span>
       </div>
-      <div class="p-5 text-ink">
-        <p class="font-serif text-sm font-semibold text-navy-800">${esc(g.formula)}</p>
-        <ul class="mt-3 space-y-2">${g.examples.map((e) => `<li class="flex gap-2"><span class="kicker text-gold-700">${esc(e.tag)}</span> <button type="button" class="text-left font-serif text-[13px] text-ink" data-say="${esc(e.text)}">${esc(e.text)}</button></li>`).join("")}</ul>
-        <p class="mt-3 font-serif text-xs italic text-ink-soft">${esc(g.footnote)}</p>
+      <div class="flex flex-1 flex-col p-5 text-ink">
+        <p class="rounded-sm border border-navy-700/25 bg-paper px-4 py-3 text-center font-serif text-[15px] italic leading-snug text-navy-800 shadow-inner">${esc(g.formula)}</p>
+        <ul class="mt-4 flex-1 space-y-2.5">${g.examples.map((e) => `<li class="group flex items-start gap-2.5 rounded-sm border border-transparent p-2 transition-colors hover:border-gold-600/40 hover:bg-[#fffdf2]"><span class="mt-0.5 shrink-0 rounded-sm border border-gold-700/40 bg-gold-400/25 px-1.5 py-0.5 font-sans text-[7px] font-extrabold uppercase tracking-[0.14em] text-gold-700">${esc(e.tag)}</span> <span class="flex-1 font-serif text-[12.5px] leading-snug text-ink">${esc(e.text)}</span><button type="button" data-say="${esc(e.text.split("—")[0].trim())}" class="shrink-0 rounded-full border border-navy-700/30 p-1.5 text-navy-700 opacity-60 transition-all hover:scale-110 hover:opacity-100" aria-label="Hear sentence: ${esc(e.text)}">${spk}</button></li>`).join("")}</ul>
+        <p class="mt-4 border-t border-dashed border-ink/20 pt-3 font-serif text-[10.5px] italic leading-snug text-ink-soft">${esc(g.footnote)}</p>
       </div>
     </div>`).join("");
+  const rules = [
+    { n: "1", rule: "want · expect · would like", tail: "always take to + do" },
+    { n: "2", rule: "make · let", tail: "take the bare do — no “to”, ever" },
+    { n: "3", rule: "see · hear", tail: "take do (whole) or doing (in progress)" }
+  ];
   return `<section id="grammar" class="relative bg-paper py-16 text-ink sm:py-24" tabindex="-1">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(39,64,96,.1),transparent_50%)]"></div>
     <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
       <p class="kicker text-center text-gold-700">Grammar Reference · Keep Open All Lesson</p>
       <h2 class="script mt-3 text-center text-4xl text-navy-800 sm:text-6xl">Complex Object at the Hotel</h2>
       <p class="mt-4 text-center font-serif text-base italic text-ink-soft">Keep this page open while you play. Tap a sentence to hear it.</p>
       <div class="mt-12 grid gap-6 lg:grid-cols-3">${cards}</div>
-      <div class="paper-card mt-8 p-5">
-        <h3 class="font-display text-xl font-bold text-navy-800">Look out! Typical slips</h3>
-        ${SLIPS.map((s) => `<p class="mt-2 font-serif text-sm"><s>${esc(s.wrong)}</s> <span>→</span> <strong>${esc(s.right)}</strong></p>`).join("")}
+      <div class="mt-8 grid gap-3 sm:grid-cols-3">${rules.map((u) => `<div class="flex items-center gap-4 rounded-md border border-gold-600/50 bg-[linear-gradient(160deg,#fbf3d8,#f0e3bb)] p-4 shadow-[0_8px_25px_rgba(125,92,30,.25)]"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-gold-700/60 bg-gold-500 font-display text-lg font-black text-navy-950 shadow-inner">${u.n}</span><p class="font-serif text-[12.5px] leading-snug text-[#4a3a10]"><strong class="font-display">${esc(u.rule)}</strong> — ${esc(u.tail)}</p></div>`).join("")}</div>
+      <div class="mt-6 overflow-hidden rounded-md border border-brick-400/60 bg-slip shadow-[0_16px_45px_rgba(124,50,35,.28)]">
+        <div class="flex items-center gap-3 border-b border-brick-400/40 bg-[#f6ddd2] px-5 py-3">
+          <span class="text-brick-500" aria-hidden="true">⚠</span>
+          <p class="font-sans text-[11px] font-extrabold uppercase tracking-[0.3em] text-brick-600">Look out! Typical slips — hotel edition</p>
+        </div>
+        <ul class="grid gap-0 sm:grid-cols-2">${SLIPS.map((sl, h) => `<li class="flex flex-col gap-1.5 p-4 sm:p-5 ${h % 2 === 0 ? "sm:border-r border-brick-400/25" : ""} ${h < 2 ? "border-b border-brick-400/25" : ""}">
+          <p class="font-serif text-[13px] leading-snug text-brick-600"><span class="mr-2 font-sans text-[9px] font-bold">✗</span><s class="decoration-brick-500/70 decoration-2">${esc(sl.wrong)}</s></p>
+          <p class="flex items-start gap-2 font-serif text-[13px] font-semibold leading-snug text-pine-600"><span aria-hidden="true">✓</span>${esc(sl.right)}</p>
+        </li>`).join("")}</ul>
       </div>
       ${nextLink("#lesson", "Дальше → смена")}
     </div>
@@ -996,7 +1082,11 @@ function updateChrome() {
     b.title = state.soundOn ? "Озвучка включена" : "Озвучка выключена";
   }
   const p = $("prog");
-  if (p) p.textContent = progressN() + "/8";
+  if (p) p.textContent = String(progressN());
+  const pt = $("progTxt");
+  if (pt) pt.textContent = progressN() + "/8";
+  const ring = $("progRing");
+  if (ring) ring.style.strokeDashoffset = String(86.08 * (1 - progressN() / 8));
 }
 
 let snowRaf = 0;
@@ -1019,11 +1109,11 @@ function startSnow() {
     E.setTransform(ee, 0, 0, ee, 0, 0);
   };
   x();
-  const R = Array.from({ length: 90 }, () => ({
+  const R = Array.from({ length: 120 }, () => ({
     x: Math.random() * (A || 1200), y: Math.random() * (q || 800),
-    r: 0.8 + Math.random() * 2.2, vy: 0.35 + Math.random() * 0.9,
+    r: 0.8 + Math.random() * 2.6, vy: 0.35 + Math.random() * 0.9,
     drift: 8 + Math.random() * 22, phase: Math.random() * Math.PI * 2,
-    opacity: 0.35 + Math.random() * 0.55
+    opacity: 0.35 + Math.random() * 0.6
   }));
   const I = () => {
     C += 0.008;
@@ -1050,10 +1140,15 @@ function renderAll() {
     renderGuests(),
     renderGrammar(),
     renderLessonNav(),
+    divider("d1-briefing", "Мистер Близзард с кружкой горячего шоколада встречает новую смену у стойки в праздничном холле отеля Winter Wish."),
     renderBriefing(),
+    divider("d2-notes", "Гости отеля — бабушка в шали, сердитый эльф, сонный белый медведь в полосатой пижаме и пингвинёнок — вешают записки и конверты на двери своих номеров."),
     renderNotes(),
+    divider("d3-roomservice", "Обслуживание номеров: мистер Близзард везёт тележку с блюдами по коридору, эльф недовольно указывает на полотенце, а белый медведь в пижаме говорит по телефону."),
     renderRoleplay(),
+    divider("d4-mystery", "Ночная загадка на кухне отеля: пустая подставка для торта, крошки на полу, полосатая нитка на ручке шкафа, лупа и фонарь, а в дверях убегает тёмная фигура."),
     renderMystery(),
+    divider("d5-review", "Гости пишут отзывы у камина: пингвинёнок с пером, белый медведь с листом, бабушка читает письмо, а мистер Близзард стоит рядом с кружкой какао."),
     renderReview(),
     renderVote(),
     renderHomework(),
@@ -1230,8 +1325,19 @@ function bindStatic() {
     save();
     updateChrome();
   });
-  $("btnReset").addEventListener("click", () => {
-    if (!confirm("Начать урок заново? Весь прогресс будет сброшен.")) return;
+  const rc = $("resetConfirm");
+  let resetFocus = null;
+  const closeReset = () => { rc.hidden = true; if (resetFocus) resetFocus.focus(); };
+  $("btnReset").addEventListener("click", () => { resetFocus = document.activeElement; rc.hidden = false; $("resetNo").focus(); });
+  $("resetNo").addEventListener("click", closeReset);
+  rc.addEventListener("click", (e) => { if (e.target === rc) closeReset(); });
+  document.addEventListener("keydown", (e) => {
+    if (rc.hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); closeReset(); }
+    if (e.key === "Tab") { const f = [$("resetNo"), $("resetYes")]; e.preventDefault(); f[f.indexOf(document.activeElement) === 0 ? 1 : 0].focus(); }
+  });
+  $("resetYes").addEventListener("click", () => {
+    rc.hidden = true;
     if (window.speechSynthesis) speechSynthesis.cancel();
     const soundOn = state.soundOn;
     state = defaults();
@@ -1245,7 +1351,18 @@ function bindStatic() {
   });
 }
 
+function bindChromeLook() {
+  const bar = $("siteBar");
+  const onScroll = () => bar.classList.toggle("is-scrolled", window.scrollY > 56);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  const mb = $("menuBtn"), mn = $("mobileNav");
+  mb.addEventListener("click", () => { const open = mn.hidden; mn.hidden = !open; mb.setAttribute("aria-expanded", String(open)); });
+  mn.addEventListener("click", (e) => { if (e.target.closest("a")) { mn.hidden = true; mb.setAttribute("aria-expanded", "false"); } });
+}
+
 function boot() {
+  bindChromeLook();
   bindStatic();
   renderAll();
 }
