@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#93d5ea">
+<title>Дело «O»: четыре маски и одна банда — урок-комикс ENGLISHLAND</title>
+<meta name="description" content="Интерактивный урок-детектив ENGLISHLAND: четыре маски буквы O и банда oo. Улики, сад, шпионы, игра на пары, калитка с кодом и Домашняя миссия.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#rules">К досье</a>
+<div class="sky" aria-hidden="true"><div class="rays"></div><div class="halftone"></div></div>
+
+<header class="top">
+  <a class="brand" href="#hero" aria-label="Дело «O» — к началу"><span class="logo">O</span><span class="brand-t">Дело «O»</span></a>
+  <nav class="map" id="map" aria-label="Карта урока">
+    <a href="#hero" data-map="hero"><span aria-hidden="true">🕵️</span>Дело</a>
+    <a href="#rules" data-map="rules"><span aria-hidden="true">📖</span>Досье</a>
+    <a href="#m1" data-map="m1"><span aria-hidden="true">🎭</span>Маски O</a>
+    <a href="#m2" data-map="m2"><span aria-hidden="true">🧺</span>Улики</a>
+    <a href="#m3" data-map="m3"><span aria-hidden="true">📒</span>Банда oo</a>
+    <a href="#m4" data-map="m4"><span aria-hidden="true">🌱</span>Сад</a>
+    <a href="#m5" data-map="m5"><span aria-hidden="true">🔦</span>Шпионы</a>
+    <a href="#game" data-map="game"><span aria-hidden="true">🎲</span>Игра</a>
+    <a href="#final" data-map="final"><span aria-hidden="true">🚪</span>Калитка</a>
+    <a href="#hw" data-map="hw"><span aria-hidden="true">🏡</span>Домашняя миссия</a>
+  </nav>
+  <div class="top-r">
+    <div class="prog" aria-label="Прогресс урока"><div class="prog-bar"><i id="progFill"></i></div><b id="progPct">0%</b></div>
+    <button type="button" class="btn-mini" id="dossierBtn" aria-haspopup="dialog">🎭 Досье</button>
+    <button type="button" class="btn-mini reset" id="resetBtn">↺ Начать заново</button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero wrap" id="hero">
+  <div class="hero-text">
+    <div class="burst"><span>Слогопут перепутал<br>только грядку O!<br><b>ENGLISHLAND</b></span></div>
+    <h1>Дело «<span class="o-pink">O</span>»:<br>четыре маски<br>и одна банда</h1>
+    <p class="lead"><b>rope</b> звучит как <b>box</b>, <b>more</b> — как <b>short</b>. А ещё в сад пробрались шпионы. Ты — <b>младший детектив</b>: не повторяй список — снимай маску. Кто справа от O? e на конце есть? Это обычная O или банда oo?</p>
+    <p class="goal"><b>Цель урока:</b> научиться смотреть на соседа справа от O и узнавать четыре маски — закрытый слог [ɒ], Magic E [əʊ], OR [ɔː] и ORE [ɔː] — и не путать их с бандой oo.</p>
+    <p class="goal">Миссия: собрать 4 настоящие маски O, пометить банду oo и выгнать шпионов. Когда калитка откроется, появится код для учителя.</p>
+    <div class="hero-cta"><a class="btn pink" href="#rules">Открыть дело</a><p class="hand">«O не меняется просто так.<br>Меняются соседи!»</p></div>
+    <ul class="mini-map" id="miniMap" aria-label="Что нужно сделать">
+      <li data-k="m1">🎭 4 маски O</li><li data-k="m3">📒 Банда oo</li><li data-k="m2">🧺 Улики</li><li data-k="m4">🌱 Грядки</li><li data-k="m5">🗝️ Шпионы</li><li data-k="final">🚪 Калитка</li>
+    </ul>
+  </div>
+  <figure class="hero-card card">
+    <img src="images/hero.webp" width="1152" height="864" alt="Мальчик-детектив с лупой и блокнотом стоит в вечернем саду у золотой арки в форме буквы O. На арке висят четыре карнавальные маски: розовая, зелёная, оранжевая и синяя. Рядом таблички с картинками: коробка, верёвка, шорты и плюс, а на горшке сидят две совы в тёмных очках.">
+    <figcaption><span>Word study · Дело O</span><span class="hand">4 маски + банда oo</span></figcaption>
+  </figure>
+</section>
+
+<!-- RULES / DOSSIER -->
+<section class="wrap sec" id="rules">
+  <span class="tag blue">Досье · шпаргалка</span>
+  <h2>Карточки-маски O</h2>
+  <p class="intro">Четыре настоящие маски — и отдельно жёлтая лента «банда oo». Нажимай 🔊, чтобы услышать слово. Досье всегда под рукой: кнопка «🎭 Досье» вверху.</p>
+  <p class="sticker">Смотри на соседа справа от O!</p>
+  <div class="rules" id="rulesGrid"></div>
+  <div class="gang card" id="gangCard"></div>
+</section>
+
+<figure class="divider wrap"><img src="images/s1-masks.webp" width="1280" height="720" loading="lazy" alt="Мальчик-детектив разглядывает в лупу четыре маски на золотой арке: розовую, зелёную, оранжевую и синюю."></figure>
+
+<!-- M1 -->
+<section class="wrap sec" id="m1">
+  <span class="tag pink">Этап 1 · Mystery</span>
+  <h2>Четыре маски и одна особая</h2>
+  <p class="intro">Стеф кладёт 7 карточек. На каждой слово с O. Посмотри на соседа справа от O и выбери маску. Осторожно: одно слово — из «не нашей» банды oo.</p>
+  <div class="cards7" id="m1Grid"></div>
+  <p class="status" id="m1Status" aria-live="polite"></p>
+</section>
+
+<figure class="divider wrap"><img src="images/s2-clues.webp" width="1280" height="720" loading="lazy" alt="Мальчик ловит падающие карточки-улики с картинками и бросает их в четыре плетёные корзины с розовой, зелёной, оранжевой и синей лентами."></figure>
+
+<!-- M2 -->
+<section class="wrap sec" id="m2">
+  <span class="tag green">Этап 2 · Осмотр улик</span>
+  <h2>Улики падают на грядку O</h2>
+  <p class="intro">На экране одно слово. Прочитай его вслух → брось в корзину нужного цвета → назови маску. Всего 8 улик, по 2 в каждую корзину.</p>
+  <div class="clue card" id="m2Box"></div>
+  <p class="status" id="m2Status" aria-live="polite"></p>
+</section>
+
+<figure class="divider wrap"><img src="images/s3-gang.webp" width="1280" height="720" loading="lazy" alt="Две совы в тёмных очках сидят на ветке и держат жёлтую ленту, а мальчик привязывает к ветке жёлтую бирку."></figure>
+
+<!-- M3 -->
+<section class="wrap sec" id="m3">
+  <span class="tag yellow">Этап 3 · Особая лента</span>
+  <h2>Банда oo — не наша схема</h2>
+  <p class="intro">Две o подряд — другая банда, сегодня её не красим. А go — близнец rope: O говорит имя, это не пятое правило. Для каждого из 8 слов выбери: настоящая маска, близнец rope или банда oo.</p>
+  <div class="m3" id="m3Grid"></div>
+  <p class="status" id="m3Status" aria-live="polite"></p>
+</section>
+
+<figure class="divider wrap"><img src="images/s4-garden.webp" width="1280" height="720" loading="lazy" alt="Мальчик с кистью и палитрой из четырёх красок возвращает цвет серым цветам на грядке."></figure>
+
+<!-- M4 -->
+<section class="wrap sec" id="m4">
+  <span class="tag blue">Этап 4 · Сад</span>
+  <h2>8 растений: верни цвет</h2>
+  <ul class="bul">
+    <li>Слогопут перепутал цвета на грядке O. Каждые 2 верных слова одной маски = одна грядка спасена.</li>
+    <li>Прочитай слово, посмотри на соседа справа от O — и раскрась в цвет маски.</li>
+    <li>Выбери кисть и нажимай на слова. Ещё раз той же кистью — сотрёшь краску.</li>
+  </ul>
+  <div class="brushes card" id="m4Brushes" role="group" aria-label="Кисть"></div>
+  <div class="plants card" id="m4Plants"></div>
+  <p class="meter" id="m4Meter"></p>
+  <div class="center"><button type="button" class="btn green" id="m4Check">Проверить сад</button></div>
+  <div class="why" id="m4Why" aria-live="polite"></div>
+  <p class="status" id="m4Status" aria-live="polite"></p>
+</section>
+
+<figure class="divider wrap"><img src="images/s5-spies.webp" width="1280" height="720" loading="lazy" alt="Вечером мальчик светит фонариком в живую изгородь и находит енота-шпиона в плаще и шляпе среди пустых карточек."></figure>
+
+<!-- M5 -->
+<section class="wrap sec" id="m5">
+  <span class="tag pink">Этап 5 · Шпионы</span>
+  <h2>Поймай шпиона в каждой строке</h2>
+  <p class="intro">В каждую из 7 строк пробрался один шпион — слово с другой маской. Нажми на шпиона, а потом назови его маску.</p>
+  <div class="spies" id="m5Rows"></div>
+  <p class="status" id="m5Status" aria-live="polite"></p>
+</section>
+
+<!-- GAME -->
+<section class="wrap sec" id="game">
+  <span class="tag blue">Этап 6 · Игра</span>
+  <h2>«Найди пару масок»</h2>
+  <p class="intro">Открывай по две карточки. Пара — это два слова с одной и той же маской O. Найди все 4 пары, и правила запомнятся сами!</p>
+  <div class="game-bar"><span>Ходы: <b id="gMoves">0</b></span><span>Пары: <b id="gPairs">0</b>/4</span><button type="button" class="btn-mini" id="gNew">Новая игра</button></div>
+  <div class="flip-grid" id="gGrid"></div>
+  <p class="status" id="gStatus" aria-live="polite"></p>
+</section>
+
+<figure class="divider wrap"><img src="images/s6-gate.webp" width="1280" height="720" loading="lazy" alt="Деревянная калитка в золотой арке открывается, из сада льётся золотой свет. Мальчик поднимает золотой ключ, а две совы радуются."></figure>
+
+<!-- FINAL -->
+<section class="wrap sec" id="final">
+  <span class="tag pink">Этап 7 · Финальная миссия</span>
+  <h2>Открой калитку O</h2>
+  <p class="intro">Шпаргалки больше нет. Собери английское предложение или вопрос по русскому переводу (одно слово лишнее!), прочитай вслух и назови маску выделенного слова. Порядок карточек выбираешь сам.</p>
+  <div class="fin" id="finGrid"></div>
+  <div class="gate card" id="gate">
+    <div class="gate-o" aria-hidden="true">O</div>
+    <p id="gateText">🔒 Калитка откроется после всех 7 карточек.</p>
+  </div>
+  <div class="ref card" id="ref">
+    <h3>Три вопроса детектива</h3>
+    <div id="refQs"></div>
+    <div class="center"><button type="button" class="btn pink" id="finishBtn">Закрыть дело</button></div>
+    <p class="status" id="refStatus" aria-live="polite"></p>
+    <div class="codebox" id="codeBox" hidden><span>Код для учителя</span><b id="codeVal"></b></div>
+    <p class="hand quote">«O не меняется просто так. Меняются соседи. А book сегодня честно остался в другой банде. Ты это увидел».</p>
+  </div>
+</section>
+
+<!-- HOMEWORK -->
+<section class="wrap sec" id="hw">
+  <span class="tag green">Домашняя миссия</span>
+  <h2>Досье на дом</h2>
+  <p class="intro">Закрепи дело дома. Задания на английском — это три разных формата. Прогресс сохраняется в этом браузере.</p>
+
+  <div class="hw card">
+    <h3>Task 1 · Colour the O word</h3>
+    <p class="en">Read the sentence aloud. Look at the bold word. Which O mask does it wear? Tap the right colour.</p>
+    <div id="hw1"></div><p class="status" id="hw1Status" aria-live="polite"></p>
+  </div>
+  <div class="hw card">
+    <h3>Task 2 · Build the word</h3>
+    <p class="en">Read the Russian word. Tap the letters to spell the English word. One letter is extra — do not use it!</p>
+    <div id="hw2"></div><p class="status" id="hw2Status" aria-live="polite"></p>
+  </div>
+  <div class="hw card">
+    <h3>Task 3 · Find the rhyme</h3>
+    <p class="en">Choose the word that rhymes. Rhyming words wear the same O mask.</p>
+    <div id="hw3"></div><p class="status" id="hw3Status" aria-live="polite"></p>
+  </div>
+  <div class="hw card">
+    <h3>Чек-лист детектива ✅</h3>
+    <div id="hwCheck"></div><p class="status" id="hwCheckStatus"></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="f-title"><span class="logo">O</span> Дело «O»: четыре маски и одна банда</p>
+  <p class="f-chips"><span class="c closed">Короткая [ɒ] · box</span><span class="c magic">Имя [əʊ] · rope</span><span class="c or">OR [ɔː] · short</span><span class="c ore">ORE [ɔː] · more</span><span class="c oo">Банда oo · book</span></p>
+  <p class="hand">«O не меняется просто так. Меняются соседи. А book честно остался в другой банде.»</p>
+  <p class="small">Прогресс сохраняется автоматически в этом браузере.</p>
+</footer>
+
+<div class="modal" id="dossier" hidden>
+  <div class="sheet card" role="dialog" aria-modal="true" aria-labelledby="dosTitle">
+    <button type="button" class="x" id="dosClose" aria-label="Закрыть досье">×</button>
+    <h2 id="dosTitle">Досье: 4 маски O</h2>
+    <div id="dosBody"></div>
+  </div>
+</div>
+<div class="modal" id="confirm" hidden>
+  <div class="sheet card small" role="alertdialog" aria-modal="true" aria-labelledby="cfTitle" aria-describedby="cfText">
+    <h2 id="cfTitle">Начать урок заново?</h2>
+    <p id="cfText">Весь прогресс по делу «O» будет удалён, карточки перемешаются заново. Это нельзя отменить.</p>
+    <div class="row"><button type="button" class="btn pink" id="cfYes">Да, начать заново</button><button type="button" class="btn white" id="cfNo">Отмена</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../_shared/watermark.js" data-mode="bar" data-position="bottom" defer></script>
+</body>
+</html>
