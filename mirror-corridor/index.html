@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зеркальный коридор — Mirror Corridor · TutorCall</title>
+<meta name="description" content="Урок английского: возвратные местоимения и степени сравнения. История о зеркальном коридоре и двойнике.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#m1">К первому заданию</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#hero">Зеркальный <em>коридор</em></a>
+    <div class="prog" aria-label="Прогресс урока"><div class="prog-bar"><i id="progFill"></i></div><span id="progPct">0%</span></div>
+    <button type="button" class="btn-mini" id="rulesBtn" aria-haspopup="dialog">📖 Правила</button>
+    <button type="button" class="btn-mini reset" id="resetBtn">↺ Начать заново</button>
+  </div>
+  <nav class="map" id="map" aria-label="Карта урока">
+    <a href="#hero" data-map="hero">Вход</a>
+    <a href="#rules" data-map="rules">Правила и словарь</a>
+    <a href="#m1" data-map="m1">1 · Дневник</a>
+    <a href="#m2" data-map="m2">2 · Стекло</a>
+    <a href="#m3" data-map="m3">3 · Ошибки двойника</a>
+    <a href="#m4" data-map="m4">4 · Два коридора</a>
+    <a href="#m5" data-map="m5">5 · Правда</a>
+    <a href="#m6" data-map="m6">6 · Холодное стекло</a>
+    <a href="#final" data-map="final">Последняя дверь</a>
+    <a href="#hw" data-map="hw">Домашняя миссия</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero wrap" id="hero">
+  <div class="hero-text">
+    <p class="kicker">Урок, в котором ты главный герой</p>
+    <h1>Зеркальный <em>коридор</em></h1>
+    <p class="sub" lang="en">Reflexive pronouns + comparatives &amp; superlatives</p>
+    <p class="intro">В старой школе отражения оживают. Двойник по ту сторону стекла путает слова и ждёт, справишься ли ты сам(а). Твой английский станет ключом к выходу: собери три осколка, найди свой голос и открой последнюю дверь.</p>
+    <ol class="steps">
+      <li><b>01</b> Собери три осколка <span>— задания 1–3</span></li>
+      <li><b>02</b> Найди свой голос <span>— задания 4–6</span></li>
+      <li><b>03</b> Открой последнюю дверь <span>— финал и код</span></li>
+    </ol>
+    <a class="cta" href="#rules">Войти самой / самому →</a>
+    <blockquote lang="en">“I trust myself.”</blockquote>
+  </div>
+  <figure class="hero-card">
+    <img src="images/hero.webp" width="1200" height="896" alt="Старинная школа ночью: готическое здание с горящими окнами под луной, туман над дорожкой. Это школа, где отражения в зеркалах оживают.">
+  </figure>
+</section>
+
+<section class="wrap sec" id="rules">
+  <h2 class="sec-h"><small>Правила</small>Как говорит зеркало</h2>
+  <p class="lead">Можно подглядывать сколько угодно. Твои ответы остаются на месте.</p>
+  <div class="rules">
+    <article class="card rule">
+      <p class="rule-k" lang="en">01 / REFLEXIVE PRONOUNS</p>
+      <h3>Возвратные местоимения</h3>
+      <p>Возвратное местоимение показывает, что человек делает действие <b>сам с собой</b>. Герой и местоимение должны совпадать.</p>
+      <table class="ptable"><caption>Соответствие подлежащего и возвратного местоимения</caption><tbody id="ptable"></tbody></table>
+      <p class="ex" lang="en">She looked at <mark>herself</mark> in the fractured glass. <button type="button" class="say" data-say="She looked at herself in the fractured glass." aria-label="Послушать пример">🔊</button></p>
+      <p><b lang="en">by + myself / herself…</b> = самостоятельно, без помощи: <span lang="en">The double opened the door <mark>by itself</mark>.</span></p>
+    </article>
+    <article class="card rule">
+      <p class="rule-k" lang="en">02 / COMPARATIVES &amp; SUPERLATIVES</p>
+      <h3>Степени сравнения</h3>
+      <p><b>Короткие прилагательные:</b> <span lang="en">-er</span> для сравнения двух и <span lang="en">the -est</span>, чтобы сказать «самый».</p>
+      <p class="ex" lang="en">dark → darker → the darkest<br>spooky → spookier → the spookiest</p>
+      <p><b>Длинные прилагательные:</b> <span lang="en">more / the most</span>.</p>
+      <p class="ex" lang="en">dangerous → more dangerous → the most dangerous</p>
+      <p><b>Исключения</b> нужно запомнить: <span lang="en">good → better → the best, bad → worse → the worst</span>.</p>
+      <p>После сравнения часто стоит <b lang="en">than</b>: <span lang="en">The mirror corridor is darker <mark>than</mark> the hall.</span></p>
+    </article>
+  </div>
+  <h3 class="sub-h">Словарь коридора <small>— переверни карточку</small></h3>
+  <div class="flips" id="flips"></div>
+</section>
+
+<figure class="divider wrap"><img src="images/s1-diary.webp" width="1024" height="576" loading="lazy" alt="Раскрытый старый дневник на деревянном столе при свечах, над ним овальное зеркало с тонкой трещиной; в окно падает лунный свет."></figure>
+<section class="wrap sec" id="m1">
+  <h2 class="sec-h"><small>Задание 1 · Read · осколок</small>Дневник в трещине</h2>
+  <p class="task">Прочитай строки из дневника. Нажми на все строки, где герой делает что-то <b>сам или с самим собой</b> (там есть возвратное местоимение). Потом нажми «Проверить».</p>
+  <div class="card"><ol class="diary" id="m1List" data-count="7"></ol>
+    <div class="row"><button type="button" class="btn" id="m1Check">Проверить</button></div>
+    <div class="why" id="m1Why" aria-live="polite"></div>
+  </div>
+  <p class="status" id="m1Status" aria-live="polite"></p>
+</section>
+
+<figure class="divider wrap"><img src="images/s2-glass.webp" width="1024" height="576" loading="lazy" alt="Девочка в школьной форме стоит перед огромным золотым зеркалом; по её сторону коридор тёплый, а в зеркале — холодный синий мир, где отражение смотрит на неё."></figure>
+<section class="wrap sec" id="m2">
+  <h2 class="sec-h"><small>Задание 2 · Sort · осколок</small>По ту сторону стекла</h2>
+  <p class="task">Нажми на карточку, а потом на нужную колонку: <b>Reflexive</b> (возвратное местоимение) или <b>Comparison</b> (сравнение).</p>
+  <div class="card">
+    <div class="pool" id="m2Pool" data-count="8"></div>
+    <div class="why" id="m2Why" aria-live="polite"></div>
+    <div class="bins">
+      <div class="bin" data-bin="reflexive"><button type="button" class="bin-h" data-binbtn="reflexive">🪞 Reflexive</button><div class="bin-in" id="binReflexive"></div></div>
+      <div class="bin" data-bin="comparison"><button type="button" class="bin-h" data-binbtn="comparison">📏 Comparison</button><div class="bin-in" id="binComparison"></div></div>
+    </div>
+  </div>
+  <p class="status" id="m2Status" aria-live="polite"></p>
+</section>
+
+<figure class="divider wrap"><img src="images/s3-double.webp" width="1024" height="576" loading="lazy" alt="Девочка стоит со скрещёнными руками, а её отражение в зеркале хитро улыбается и подбрасывает пустые карточки, будто путает их."></figure>
+<section class="wrap sec" id="m3">
+  <h2 class="sec-h"><small>Задание 3 · Fix · осколок</small>Ошибки двойника</h2>
+  <p class="task">Двойник перепутал слова. В каждой строке выбери, чем заменить <span class="badw">выделенную ошибку</span>.</p>
+  <div class="list" id="m3List" data-count="7"></div>
+  <p class="status" id="m3Status" aria-live="polite"></p>
+</section>
+
+<figure class="divider wrap"><img src="images/s4-corridors.webp" width="1024" height="576" loading="lazy" alt="Два коридора рядом, разделённые зеркальной рамой: слева короткий тёплый коридор с лампами, справа длинный, тёмный и туманный; девочка смотрит то в один, то в другой."></figure>
+<section class="wrap sec" id="m4">
+  <h2 class="sec-h"><small>Задание 4 · Compare · голос</small>Два коридора</h2>
+  <p class="task">Сравни коридоры. Собери английское предложение или вопрос по русской подсказке: нажимай плитки по порядку. Одна плитка в каждом наборе лишняя.</p>
+  <div class="list" id="m4List" data-count="7"></div>
+  <p class="status" id="m4Status" aria-live="polite"></p>
+</section>
+
+<section class="wrap sec" id="m5">
+  <h2 class="sec-h"><small>Задание 5 · Choose · голос</small>Правда или отражение</h2>
+  <p class="task">Герои смотрят на себя и действуют сами. Выбери строку, которая верно описывает сцену. Потом прочитай все выбранные строки вслух.</p>
+  <div class="list" id="m5List" data-count="7"></div>
+  <p class="status" id="m5Status" aria-live="polite"></p>
+</section>
+
+<figure class="divider wrap"><img src="images/s5-cold-glass.webp" width="1024" height="576" loading="lazy" alt="Девочка тянет руку к заиндевевшему зеркалу; внутри стекла двойник открыл маленькую светящуюся дверцу и показывает на длинный тёмный коридор."></figure>
+<section class="wrap sec" id="m6">
+  <h2 class="sec-h"><small>Задание 6 · Read · голос</small>За холодным стеклом</h2>
+  <p class="task">Прочитай сцену (можно послушать). Ответь на вопросы: выбери полный правильный ответ.</p>
+  <div class="card scene"><p lang="en" id="sceneText"></p><button type="button" class="btn ghost" id="sceneSay">🔊 Послушать сцену</button></div>
+  <div class="list" id="m6List" data-count="6"></div>
+  <p class="status" id="m6Status" aria-live="polite"></p>
+</section>
+
+<figure class="divider wrap"><img src="images/s6-last-door.webp" width="1024" height="576" loading="lazy" alt="В конце коридора девочка сама открывает высокую дверь, из неё льётся золотой рассветный свет, а осколки зеркала парят в воздухе."></figure>
+<section class="wrap sec" id="final">
+  <h2 class="sec-h"><small>Финал · Паспорт двойника</small>Последняя дверь</h2>
+  <p class="task">Заполни паспорт двойника. Нажимай слова из банка — каждое встаёт в первый пустой пропуск. В банке есть три лишних слова.</p>
+  <div class="card">
+    <ol class="passport" id="finList" data-count="6"></ol>
+    <div class="bank" id="finBank"></div>
+    <div class="why" id="finWhy" aria-live="polite"></div>
+  </div>
+  <p class="status" id="finStatus" aria-live="polite"></p>
+  <div class="card gate" id="gate"><p id="gateMsg">Дверь откроется, когда ты пройдёшь все шесть заданий и заполнишь паспорт.</p>
+    <div class="codebox" id="codeBox" hidden><p>Дверь открыта! Твой код выхода:</p><p class="code" id="codeVal"></p><p class="small">Назови код учителю.</p></div>
+  </div>
+  <div class="card refl" id="refl">
+    <h3>Рефлексия</h3>
+    <div id="refList"></div>
+    <label class="tlabel" for="refText"><span lang="en">I trust myself because…</span> <small>(по желанию, можно по-английски)</small></label>
+    <textarea id="refText" rows="2" maxlength="300"></textarea>
+    <p class="status" id="refStatus" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="wrap sec" id="hw">
+  <h2 class="sec-h"><small>После урока</small>Домашняя миссия</h2>
+  <p class="lead">Три коротких задания дома. Ответы сохраняются на этом устройстве.</p>
+  <div class="card hw"><h3 lang="en">Task 1. Choose the right reflexive pronoun.</h3><p class="hw-i" lang="en">Click the word that fits the gap.</p><div id="hw1" data-count="7"></div><p class="status" id="hw1Status" aria-live="polite"></p></div>
+  <div class="card hw"><h3 lang="en">Task 2. Choose the correct form of the adjective.</h3><p class="hw-i" lang="en">Pick the right form from the list in each sentence.</p><div id="hw2" data-count="6"></div><div class="row"><button type="button" class="btn" id="hw2Check">Check</button></div><p class="status" id="hw2Status" aria-live="polite"></p></div>
+  <div class="card hw"><h3 lang="en">Task 3. Put the escape plan in the right order.</h3><p class="hw-i" lang="en">Use the arrows to move the sentences. Look at the words First, Then, Next… Then click Check.</p><ol class="order" id="hw3" data-count="6"></ol><div class="row"><button type="button" class="btn" id="hw3Check">Check</button></div><div class="why" id="hw3Why" aria-live="polite"></div><p class="status" id="hw3Status" aria-live="polite"></p></div>
+</section>
+</main>
+
+<div class="modal" id="rulesModal" hidden role="dialog" aria-modal="true" aria-labelledby="rmTitle">
+  <div class="modal-box">
+    <h2 id="rmTitle">Подсказка зеркала</h2>
+    <div id="rmBody"></div>
+    <button type="button" class="btn" id="rmClose">Закрыть</button>
+  </div>
+</div>
+<div class="modal" id="confirm" hidden role="dialog" aria-modal="true" aria-labelledby="cfTitle">
+  <div class="modal-box">
+    <h2 id="cfTitle">Начать урок заново?</h2>
+    <p>Все ответы, код и домашняя миссия будут стёрты на этом устройстве.</p>
+    <div class="row"><button type="button" class="btn ghost" id="cfNo">Отмена</button><button type="button" class="btn danger" id="cfYes">Да, начать заново</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../_shared/watermark.js" data-mode="bar" data-position="bottom" defer></script>
+</body>
+</html>
