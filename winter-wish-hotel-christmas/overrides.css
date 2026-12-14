@@ -67,3 +67,38 @@ body{padding-bottom:110px;color:var(--color-paper)}
 
 .btn-gold{background-color:#d9bc6e;color:#241a05}
 .btn-ghost{background-color:#0b1826;color:#ecd896}
+
+/* ---- Restyle to match the arena exactly (n112) ---- */
+.site-bar{background-color:transparent;border-bottom:1px solid transparent;box-shadow:none}
+.site-bar.is-scrolled,.site-bar:has(.mobile-nav:not([hidden])){border-bottom-color:rgba(192,160,98,.25);background-color:rgba(11,24,38,.85);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.progress-pill{text-decoration:none;min-height:40px}
+.btn-reset{border:1px solid rgba(236,216,150,.4);background:rgba(18,35,58,.6);color:#ecd896;border-radius:3px;padding:8px 12px;font-family:var(--font-sans);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;min-height:40px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:all .25s}
+.btn-reset:hover{color:#fff3cf;border-color:#ecd896}
+.btn-sound{border-radius:999px}
+.reset-modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(11,24,38,.8);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.reset-modal[hidden]{display:none}
+.reset-box{max-width:460px;width:100%;padding:26px 24px;color:var(--color-paper)}
+.reset-box h2{margin:0}
+.mobile-nav[hidden]{display:none}
+.divider{max-width:80rem;margin:0 auto;padding:36px 20px 4px}
+.divider-frame{overflow:hidden;border:1px solid rgba(217,188,110,.45);border-radius:6px;background:#12233a;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 30px 70px rgba(2,8,18,.6),0 0 60px rgba(217,188,110,.12)}
+.divider-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.marquee-mask{z-index:1}
+@media(max-width:640px){.divider{padding:24px 16px 0}}
+@media(max-width:900px){.btn-reset{padding:8px 10px;font-size:10px}}
+@media(max-width:560px){.header-actions{gap:6px}.btn-sound{display:none}.menu-btn{width:40px;flex:none}.header-actions>*{flex:none}.btn-reset{padding:5px 7px;font-size:9.5px;max-width:74px;line-height:1.25;white-space:normal;text-align:center}.site-bar .group>span:last-child span{letter-spacing:.2em!important;white-space:nowrap}.site-bar .group{gap:8px}}
+@media(max-width:380px){.btn-sound{display:none}}
+
+@media(max-width:560px){.site-bar .group>span:last-child span:first-child{letter-spacing:.2em!important}.site-bar .group>span:last-child span:last-child{letter-spacing:.1em!important;font-size:8px}}
+
+/* keep the guest-quote ticker above the @gamify_guru strip */
+.marquee-mask{bottom:32px!important}
+#top{padding-bottom:32px}
+#top>.relative.mx-auto{padding-bottom:calc(7rem + 32px)}
+@media(min-width:1024px){#top>.relative.mx-auto{padding-bottom:calc(8rem + 32px)}}
+
+
+/* contrast >= 4.5: minimal tweaks of arena colours */
+.text-brick-400{color:#cc8068}
+.bg-brick-500 .opacity-75,.bg-brick-500.opacity-75{opacity:1}
+.text-gold-600{color:#86652a}
