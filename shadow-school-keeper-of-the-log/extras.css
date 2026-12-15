@@ -1,0 +1,13 @@
+.kl-divider{padding:0}
+.kl-divframe{position:relative;overflow:hidden;border-radius:1.5rem;border:2px solid rgba(233,221,198,.35);box-shadow:0 20px 45px rgba(0,0,0,.45);background:#1a120d}
+.kl-divframe img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.kl-divcap{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1.25rem .8rem;font-size:1.6rem;line-height:1.1;color:#f6e7c8;background:linear-gradient(to top,rgba(10,6,4,.85),rgba(10,6,4,0));text-shadow:0 2px 6px rgba(0,0,0,.8)}
+.grid > .kl-divider{grid-column:1/-1;width:100%}
+.kl-why b{color:#7a2e5a}
+#klReset{white-space:nowrap}
+@media (max-width:480px){#klReset{padding-left:.6rem;padding-right:.6rem;font-size:.8rem}}
+@media (max-width:767px){
+  header .ml-auto{flex-wrap:wrap;justify-content:flex-end;row-gap:.35rem}
+  header .ml-auto > button{padding:.35rem .6rem;font-size:.78rem}
+  header .ml-auto > #klReset{padding:.35rem .6rem;font-size:.78rem}
+}
