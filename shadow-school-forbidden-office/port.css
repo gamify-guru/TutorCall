@@ -1,0 +1,4 @@
+/* TutorCall additions: reset button spacing + keep arena controls above the @gamify_guru strip */
+body { padding-bottom: 34px; }
+button.fixed.bottom-5.right-5 { bottom: 3.25rem; }
+#tcReset { white-space: nowrap; }
