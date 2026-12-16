@@ -427,7 +427,7 @@
   function extrasDone(taskId) {
     var t = tc();
     if (GAP[taskId]) return GAP[taskId].every(function (_, i) { return !!t.ok[taskId + "-x" + i]; });
-    if (CHOICE[taskId]) return !!t.ok[taskId + "-choice"];
+    if (CHOICE[taskId]) return choiceAny(taskId) || !!t.ok[taskId + "-choice"];
     if (FIX[taskId]) return FIX[taskId].every(function (_, i) { return !!t.ok[taskId + "-f" + i]; });
     if (WRITE[taskId]) return WRITE[taskId].every(function (_, i) { return !!t.ok[taskId + "-w" + i]; });
     return true;
@@ -527,6 +527,10 @@
   function origAnswered(taskId, card) {
     if (FIX[taskId]) return true;
     if (CHOICE[taskId]) return choiceAny(taskId);
+    if (WRITE[taskId]) {
+      var tas = Array.prototype.filter.call(card.querySelectorAll(".production-fields > label > textarea"), function (x) { return !x.closest(".tc-write-set"); });
+      return tas.length >= 2 && tas.every(function (x) { return x.value.trim().length > 0; });
+    }
     var sels = card.querySelectorAll(".task-prompt > * select, .task-prompt select");
     var ok = true, n = 0;
     sels.forEach(function (s) { if (s.closest(".tc-gap-set")) return; n++; if (!s.value) ok = false; });
@@ -548,13 +552,7 @@
       if (choiceCorrect(taskId)) {
         t.ok[taskId + "-choice"] = true; delete t.bad[taskId + "-choice"]; save();
         // make arena accept: select its correct radio then click
-        var radio = card.querySelector('input[type=radio][value="' + (taskId === "l1-task2" ? "fact" : "x") + '"]');
-        if (taskId === "l1-task2" && radio) {
-          radio.click();
-          setTimeout(function () { btn.disabled = false; btn.click(); refreshSoon(); }, 60);
-        } else {
-          markArenaDone(taskId);
-        }
+        markArenaDone(taskId);
       } else {
         t.bad[taskId + "-choice"] = true; save(); refreshSoon();
       }
@@ -568,7 +566,7 @@
     cur.completedTasks = cur.completedTasks || {};
     cur.completedTasks[taskId] = true;
     cur.answers = cur.answers || {};
-    if (taskId === "l2-task2") cur.answers[taskId] = "If he forgets the timer, the cookies will burn.";
+    if (taskId === "l1-task2") cur.answers[taskId] = "fact";
     cur.tc = tc();
     localStorage.setItem(KEY, JSON.stringify(cur));
     sessionStorage.setItem("tc-scroll", String(window.scrollY));
