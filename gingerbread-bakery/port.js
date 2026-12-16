@@ -496,7 +496,7 @@
       }
       if (FIX[taskId]) {
         addBankToRewrite(card);
-        var sigF = FIX[taskId].map(function (_, i) { var id = taskId + "-f" + i; return (t.ok[id] ? 1 : 0) + "" + (t.bad[id] ? 1 : 0) + (t.ans[id] || ""); }).join("|");
+        var sigF = FIX[taskId].map(function (_, i) { var id = taskId + "-f" + i; return (t.ok[id] ? 1 : 0) + "" + (t.bad[id] ? 1 : 0); }).join("|");
         var fx = prompt.querySelector(".tc-fix-set");
         if (fx && fx.getAttribute("data-sig") !== sigF) fx.remove();
         renderFix(taskId, card);
@@ -511,12 +511,12 @@
         if (!extrasDone(taskId)) {
           if (!btn.disabled) btn.disabled = true;
           btn.setAttribute("data-tc-gated", "1");
-        } else if (btn.getAttribute("data-tc-gated") || (CHOICE[taskId] && btn.disabled)) {
+        } else {
           btn.removeAttribute("data-tc-gated");
-          // re-enable if arena would allow: original answered
-          // choice tasks: arena keeps its own button disabled until its hidden radio is chosen,
-          // so after a reload (no gated flag left) enable it ourselves when our set has ticks
-          btn.disabled = !origAnswered(taskId, card);
+          // extras are done: the button follows whether the original answer is filled in,
+          // whatever state arena left the button in (after reload, hidden controls, etc.)
+          var want = !origAnswered(taskId, card);
+          if (btn.disabled !== want) btn.disabled = want;
         }
         var note = card.querySelector(".tc-gate-note");
         if (!extrasDone(taskId)) {
@@ -527,7 +527,10 @@
     });
   }
   function origAnswered(taskId, card) {
-    if (FIX[taskId]) return true;
+    if (FIX[taskId]) {
+      var ri = card.querySelector("#rewrite-answer");
+      return !!ri && ri.value.trim().length > 0;
+    }
     if (CHOICE[taskId]) return choiceAny(taskId);
     if (WRITE[taskId]) {
       var tas = Array.prototype.filter.call(card.querySelectorAll(".production-fields > label > textarea"), function (x) { return !x.closest(".tc-write-set"); });
@@ -558,8 +561,31 @@
       } else {
         t.bad[taskId + "-choice"] = true; save(); refreshSoon();
       }
+    } else if (FIX[taskId] || WRITE[taskId]) {
+      // l2-task2 / l3-task2: if our extras are done and the original answer is right (normalised),
+      // complete the lock ourselves so arena's own attempt rules can never block a correct answer
+      if (arenaDone(taskId)) return;
+      if (origCorrect(taskId, card)) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        markArenaDone(taskId);
+      }
     }
   }, true);
+
+  function origCorrect(taskId, card) {
+    if (FIX[taskId]) {
+      var ri = card.querySelector("#rewrite-answer");
+      if (!ri) return false;
+      var n = norm(ri.value);
+      return n === "if he forgets the timer the cookies will burn" || n === "if alex forgets the timer the cookies will burn";
+    }
+    if (WRITE[taskId]) {
+      var tas = Array.prototype.filter.call(card.querySelectorAll(".production-fields > label > textarea"), function (x) { return !x.closest(".tc-write-set"); });
+      if (tas.length < 2) return false;
+      return checkWrite(tas[0].value, "zero") && checkWrite(tas[1].value, "first");
+    }
+    return false;
+  }
 
   function markArenaDone(taskId) {
     // l2-task2 rewrite: arena expects typed text; set completion in storage and reload-free update via React state is not exposed,
@@ -889,6 +915,12 @@
     } catch (e) { console.error("tc", e); }
     rendering = false;
   }
+  // recompute button states after every user input, selection, chip insert
+  ["input", "change", "keyup"].forEach(function (ev) { document.addEventListener(ev, function () { refreshSoon(); }, true); });
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest(".tc-chip, .tc-check, .choice-option, .check-button")) refreshSoon();
+  }, true);
+
   function start() {
     refresh();
     new MutationObserver(function () { refreshSoon(); }).observe(document.getElementById("root") || document.body, { childList: true, subtree: true });
