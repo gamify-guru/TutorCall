@@ -258,7 +258,7 @@
       var lab = el("label", "choice-option tc-pick");
       var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!(t.ans[id]);
       cb.disabled = !!t.ok[taskId + "-choice"];
-      cb.addEventListener("change", function () { t.ans[id] = cb.checked; delete t.bad[taskId + "-choice"]; save(); });
+      cb.addEventListener("change", function () { t.ans[id] = cb.checked; delete t.bad[taskId + "-choice"]; save(); refreshSoon(); });
       lab.appendChild(cb);
       lab.appendChild(el("span", "choice-indicator"));
       lab.appendChild(el("span", null, it[0]));
@@ -511,9 +511,11 @@
         if (!extrasDone(taskId)) {
           if (!btn.disabled) btn.disabled = true;
           btn.setAttribute("data-tc-gated", "1");
-        } else if (btn.getAttribute("data-tc-gated")) {
+        } else if (btn.getAttribute("data-tc-gated") || (CHOICE[taskId] && btn.disabled)) {
           btn.removeAttribute("data-tc-gated");
           // re-enable if arena would allow: original answered
+          // choice tasks: arena keeps its own button disabled until its hidden radio is chosen,
+          // so after a reload (no gated flag left) enable it ourselves when our set has ticks
           btn.disabled = !origAnswered(taskId, card);
         }
         var note = card.querySelector(".tc-gate-note");
