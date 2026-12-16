@@ -5,7 +5,8 @@
   var CODE = "FLASH-AS2-3S";
   var S = {};
   try { S = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { S = {}; }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  var resetting = false;
+  function save() { if (resetting) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   window.TC = { KEY: KEY, S: S, save: save };
 
   /* ---------- storage key migration for arena homework ---------- */
@@ -24,7 +25,9 @@
     // d3 sits between the reflection and the code; hide it while the reflection is hidden so dividers never touch
     var d3 = document.querySelector('[data-divider="d3"]');
     var refl = document.getElementById("reflectionPanel");
-    if (d3 && refl) d3.style.display = refl.hidden ? "none" : "";
+    if (d3) d3.style.display = "none";
+    var d5 = document.querySelector('[data-divider="d5"]');
+    if (d5 && refl) d5.style.display = refl.hidden ? "none" : "";
   }
   function divider(i) {
     var f = document.createElement("figure");
@@ -67,6 +70,7 @@
     document.getElementById("tcResetNo").addEventListener("click", function () { d.remove(); });
     document.getElementById("tcResetYes").addEventListener("click", function () {
       try { localStorage.removeItem(KEY); localStorage.removeItem(OLD); } catch (e) {}
+      resetting = true;
       location.reload();
     });
   }
@@ -139,9 +143,13 @@
     S.orders[id] = a; save();
     return a;
   }
-  function reorder(container, items, ord) {
+  function reorder(container, items, ord, keyFn) {
     var cur = Array.prototype.slice.call(items);
-    var want = ord.map(function (i) { return cur[i]; });
+    cur.forEach(function (el, i) { if (!el.hasAttribute("data-tc-i")) el.setAttribute("data-tc-i", String(i)); });
+    var byOrig = {};
+    cur.forEach(function (el) { byOrig[el.getAttribute("data-tc-i")] = el; });
+    var want = ord.map(function (i) { return byOrig[String(i)]; });
+    if (want.some(function (x) { return !x; })) return;
     var same = want.every(function (el, i) { return el === cur[i]; });
     if (same) return;
     want.forEach(function (el) { container.appendChild(el); });
@@ -267,13 +275,13 @@
     if (!hw) return;
     Object.keys(HW_TEXT).forEach(function (id) {
       var h = document.getElementById(id); if (!h) return;
-      h.textContent = HW_TEXT[id][0];
-      var p = h.parentNode.querySelector("p"); if (p) p.textContent = HW_TEXT[id][1];
+      if (h.textContent !== HW_TEXT[id][0]) h.textContent = HW_TEXT[id][0];
+      var p = h.parentNode.querySelector("p"); if (p && p.textContent !== HW_TEXT[id][1]) p.textContent = HW_TEXT[id][1];
     });
     var hp = hw.querySelector(".homework-header > p");
-    if (hp) hp.textContent = "Do it here. Your draft is saved on this device.";
-    var eb = hw.querySelector(".section-eyebrow"); if (eb) eb.textContent = "After class · homework mission";
-    var ht = document.getElementById("homeworkTitle"); if (ht) ht.textContent = "Your own examples";
+    if (hp && hp.textContent !== "Do it here. Your draft is saved on this device.") hp.textContent = "Do it here. Your draft is saved on this device.";
+    var eb = hw.querySelector(".section-eyebrow"); if (eb && eb.textContent !== "After class · homework mission") eb.textContent = "After class · homework mission";
+    var ht = document.getElementById("homeworkTitle"); if (ht && ht.textContent !== "Your own examples") ht.textContent = "Your own examples";
     // 01 friend textarea
     var f1 = document.getElementById("friendSentences");
     if (f1 && !document.querySelector('[data-bank="friend"]')) {
@@ -320,7 +328,7 @@
     if (sn && /[А-Яа-я]/.test(sn.textContent)) sn.textContent = /Сохранено/.test(sn.textContent) ? "Saved on this device." : "Your draft is saved in this browser.";
     document.querySelectorAll('#homework label.sr-only').forEach(function (x) { if (/Свои/.test(x.textContent)) x.textContent = "Your own sentences"; });
     document.querySelectorAll('#homework select option[value=""]').forEach(function (o) { if (o.textContent.trim() === "звук") o.textContent = "sound"; });
-    var l1 = document.querySelector('label[for="friendSentences"]'); if (l1) l1.textContent = "Sentences about a friend";
+    var l1 = document.querySelector('label[for="friendSentences"]'); if (l1 && l1.textContent !== "Sentences about a friend") l1.textContent = "Sentences about a friend";
     var bc = document.getElementById("checkCorrections"); if (bc && bc.textContent !== "Check the endings") bc.textContent = "Check the endings";
     var bp = document.getElementById("checkPronunciation"); if (bp && bp.textContent !== "Check the sounds") bp.textContent = "Check the sounds";
   }
@@ -341,7 +349,7 @@
     ".bank-chip", ".sentence-row > span", ".sentence-slot",
     ".report-prompt", ".report-feedback strong",
     ".rule-examples", ".sound-rule span", ".example-line span", ".phonology-note",
-    ".homework-task h3", ".correction-row > span:first-child", ".pron-row strong", ".correction-row input",
+    ".correction-row > span:first-child", ".pron-row strong", ".correction-row input",
     ".reflection-question option", ".reflection-question select",
     ".pron-row select", ".sound-choice"
   ].join(",");
@@ -466,7 +474,7 @@
       if (st && st.reflectionComplete) { S.reflDone = true; save(); }
       snapshot(); updateCode();
     }, 0); });
-    window.addEventListener("pagehide", snapshot);
+    
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

@@ -59,3 +59,4 @@ html.fl-on .fl-t {
 .tc-chip { border: 1px solid rgba(247, 231, 198, .35); background: #22303a; color: #f5ecd9; border-radius: 999px; padding: 5px 12px; font-family: Georgia, serif; font-size: .92rem; cursor: pointer; }
 .tc-chip:hover { border-color: #f6c873; color: #ffe4a1; }
 .correction-row.tc-active-row { outline: 2px solid rgba(246, 200, 115, .7); outline-offset: 2px; border-radius: 6px; }
+html.fl-off .word-target:not(.is-static) .word-root { opacity: 1 !important; filter: none !important; }
