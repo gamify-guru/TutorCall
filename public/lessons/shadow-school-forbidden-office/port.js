@@ -20,7 +20,8 @@
     if (document.getElementById("tcResetDialog")) return;
     var d = document.createElement("div");
     d.id = "tcResetDialog";
-    d.className = "fixed inset-0 z-[70] flex items-end justify-center sm:items-center";
+    d.className = "fixed inset-0 flex items-end justify-center sm:items-center";
+    d.style.zIndex = '70';
     d.setAttribute("role", "dialog");
     d.setAttribute("aria-modal", "true");
     d.innerHTML =
